@@ -7,7 +7,7 @@ import { progressOf } from "@/lib/progress";
 import { Left, Right } from "../icons";
 import { useSite } from "../Site";
 import Peek from "./Peek";
-import Poster from "./Poster";
+import Poster, { posterName } from "./Poster";
 
 const GROW = 1.4, WAIT = 500;
 
@@ -109,7 +109,7 @@ export default function Shelf({ row }) {
               <li key={id} className="card">
                 {row.ranked && <span className="numeral" aria-hidden="true">{i + 1}</span>}
                 <button type="button" className="card-face" tabIndex={i === active ? 0 : -1} onFocus={() => setActive(i)} aria-haspopup="dialog"
-                  aria-label={`${t.name}. ${t.tags.join(", ")}${p ? `. ${p.label}` : ""}`}
+                  aria-label={`${posterName(id, now)}${p ? `. ${p.label}` : ""}`}
                   onPointerEnter={enter(id)} onPointerLeave={leave} onClick={(e) => { if (!drag.current?.moved) { clearTimeout(wait.current); openTitle(id, e.currentTarget.querySelector(".poster")); } }}>
                   <Poster id={id} sizes={row.big ? "(max-width: 700px) 56vw, 330px" : undefined} />
                 </button>

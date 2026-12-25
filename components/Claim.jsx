@@ -11,6 +11,7 @@ const useSync = typeof window === "undefined" ? useEffect : useLayoutEffect;
 export default function Claim({ source, children }) {
   const s = sources[source];
   if (!s) throw new Error(`Claim: no source called "${source}" in data/sources.js`);
+  const text = [children].flat().filter((c) => typeof c !== "object").join(""); // empty when a figure fills the number in itself
   const [open, setOpen] = useState(false);
   const pinned = useRef(false);
   const timer = useRef(null);
@@ -59,7 +60,7 @@ export default function Claim({ source, children }) {
         className="claim-num"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        aria-label={`${[children].flat().filter((c) => typeof c !== "object").join("")} (show source)`.trim()}
+        aria-label={text ? `${text} (show source)` : undefined}
         onClick={() => { if (open && pinned.current) close(); else { show(); pinned.current = true; } }}
       >
         {children}

@@ -73,7 +73,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 
 /* Spot the mistake */
 .quiz { outline: none; }
-.quiz h4 { font: 500 0.875rem/1.4 var(--mono); margin-bottom: 0.35rem; }
+.quiz :is(h3, h4) { font: 500 0.875rem/1.4 var(--mono); margin-bottom: 0.35rem; }
 .quiz-text { max-width: 64ch; margin-bottom: 1.3rem; }
 .quiz-text + p { margin-top: 0; }
 .math-text { white-space: pre-line; overflow-wrap: break-word; }
@@ -168,7 +168,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 .steer-key .track-range { width: 26px; }
 .steer-key .track-majority { height: 14px; }
 .steer-state { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 12px 40px; padding: 18px 0 20px; border-top: 1px solid var(--rule); }
-.steer-state h4 { font: 900 1.15rem/1.2 var(--display); letter-spacing: -0.03em; }
+.steer-state :is(h3, h4) { font: 900 1.15rem/1.2 var(--display); letter-spacing: -0.03em; }
 .steer-swing { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 0.5rem; font: 500 0.875rem/1.4 var(--mono); }
 .steer-swing .text-btn { padding: 2px 0; }
 .steer-swing label { min-height: 26px; padding-top: 3px; }

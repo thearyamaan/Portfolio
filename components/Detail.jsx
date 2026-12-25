@@ -7,7 +7,7 @@ import { resumes } from "@/data/profile";
 import { titles } from "@/data/titles";
 import { progressOf } from "@/lib/progress";
 import Claim from "./Claim";
-import Poster, { usePhoto } from "./home/Poster";
+import Poster, { posterName, usePhoto } from "./home/Poster";
 import Wordmark from "./home/Wordmark";
 import { Close, Down, Out, Play } from "./icons";
 import Rich from "./Rich";
@@ -95,7 +95,7 @@ export default function Detail({ id, under }) {
             <h3 id="more">More like this</h3>
             <ul className="more">
               {t.more.map((m) => (
-                <li key={m}><button type="button" className="card-face" aria-label={`${titles[m].name}. ${titles[m].tags.join(", ")}`} onClick={(e) => openTitle(m, e.currentTarget.querySelector(".poster"))}><Poster id={m} sizes="(max-width: 700px) 30vw, 200px" /></button></li>
+                <li key={m}><button type="button" className="card-face" aria-label={posterName(m, now)} onClick={(e) => openTitle(m, e.currentTarget.querySelector(".poster"))}><Poster id={m} sizes="(max-width: 700px) 30vw, 200px" /></button></li>
               ))}
             </ul>
           </section>

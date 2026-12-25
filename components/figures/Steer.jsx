@@ -32,7 +32,7 @@ function Swing({ id, state, swing, setSwing }) {
 function State({ state, year, swing, setSwing, picked, onPick }) {
   const [result, setResult] = useState(null);
   const id = useId();
-  const { name, seats, majority, government, opposition } = state;
+  const { name, seats, majority, government, opposition } = state, Name = onPick ? "h3" : "h4";
 
   useEffect(() => { runElection(`steer-${state.code}`, state, swing, setResult); }, [state, swing]);
 
@@ -43,7 +43,7 @@ function State({ state, year, swing, setSwing, picked, onPick }) {
   return (
     <section className="steer-state" aria-labelledby={`${id}-name`}>
       <div className="steer-left">
-        <h4 id={`${id}-name`}>{name}</h4>
+        <Name id={`${id}-name`}>{name}</Name>
         <p className="mono small quiet" title={cite("seats2027")}>{seats} seats, {majority} for a majority</p>
         {past ? (
           <p className="steer-score">

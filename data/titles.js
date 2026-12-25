@@ -136,7 +136,7 @@ export const titles = {
   },
   "rank-217": {
     name: "Rank 217, Delhi", mark: ["Rank", "217"], art: "rank217", cv: "quant-finance",
-    tags: ["MVPP", "Formerly JSTSE", "Delhi"], meta: ["MVPP, formerly JSTSE", "Delhi", "School"],
+    tags: ["MVPP", "Formerly JSTSE", "Delhi"], meta: ["MVPP, formerly JSTSE", "Delhi"],
     stat: ["217", "rank in Delhi, MVPP (formerly JSTSE)", "cv"],
     synopsis: "I ranked {217|cv} in Delhi in the MVPP exam, which used to be called JSTSE.",
     more: ["delhi-scholarship", "brics-maths", "behes-medals"],
@@ -165,7 +165,7 @@ export const titles = {
     name: "4 Behes Medals", mark: ["Four", "medals"], art: "medals", photo: "behes-debate.jpg", cv: "consulting",
     tags: ["Debate", "Behes", "4 medals"], meta: ["Behes debate"],
     stat: ["4", "medals in Behes debate", "cv"],
-    synopsis: "I debate competitively, and I have {4|cv} medals from Behes.",
+    synopsis: "I\u2019ve won {4|cv} medals in Behes debate.",
     more: ["mimansa", "becon", "commonwealth-essay"],
   },
   "ai-security-workshop": {
