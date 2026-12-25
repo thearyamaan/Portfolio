@@ -4,3 +4,9 @@ out
 .DS_Store
 *.log
 .env*
+
+# Resumes with a phone number: kept on this computer only
+resumes-original
+
+# Working notes (facts, spec): kept on this computer only, because this repo is public
+docs

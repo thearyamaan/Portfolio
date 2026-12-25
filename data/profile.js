@@ -1,398 +1,291 @@
 // ---------------------------------------------------------------------------
-// All site copy lives here. Components hold layout only.
+// All site copy lives here, and all of it comes from docs/facts.md.
+// Components hold layout only. Numbers shown on the page are wrapped in <Claim>,
+// which points at an entry in data/sources.js.
 // ---------------------------------------------------------------------------
 
 export const identity = {
   name: "Aryamaan Upadhyay",
-  role: "Computer Science undergraduate, MIT Bengaluru",
-  summary:
-    "I work on how institutions hold up against new technology — evaluating frontier models against verifiable ground truth, modelling why governance stalls, and building the tools that make the analysis usable. I also write: poetry, scripts and editorial.",
+  degree: "B.Tech Computer Science and Engineering",
+  institute: "Manipal Institute of Technology Bengaluru (MAHE)",
+  year: "second year",
+  semester: "Semester 4 from January 2027",
+  cgpa: "7.57",
+  aGrades: ["Computational Mathematics II", "Discrete Mathematical Structures", "Data Analytics"],
 };
-
-// One PDF per audience. The files live in public/resume/ under these exact
-// names; the picker opens whichever the visitor chooses.
-export const resumes = [
-  {
-    id: "ai",
-    label: "AI & Engineering",
-    tagline: "LLM evaluation, machine learning, full-stack",
-    file: "/resume/Aryamaan-Upadhyay-AI-Engineering.pdf",
-    focus: [
-      "Model evaluation at Handshake AI",
-      "Deep learning at Personifwy, via IIT Kharagpur",
-      "CivicLens, FinCalc, independent eval research",
-    ],
-  },
-  {
-    id: "finance",
-    label: "Finance & Analytics",
-    tagline: "Financial analytics, fintech, quantitative tooling",
-    file: "/resume/Aryamaan-Upadhyay-Finance-Analytics.pdf",
-    focus: [
-      "SEC filing extraction and verification",
-      "Finlatics cases on pricing and profitability",
-      "FinCalc compounding models",
-    ],
-  },
-  {
-    id: "writing",
-    label: "Writing & Editorial",
-    tagline: "Poetry, scriptwriting, editing",
-    file: "/resume/Aryamaan-Upadhyay-Writing-Editorial.pdf",
-    focus: [
-      "Founding editor, Literature Society newsletter",
-      "Lead script writer, NEC 2026",
-      "First place, alèy 2026 poetry competition",
-    ],
-  },
-];
-
-export const metrics = [
-  { prefix: "AIR ", value: 217, suffix: "", label: "MVPP Government Scholarship" },
-  { prefix: "", value: 100, suffix: "%", label: "BRICS Mathematics Challenge" },
-  { prefix: "", value: 15, suffix: "+", label: "Domains evaluated for frontier models" },
-  { prefix: "", value: 11, suffix: "", label: "Experts on the ISM panel" },
-];
 
 export const contact = {
   email: "the.aryamaan.upadhyay@gmail.com",
-  phone: "+91 70114 34159",
-  location: "Bengaluru, India",
-  linkedin: "https://www.linkedin.com/in/aryamaan-upadhyay-ishie/",
+  linkedin: "https://www.linkedin.com/in/aryamaan-upadhyay-ishie",
   github: "https://github.com/thearyamaan",
 };
 
-export const research = [
-  {
-    id: "deepfakes",
-    title:
-      "Deepfakes in India: Institutional Vulnerability, Governance Barriers, and an Interpretive Structural Model of Critical Success Factors",
-    venue: "Department of Management Studies, IIT Delhi",
-    role: "Research Intern, under Prof. Ravi Shankar",
-    period: "Jul 2026",
-    status: "Full paper in preparation for submission",
-    abstract:
-      "Indian policy commentary catalogues the gaps in deepfake governance without saying which to close first. Eleven screened experts judged all fifteen pairwise relationships among six critical success factors; the results were resolved into a hierarchy and classified by driving power and dependence.",
-    finding:
-      "Legal Framework Strength is the sole root driver — every expert endorsed its influence on governance protocols, which mediate everything downstream. Coordination, enforcement capacity and platform accountability sit at identical coordinates and move as one triad. Workforce training is driven from above but operationally detached, so it needs its own mandate rather than being assumed as a by-product.",
-    methods: [
-      "Interpretive Structural Modelling",
-      "MICMAC analysis",
-      "Expert elicitation",
-      "Sensitivity analysis",
-    ],
-    contributions: [
-      "Derived seven candidate success factors from the regulatory, institutional and technological literature; carried the six actionable ones into pairwise judgement.",
-      "Screened sixteen responses to a panel of eleven on pre-stated inclusion and response-quality criteria.",
-      "Built the consensus matrix and transitive closure, which added two implied links.",
-      "Established robustness: the hierarchy holds from 64 to 73 per cent consensus.",
-      "Authored the manuscript, including a full audit trail of votes, matrices and level partitions.",
-    ],
-  },
-  {
-    id: "llm-eval",
-    title:
-      "A failure-mode taxonomy for document-grounded question answering in frontier models",
-    venue: "Independent research",
-    role: "Author",
-    period: "2026 — ongoing",
-    status: "In progress, built on an original test set",
-    abstract:
-      "Evaluation work surfaces the same failures repeatedly: fabricated figures, incomplete traversal of long lists, wrong-column reads in dense tables. This organises those patterns into a taxonomy and tests them against an original set, so the failures can be measured rather than reported anecdotally.",
-    methods: ["Failure-mode taxonomy", "Test-set construction", "Document-grounded QA"],
-    contributions: [
-      "Building the test data independently of platform work, so the set can be published alongside the findings.",
-    ],
-  },
-  {
-    id: "cvit",
-    title: "CVIT Summer School on AI",
-    venue: "IIIT Hyderabad",
-    role: "Selected Participant",
-    period: "2026",
-    status: "Completed",
-    abstract:
-      "CVIT's intensive programme on computer vision and machine learning, drawing participants from across the country.",
-    methods: ["Computer vision", "Deep learning", "Research methodology"],
-    contributions: [
-      "Selected in first year, against a cohort drawn largely from senior undergraduates and postgraduates.",
-    ],
-  },
+// The files live in public/resumes/. The picker and the command palette both read this list.
+export const resumes = [
+  { id: "research", label: "Research", pages: 2, file: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf", keywords: "academic cv phd lab" },
+  { id: "ai-ml", label: "AI and machine learning", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_AI_ML.pdf", keywords: "data science engineering" },
+  { id: "quant-finance", label: "Quant and finance", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf", keywords: "finance trading markets probability" },
+  { id: "consulting", label: "Consulting", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", keywords: "strategy business analytics" },
 ];
 
-// MICMAC coordinates as reported in the paper (Table 6).
-// IACM, CBE and PAML are exactly co-located at dependence 5 / driving 3.
-export const micmac = {
-  axisMax: 7,
-  caption: "11 experts · 15 pairwise judgements · two-thirds consensus",
-  note: "Hierarchy invariant from 64% to 73% consensus. The Linkage quadrant is empty.",
+export const sections = [
+  { id: "forecasting", n: 1, label: "Forecasting" },
+  { id: "failure", n: 2, label: "Failure" },
+  { id: "governance", n: 3, label: "Governance" },
+  { id: "work", n: 4, label: "Work" },
+  { id: "writing", n: 5, label: "Writing" },
+  { id: "contact", n: 6, label: "Contact" },
+];
+
+// §1. Per-seat Brier scores on the 2022 elections (lower is better).
+export const modelComparison = [
+  { name: "The simpler model", brier: 0.387, mine: true },
+  { name: "Ridge regression", brier: 0.399 },
+  { name: "Gradient boosting", brier: 0.41 },
+  { name: "Repeat the last election", brier: 0.523 },
+];
+
+// §2. The six error types, with the definitions used while labelling (from the repo's README).
+export const errorTypes = [
+  { id: "calculation error", name: "Calculation error", short: "Right method, wrong arithmetic, algebra or counting" },
+  { id: "wrong formula or concept", name: "Wrong formula or concept", short: "A formula, theorem or definition that is false or does not apply" },
+  { id: "invalid logical step", name: "Invalid logical step", short: "The conclusion does not follow, though no formula is wrong" },
+  { id: "misread the problem", name: "Misread the problem", short: "Contradicts, drops or swaps something the problem states" },
+  { id: "unjustified assumption", name: "Unjustified assumption", short: "Relies on something neither given nor proved" },
+  { id: "other", name: "Other", short: "None of these fits, or the step looks correct" },
+];
+
+// Adjusted Rand index with the layer-7 clusters, from the repo's README.
+export const clusterAgreement = { dataset: 0.41, label: 0.23, chance: 0.06 };
+
+// §3. Six success factors and every pairwise vote (paper, Table 2; 11 experts).
+// forward = experts who said the first factor drives the second; reverse = the other way round.
+// An expert who said both counts in both, so the two can add up to more than 11.
+export const governance = {
+  experts: 11,
+  primary: 8, // the paper's rule: two-thirds of the panel
   factors: [
-    { code: "LFS", name: "Legal Framework Strength", driving: 6, dependence: 1 },
-    { code: "IGP", name: "Institutional Governance Protocols", driving: 5, dependence: 2 },
-    { code: "IACM", name: "Inter-Agency Coordination", driving: 3, dependence: 5 },
-    { code: "CBE", name: "Capacity Building for Enforcement", driving: 3, dependence: 5 },
-    { code: "PAML", name: "Platform Accountability & Labelling", driving: 3, dependence: 5 },
-    { code: "WCT", name: "Workforce Capability and Training", driving: 1, dependence: 3 },
+    { code: "LFS", name: "Legal Framework Strength" },
+    { code: "IGP", name: "Institutional Governance Protocols" },
+    { code: "IACM", name: "Inter-Agency Coordination" },
+    { code: "CBE", name: "Capacity Building for Enforcement" },
+    { code: "PAML", name: "Platform Accountability and Labelling" },
+    { code: "WCT", name: "Workforce Capability and Training" },
+  ],
+  votes: [
+    { from: "LFS", to: "IGP", forward: 11, reverse: 5 },
+    { from: "LFS", to: "IACM", forward: 9, reverse: 4 },
+    { from: "LFS", to: "CBE", forward: 10, reverse: 2 },
+    { from: "LFS", to: "PAML", forward: 10, reverse: 6 },
+    { from: "LFS", to: "WCT", forward: 8, reverse: 1 },
+    { from: "IGP", to: "IACM", forward: 11, reverse: 6 },
+    { from: "IGP", to: "CBE", forward: 9, reverse: 6 },
+    { from: "IGP", to: "PAML", forward: 9, reverse: 4 },
+    { from: "IGP", to: "WCT", forward: 10, reverse: 6 },
+    { from: "IACM", to: "CBE", forward: 9, reverse: 7 },
+    { from: "IACM", to: "PAML", forward: 9, reverse: 8 },
+    { from: "IACM", to: "WCT", forward: 7, reverse: 4 },
+    { from: "CBE", to: "PAML", forward: 10, reverse: 4 },
+    { from: "CBE", to: "WCT", forward: 7, reverse: 7 },
+    { from: "PAML", to: "WCT", forward: 6, reverse: 6 },
   ],
 };
 
-export const ismLevels = [
-  { level: "III", role: "Outcomes", items: ["IACM", "CBE", "PAML", "WCT"] },
-  { level: "II", role: "Mediator", items: ["IGP"] },
-  { level: "I", role: "Driver", items: ["LFS"] },
-];
-
-export const consensusLinks = [
-  { link: "LFS → IGP", votes: "11 / 11", note: "Unanimous" },
-  { link: "IGP → IACM", votes: "11 / 11", note: "Unanimous" },
-  { link: "IGP → WCT", votes: "10 / 11", note: "" },
-  { link: "IACM ↔ PAML", votes: "8 / 11", note: "Strongest mutual" },
-];
-
-// Every pairwise judgement from Table 3 of the paper, in survey order.
-// dir: "V" one-way, "X" mutual, "O" below the two-thirds threshold.
-export const voteLedger = [
-  { pair: "LFS → IGP", votes: "11/11", dir: "V" },
-  { pair: "LFS → IACM", votes: "9/11", dir: "V" },
-  { pair: "LFS → CBE", votes: "10/11", dir: "V" },
-  { pair: "LFS → PAML", votes: "10/11", dir: "V" },
-  { pair: "LFS → WCT", votes: "8/11", dir: "V" },
-  { pair: "IGP → IACM", votes: "11/11", dir: "V" },
-  { pair: "IGP → CBE", votes: "9/11", dir: "V" },
-  { pair: "IGP → PAML", votes: "9/11", dir: "V" },
-  { pair: "IGP → WCT", votes: "10/11", dir: "V" },
-  { pair: "IACM → CBE", votes: "9/11", dir: "V" },
-  { pair: "IACM ↔ PAML", votes: "8/11", dir: "X" },
-  { pair: "IACM · WCT", votes: "7/11", dir: "O" },
-  { pair: "CBE → PAML", votes: "10/11", dir: "V" },
-  { pair: "CBE · WCT", votes: "7/11", dir: "O" },
-  { pair: "PAML · WCT", votes: "6/11", dir: "O" },
-];
-
+// §4
 export const experience = [
   {
-    id: "handshake",
-    org: "Handshake AI",
-    role: "AI Model Evaluation Fellow",
-    period: "Jul 2026 — Present",
+    org: "Bluestock Fintech",
+    role: "Data Analyst Intern",
+    period: "Dec 2026 to Feb 2027",
     mode: "Remote",
-    stack: ["Prompt design", "Primary-source verification", "Failure analysis"],
-    points: [
-      "Design adversarial multi-hop prompts across fifteen domains to surface hallucination, retrieval and reasoning failures in frontier models with web search.",
-      "Extract and verify figures from primary financial documents — SEC 10-K, 10-KSB and DEF 14A filings, property schedules, executive compensation tables.",
-      "Identify recurring failure modes, from fabricated figures to wrong-column reads in dense tables, and document each with a source-grounded trajectory.",
-    ],
   },
   {
-    id: "iitd",
-    org: "IIT Delhi",
-    role: "Research Intern, Dept. of Management Studies",
+    org: "HPC-IBM Research Center, MIT Bengaluru",
+    role: "Election forecasting research",
+    period: "2026 to now",
+    note: "The 690-seat forecast in §1, written up as a 27-page technical report.",
+    see: "forecasting",
+  },
+  {
+    org: "Department of Management Studies, IIT Delhi",
+    role: "Deepfake governance research, with Prof. Ravi Shankar",
     period: "Jul 2026",
-    mode: "New Delhi",
-    stack: ["ISM", "MICMAC", "Survey design", "Policy analysis"],
-    points: [
-      "Modelled six governance factors into a three-level hierarchy using ISM and MICMAC.",
-      "Ran the expert elicitation end to end: instrument design, screening, matrix construction, closure.",
-      "Turned a preliminary review into a full manuscript at the supervisor's request.",
-    ],
+    note: "The expert survey in §3, now a working paper.",
+    see: "governance",
   },
   {
-    id: "personifwy",
+    org: "Handshake AI",
+    role: "Fellowship: AI training and evaluation work",
+    period: "Ended Oct 2026",
+    mode: "Remote",
+  },
+  {
     org: "Personifwy",
-    role: "AI Intern, via 1Stop with Kshitij, IIT Kharagpur",
-    period: "Dec 2025 — Apr 2026",
+    role: "AI Intern",
+    period: "Feb to Apr 2026",
     mode: "Remote",
-    stack: ["TensorFlow", "CNNs", "Transfer learning", "NLP"],
-    points: [
-      "Built four deep learning projects in TensorFlow spanning NLP and computer vision.",
-      "Pet face classification with a CNN using transfer learning and data augmentation.",
-      "Landmark detection framed as regression-based keypoint localisation.",
-    ],
-  },
-  {
-    id: "finlatics",
-    org: "Finlatics",
-    role: "Business Analytics Programme",
-    period: "Dec 2025 — Jul 2026",
-    mode: "Remote",
-    stack: ["MECE", "Power BI", "Regression", "Excel"],
-    points: [
-      "Solved cases on profitability, pricing strategy and tourism using the MECE framework.",
-      "Built forecasts, what-if scenarios, regression models and interactive dashboards.",
-    ],
+    note: "Followed a two-month AI training programme (Dec 2025 to Jan 2026) run by 1Stop with Kshitij, IIT Kharagpur. I built four TensorFlow models: text classification, object detection, pet face classification and landmark detection.",
   },
 ];
 
 export const projects = [
   {
     name: "CivicLens",
-    context: "Vibe2Ship Hackathon — Coding Ninjas & Google for Developers",
+    context: "Built at the Vibe2Ship hackathon",
     description:
-      "Civic reporting that skips the complaint form. A citizen photographs the problem; the model classifies damage by type and severity, and Cloud Functions route the report to the right department.",
-    architecture: [
-      "Gemini Vision classifies damage type and severity from the photo",
-      "Real-time map with severity-coded pins and role-based citizen and authority views",
-      "Learned React and Firebase during the hackathon itself",
+      "Gemini Vision sorts citizens' photo reports by type and severity, then a live map routes each one to the right department.",
+    links: [
+      { label: "Open the app", href: "https://civiclens-66030.web.app" },
+      { label: "Code", href: "https://github.com/thearyamaan/civiclens" },
     ],
-    stack: ["React", "Firebase", "Firestore", "Gemini Vision", "Cloud Functions", "Maps API"],
   },
   {
     name: "FinCalc",
-    context: "Indian investment returns calculator",
+    context: "Python and Streamlit",
     description:
-      "A calculator for the questions people actually ask: what a monthly plan compounds to, and whether a deposit beats a fund at a given rate. The engine runs live further down this page.",
-    architecture: [
-      "SIP future value, compound growth and quarterly FD compounding",
-      "Synced slider and exact-entry inputs, lakh and crore formatting",
-      "Growth charts and year-by-year tables",
+      "Compares what a monthly plan (SIP), a lump sum and a fixed deposit would return, with growth charts and year-by-year tables.",
+    links: [
+      { label: "Open the app", href: "https://fincalc-py.streamlit.app" },
+      { label: "Code", href: "https://github.com/thearyamaan/fincalc" },
     ],
-    stack: ["Python", "Streamlit", "Pandas", "NumPy", "Matplotlib"],
   },
   {
     name: "Adaptive Heat-Safe Work System",
-    context: "Hardware and IoT",
+    context: "Group concept for a Semester 2 course, not built",
     description:
-      "Outdoor workers get heat-stress guidance after the fact, if at all. This reads biometric and environmental streams from wearable sensors and turns them into live exposure thresholds for the site.",
-    architecture: [
-      "Wearable array captures body and ambient conditions continuously",
-      "Python layer computes rolling heat-stress indices per worker",
-      "Breaches escalate as site-level alerts, not individual notifications",
-    ],
-    stack: ["Wearable sensors", "Python", "Real-time analytics"],
+      "Wearable tags and site sensors would sort construction workers into green, yellow or red heat risk and set micro-break schedules.",
+    links: [],
   },
 ];
-
-export const analytics = {
-  programme: "Business Analytics & Strategy, Finlatics",
-  period: "Dec 2025 — Jul 2026",
-  applications: [
-    { area: "Profitability", method: "Regression and driver decomposition" },
-    { area: "Tourism", method: "Predictive analytics on demand seasonality" },
-    { area: "Pricing", method: "Scenario and what-if analysis" },
-    { area: "Reporting", method: "Power BI dashboards, MECE-structured" },
-  ],
-};
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Java", "C", "C++ (learning)", "SQL (learning)"] },
+  "Python",
+  "SQL",
+  "PyTorch",
+  "Hugging Face Transformers",
+  "TensorFlow",
+  "Clustering (PCA, k-means, UMAP)",
+  "NLP",
+  "LLM evaluation",
+];
+
+// The "Everything else" record. `claim` marks an entry whose number has a source note.
+export const record = [
   {
-    group: "ML & AI",
-    items: ["TensorFlow", "CNNs", "Transfer learning", "NLP", "Gemini API", "LLM red-teaming"],
+    title: "Leading now",
+    items: [
+      { what: "President", where: "The Literature Society, MIT Bengaluru" },
+      { what: "Joint Secretary", where: "IEEE Computational Intelligence Society, MIT Bengaluru", note: "Ran a one-day AI security workshop on 27 October 2026" },
+      { what: "Class Representative", where: "CS17", votes: [["47 of 59", "first year"], ["63 of 63", "second year"]] },
+      { what: "Associate", where: "Office of Alumni Relations, MIT Bengaluru" },
+      { what: "Member", where: "Student Research Committee, Research Office, MIT Bengaluru" },
+      { what: "Ambassador", where: "SAGE" },
+    ],
   },
   {
-    group: "Web & Cloud",
-    items: ["React", "Next.js", "Streamlit", "Firebase", "Cloud Functions", "Vercel"],
+    title: "Led before",
+    items: [
+      { what: "Content team", where: "MAHE Innovation Centre (E-Cell)", note: "About one year" },
+      { what: "Newsletter editor", where: "Mimansa debate club" },
+      { what: "Organising committee", where: "Falak, Rubaru and Techsolstice" },
+      { what: "Host", where: "Becon (Bengaluru) and the Office of Alumni Relations' inaugural event" },
+    ],
   },
   {
-    group: "Data & Analytics",
-    items: ["Pandas", "NumPy", "Matplotlib", "Power BI", "Excel", "ISM / MICMAC"],
+    title: "Honours",
+    items: [
+      { what: "1st place", where: "Rhyme and Rhythm poetry competition, alèy 2026", note: "For “A Latitude of Labour”, printed in full in §5", see: "writing" },
+      { what: "Bronze Award", where: "Queen's Commonwealth Essay Competition 2023, Royal Commonwealth Society" },
+      { what: "4 medals", where: "Behes debate", claim: "own" },
+      { what: "Rank 217, Delhi", where: "MVPP (formerly JSTSE)", claim: "own" },
+      { what: "Delhi Government scholarship", where: "School" },
+      { what: "BRICS Mathematics Challenge", where: "School" },
+      { what: "Forward badge", where: "McKinsey.org, December 2026" },
+    ],
   },
   {
-    group: "Finance",
-    items: ["Time value of money", "SEC filings", "MECE case analysis", "Compounding maths"],
+    title: "Courses and certificates",
+    items: [
+      { what: "CVIT Summer School", where: "IIIT Hyderabad, 2026", note: "AI and computer vision. Selected as a first-year student" },
+      { what: "Business Analytics Program", where: "Finlatics, December 2025 to July 2026" },
+      { what: "Forward", where: "McKinsey.org, December 2026" },
+      { what: "Gemini Certified Student", where: "Google for Education, February 2026" },
+      { what: "Copado Certified: Copado AI", where: "Copado, July 2026" },
+      { what: "Claude Code 101", where: "Anthropic" },
+      { what: "India AI Impact Buildathon", where: "HCL GUVI, February 2026", note: "Certificate of participation" },
+      { what: "Vibe2Ship hackathon", where: "Coding Ninjas with Google for Developers", note: "Certificate of participation" },
+    ],
   },
 ];
 
-export const credentials = [
-  { name: "Claude Code 101", issuer: "Anthropic" },
-  { name: "Copado DevOps AI", issuer: "Copado" },
-  { name: "Gemini Certified Student", issuer: "Google" },
-  { name: "Business Analytics Programme", issuer: "Finlatics" },
-  { name: "India AI Impact Buildathon", issuer: "HCL GUVI" },
-  { name: "Smart India Hackathon 2026", issuer: "AI dementia-care platform, in progress" },
-  { name: "NISM Series V-A", issuer: "Mutual Fund Distributors, in progress" },
-  { name: "Bloomberg Market Concepts", issuer: "In progress" },
-];
-
-export const leadership = [
-  {
-    role: "Joint Secretary",
-    org: "IEEE Computational Intelligence Society",
-    note: "Organising a two-day AI security event — a prompt injection lecture and a hands-on jailbreak CTF. Lead sponsorship and grant outreach.",
-  },
-  {
-    role: "President",
-    org: "The Literature Society",
-    note: "Lead a seven-member core committee and am founding the society's bimonthly newsletter as a legacy publication.",
-  },
-  {
-    role: "Associate",
-    org: "Office of Alumni Relations",
-    note: "Run alumni outreach and weekly metric reports — one week reached 225 alumni, 145 new connections, 53 emails secured.",
-  },
-  {
-    role: "Member",
-    org: "Student Research Committee, Research Office",
-    note: "Supports research programming across the institute.",
-  },
-  {
-    role: "Working Committee",
-    org: "MAHE Innovation Centre (E-Cell), 2025–26",
-    note: "Scripted BECon Bengaluru and MOONSHOT; built the Entrepreneurship Summit brochure.",
-  },
-  {
-    role: "Student Ambassador",
-    org: "SAGE, Dept. of Internationalisation",
-    note: "Represents the institute to prospective and visiting international students.",
-  },
-  {
-    role: "Organising Committee",
-    org: "Falak · Techsolstice · Rubaru",
-    note: "Cultural, technical and MAHE-wide festivals.",
-  },
-];
-
-export const writing = {
-  lede:
-    "An engineer's precision applied to language, from metrical poetry to fact-checked research prompts.",
-  award: {
-    title: "A Latitude of Labour",
-    prize: "First place, Rhyme and Rhythm",
-    venue: "alèy 2026 Literature Festival, MILHS, MAHE Bengaluru",
-    theme: "Waves of Hope",
-  },
-  roles: [
-    {
-      role: "Founding Editor-in-Chief",
-      org: "The Literature Society Newsletter",
-      note: "Bimonthly online publication: essays, stories, poems, reviews and guest editorials from professors and alumni. Built an editorial board through open interviews so it outlasts my term.",
-    },
-    {
-      role: "Lead Script Writer",
-      org: "National Entrepreneurship Challenge 2026, E-Cell IIT Bombay",
-      note: "One of two lead writers for Team MIT BLR Visionaries — LinkedIn blog series, presentation scripts and voiceovers. Co-wrote the team's vision and tagline.",
-    },
-    {
-      role: "Newsletter Editor",
-      org: "Mimansa, Debate, Journalism & Public Speaking",
-      note: "Four medals across four editions of the Behes Debating Competition.",
-    },
-    {
-      role: "Founding Member and Editor",
-      org: "Cerebria, Mount Carmel School",
-      note: "Political Affairs and Social Issues desk; wrote, edited and proofread final editions.",
-    },
+// §5
+export const poem = {
+  title: "A Latitude of Labour",
+  award: "1st place, Rhyme and Rhythm poetry competition, alèy 2026",
+  stanzas: [
+    [
+      "Diurnal, the construction-song, the restless sun,",
+      "Which bodes an innate sway and bears us through the day,",
+      "And to a small dichotomy: the wish that's won,",
+      "And that belated bane the guilt will not allay.",
+      "Nocturnal comes the healing, waves of gentle quirks,",
+      "A pinch of pristine breath, and solemn stirring works.",
+    ],
+    [
+      "And are not waves of hope a sea, a boiling pot?",
+      "For who has seen a glimmer riding on the swell,",
+      "And not desired the stirring, not desired the lot",
+      "Of that which churns inside the ordinary shell?",
+      "In such a tide, that walks the banal and the mean,",
+      "Have waves of hope not drowned our race in quarantine?",
+    ],
+    [
+      "The strength of hope, I ask, is lodged in which terrain,",
+      "Which hemisphere? Is it invictus scroll's decree?",
+      "The page through which I keep aligning, once again?",
+      "Mother, is hope triangular? Then answer me:",
+      "Is hope but do, and fail, and not give up? Or thus:",
+      "Continuity makes fond illusions of us?",
+    ],
+    [
+      "\"So says the sand on which that boiling water lies,",
+      "It speaks of leaves calamity's own roads waylaid,",
+      "The leaves of passion, that prior pragmatism's prize,",
+      "In practised, proud propriety, now lowly made:",
+      "They fall, my child, and rise, and neither falls in vain,",
+      "For waves of hope are waves because they come again.",
+    ],
+    [
+      "\"You ask in which far hemisphere the strength abides;",
+      "It is not north, nor kind, nor anything you own.",
+      "A latitude of labour, and of longer tides,",
+      "A longitude that no invictus scroll has known.",
+      "The water holds no preference for whom to stir,",
+      "It stirs, and calls it waves of hope, and we concur.",
+    ],
+    [
+      "\"Do not ask if hope be triangular, dear one,",
+      "Nor if it rests on do, and fail, and not give in;",
+      "Philosophy's a raft the drowning build, or none,",
+      "Continuance, a hymn we hum against the din.",
+      "Only the leaves of passion, in propriety,",
+      "Return as waves of hope, each wound a piety.\"",
+    ],
+    [
+      "I stood there, ankle-deep; the cold went up my shin.",
+      "Her hand was on my shoulder, salt was on my lip.",
+      "I saw the cauldron then: no cage to keep me in,",
+      "But careful craft, a kitchen, and a steady grip.",
+      "That quarantine was school, and was not ever cage,",
+      "Each wave of hope, a line we copy, page on page.",
+    ],
+    [
+      "For hope is not a thing that waits to be believed,",
+      "It is a patient practice of believing best,",
+      "And greatness is not granted, nor is it received,",
+      "But practised in the water till it's manifest.",
+      "So stir me, mother, stir me, in that patient scope,",
+      "Till I am not the shore that waits, but waves of hope.",
+    ],
   ],
-  hosted: ["BECon Bengaluru chapter, IIT Delhi E-Cell", "Office of Alumni Relations inaugural event"],
 };
-
-export const education = {
-  degree: "B.Tech, Computer Science & Engineering",
-  institute: "Manipal Institute of Technology, Bengaluru",
-  marks: [
-    { label: "CGPA", value: "7.53" },
-    { label: "Class XII", value: "80%" },
-    { label: "Class X", value: "92%" },
-  ],
-};
-
-export const sections = [
-  { id: "research", label: "Research" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "finance", label: "Analysis" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "leadership", label: "Leadership" },
-  { id: "writing", label: "Writing" },
-  { id: "contact", label: "Contact" },
-];
