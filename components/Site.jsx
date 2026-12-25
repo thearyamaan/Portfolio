@@ -137,8 +137,8 @@ export default function Site({ children, paperData }) {
   }, []);
 
   const value = useMemo(
-    () => ({ paper, sound, gate, profile, ready, chooseProfile, openGate: () => setGate(true), setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, sound, gate, profile, ready, chooseProfile, setGate, setPaper, setSound]
+    () => ({ paper, sound, gate, profile, ready, chooseProfile, openGate: () => setGate(true), covered: gate || paper || !!dialog, openTitle: () => {}, playTitle: () => {}, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, gate, dialog, profile, ready, chooseProfile, setGate, setPaper, setSound]
   );
 
   return (

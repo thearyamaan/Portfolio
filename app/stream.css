@@ -72,3 +72,74 @@ html.gate { overflow: hidden; }
 .tag-new { display: inline-block; background: var(--acid); color: var(--on-acid); font: 600 0.6875rem/1 var(--mono); padding: 4px 6px; border-radius: 2px; margin-left: 10px; vertical-align: 0.12em; letter-spacing: 0; }
 .mark { display: block; font: 900 1rem/0.86 var(--display); letter-spacing: -0.055em; }
 .mark > span { display: block; white-space: nowrap; }
+
+/* ------------------------------------------------------------- billboard */
+
+.icon { flex: none; }
+.cta { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px 13px 18px; background: var(--ink); color: var(--paper); font: 700 1.0625rem/1.2 var(--body); border-radius: 4px; text-decoration: none; }
+.cta span { font-weight: 500; opacity: 0.72; }
+.cta:hover { background: var(--acid); color: var(--on-acid); }
+.cta-2 { background: #34343f; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.round { display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid #5c5c6b; border-radius: 50%; background: rgb(11 11 15 / 0.6); color: var(--ink); }
+.round:hover { border-color: var(--ink); }
+.tags { font: 400 0.8125rem/1.5 var(--mono); color: var(--ink-2); max-width: none; }
+
+.billboard { position: relative; height: clamp(620px, 94svh, 940px); overflow: clip; }
+.billboard-by { position: absolute; z-index: 3; top: calc(var(--bar) + clamp(8px, 3.4vh, 40px)); left: var(--edge); font: 700 1.0625rem/1.3 var(--body); }
+.billboard-by span { font: 400 1.125rem/1 var(--editorial); font-style: italic; color: var(--ink-2); }
+html.wait .slide { visibility: hidden; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.slide[data-now] { opacity: 1; visibility: visible; z-index: 1; }
+.slide-in { position: absolute; z-index: 2; left: var(--edge); bottom: 92px; width: min(43vw, 640px); container-type: inline-size; }
+.slide .tags { margin-top: 1.1rem; }
+.slide-line { margin: 0.7rem 0 1.5rem; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.42; max-width: 30em; min-height: 2.84em; }
+.billboard-foot { position: absolute; z-index: 3; inset: auto var(--edge) 24px var(--edge); display: flex; align-items: center; justify-content: space-between; }
+.dots { display: flex; align-items: center; gap: 2px; }
+.dots button:not(.round) { padding: 14px 4px; }
+.dots i { display: block; position: relative; width: 10px; height: 10px; border-radius: 5px; background: #5c5c6b; overflow: hidden; }
+.dots button:hover i { background: var(--ink-2); }
+.dots [aria-current] i { width: 46px; background: #44444f; }
+.dots [aria-current] i::after { content: ""; position: absolute; inset: 0; background: var(--acid); transform-origin: left; }
+.dots .round { width: 34px; height: 34px; margin-left: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide { transition: opacity 0.7s, visibility 0s 0.7s; }
+  .slide[data-now] { transition: opacity 0.7s, visibility 0s; }
+  .dots i { transition: width 0.3s; }
+  .dots i[data-run]::after { animation: hold var(--hold) linear both; }
+  @keyframes hold { from { transform: scaleX(0); } }
+}
+
+/* Title treatments. Each original gets its own trick. */
+.mark-690-seats span:last-child { color: transparent; -webkit-text-stroke: 0.028em var(--ink); }
+.mark-the-failure-files span:nth-child(2) { color: var(--red); width: fit-content; background: linear-gradient(var(--red), var(--red)) 0 47% / 100% 0.075em no-repeat; }
+.mark-who-governs-deepfakes span:last-child { text-shadow: 0.045em 0.035em 0 #952d9d, 0.09em 0.07em 0 var(--forecast); }
+
+/* Trailers: the live figures behind a title */
+.trailer { position: absolute; inset: 0; pointer-events: none; }
+.trailer canvas, .trailer svg { position: absolute; width: 100%; height: 100%; }
+.trailer-note { position: absolute; right: 0; bottom: 0; font: 400 0.75rem/1.4 var(--mono); color: var(--ink-2); }
+.billboard .trailer { inset: calc(var(--bar) + 6px) var(--edge) 96px 47vw; }
+.billboard .trailer-note { bottom: -58px; right: 60px; }
+.trailer-govern path { fill: none; stroke: #8c95ff; stroke-width: 3; }
+.trailer-govern rect { fill: #14142b; stroke: #8c95ff; stroke-width: 2.5; }
+.trailer-govern text { fill: var(--ink); font: 600 19px/1 var(--body); }
+.trailer-govern .root rect { fill: var(--forecast); stroke: var(--forecast); }
+@media (prefers-reduced-motion: no-preference) {
+  .building g { animation: arrive 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) both var(--t); }
+  .building path { stroke-dasharray: 1; animation: draw 0.8s ease-in-out both var(--t); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(26px) scale(0.86); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+}
+
+@media (max-width: 900px) {
+  .billboard { height: auto; padding: calc(var(--bar) + 40px) 0 80px; min-height: 100svh; display: grid; }
+  .billboard-by { top: calc(var(--bar) + 4px); }
+  .slide { position: relative; inset: auto; grid-area: 1 / 1; padding: calc(31svh + 46px) var(--edge) 0; align-self: start; }
+  .slide-in { position: static; width: 100%; max-width: 560px; }
+  .billboard .trailer { inset: 0 var(--edge) auto var(--edge); height: 31svh; }
+  .billboard .trailer-note { inset: calc(100% + 4px) 0 auto 0; font-size: 0.6875rem; }
+  .slide .mark { width: 78%; container-type: inline-size; }
+  .cta { font-size: 0.9375rem; padding: 12px 16px 12px 13px; gap: 7px; }
+  .actions { gap: 8px; }
+}
