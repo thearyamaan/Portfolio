@@ -29,7 +29,7 @@ export function References() {
     <section className="references wrap section" aria-label="References">
       <h2>References</h2>
       <ol>
-        {Object.entries(sources).map(([key, s]) => (
+        {Object.entries(sources).filter(([, s]) => !s.screen).map(([key, s]) => (
           <li key={key} id={`ref-${key}`}>
             {s.title}. {s.text} {s.href?.startsWith("http") && <a href={s.href}>{s.href.replace("https://", "")}</a>}
           </li>

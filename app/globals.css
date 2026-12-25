@@ -65,7 +65,7 @@ button { cursor: pointer; }
   background: var(--ink); color: var(--paper); border: 0; padding: 14px 16px 15px;
   font: 400 0.9rem/1.5 var(--body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal;
 }
-.claim-note b { display: block; font-weight: 700; margin-bottom: 2px; }
+.claim .claim-note b { display: block; font: 700 1em/1.4 var(--body); letter-spacing: 0; color: inherit; margin: 0 0 2px; }
 .claim-note a { display: inline-block; margin-top: 4px; }
 .claim-close { display: none; }
 @media (max-width: 760px) {

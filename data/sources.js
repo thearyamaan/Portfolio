@@ -101,24 +101,28 @@ export const sources = {
     own: true,
   },
   cv: {
+    screen: true, // cited on the screen version only, so paper mode leaves it out
     title: "My CV",
     text: "Listed on the PDF you can download here.",
     href: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf",
     link: "Research CV",
   },
   quantcv: {
+    screen: true,
     title: "My quant and finance CV",
     text: "Listed on the PDF you can download here. The note itself is not public yet.",
     href: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf",
     link: "Quant and Finance CV",
   },
   cases: {
+    screen: true,
     title: "My consulting CV",
     text: "The four cases are listed on the PDF you can download here.",
     href: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf",
     link: "Consulting and Strategy CV",
   },
   dates: {
+    screen: true,
     title: "Counted from the start and end dates",
     text: "Your browser works this out from the dates of the internship and today's date.",
   },

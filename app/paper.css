@@ -69,8 +69,9 @@ html.paper .cite a { text-decoration: none; }
 
 /* The bar on top of the paper (screen only) */
 .paper-bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); font: 400 0.875rem/1.2 var(--font-body), Arial, sans-serif; }
-.paper-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; min-height: 52px; max-width: 1100px; }
+html.paper .paper-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; min-height: 52px; max-width: 1100px; }
 .paper-bar nav { display: flex; flex-wrap: wrap; gap: 0 16px; margin-left: auto; }
+html.paper .ledger-links a + a { margin-left: 1em; }
 .paper-bar a, .paper-bar button { padding: 9px 0; text-decoration: none; }
 .paper-bar a:hover { text-decoration: underline; }
 .paper-bar button { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
