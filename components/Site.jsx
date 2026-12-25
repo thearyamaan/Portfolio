@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 // Site-wide switches (paper, dark) and the two dialogs. Dialog code only loads when opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
 const Palette = dynamic(() => import("./Palette"), { ssr: false });
+const Puzzle = dynamic(() => import("./Puzzle"), { ssr: false });
 
 const SiteContext = createContext(null);
 export const useSite = () => useContext(SiteContext);
@@ -20,6 +21,7 @@ const announce = () => window.dispatchEvent(new Event("themechange"));
 export default function Site({ children }) {
   const [paper, setPaperState] = useState(false);
   const [dark, setDarkState] = useState(false);
+  const [sound, setSoundState] = useState(false);
   const [dialog, setDialog] = useState(null);
   const printing = useRef(false);
 
@@ -46,6 +48,13 @@ export default function Site({ children }) {
     save("dark-chosen", "yes");
     save("theme", on ? "dark" : "light");
     announce();
+  }, []);
+
+  // Off on every visit: browsers only allow sound after a click anyway
+  const setSound = useCallback(async (on) => {
+    const s = await import("@/lib/sound");
+    if (on) s.soundOn(); else s.soundOff();
+    setSoundState(on);
   }, []);
 
   // Printing always uses the paper layout, then puts things back.
@@ -79,15 +88,29 @@ export default function Site({ children }) {
     return () => removeEventListener("keydown", key);
   }, []);
 
+  // The hidden puzzle: type "monte" anywhere outside a text box
+  useEffect(() => {
+    let typed = "";
+    const key = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+      if (e.target.closest?.("select, textarea, [contenteditable], input:not([type=range], [type=radio]), dialog")) { typed = ""; return; }
+      typed = (typed + e.key.toLowerCase()).slice(-5);
+      if (typed === "monte") { typed = ""; setDialog("puzzle"); }
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, []);
+
   const value = useMemo(
-    () => ({ paper, dark, setPaper, setDark, openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, dark, setPaper, setDark]
+    () => ({ paper, dark, sound, setPaper, setDark, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, dark, sound, setPaper, setDark, setSound]
   );
 
   return (
     <SiteContext.Provider value={value}>
       {children}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
+      {dialog === "puzzle" && <Puzzle onClose={() => setDialog(null)} />}
       {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}
     </SiteContext.Provider>
   );

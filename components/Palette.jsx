@@ -22,7 +22,7 @@ function match(value, search, keywords = []) {
 const fire = (name, after = 0) => setTimeout(() => dispatchEvent(new Event(name)), after);
 
 export default function Palette({ onClose }) {
-  const { paper, dark, setPaper, setDark } = useSite();
+  const { paper, dark, sound, setPaper, setDark, setSound, openPuzzle } = useSite();
   const box = useRef(null), input = useRef(null);
 
   useEffect(() => {
@@ -60,6 +60,7 @@ export default function Palette({ onClose }) {
             <Command.Item onSelect={go("fig-2")} keywords={["swing", "slider", "votes", "2027", "states"]}>Steer the forecast</Command.Item>
             <Command.Item onSelect={go("fig-5", () => fire("showfailure"))} keywords={["mistake", "quiz", "error", "wrong", "spot"]}>Show me a failure</Command.Item>
             <Command.Item onSelect={go("fig-7")} keywords={["ism", "micmac", "votes", "experts", "deepfake"]}>Change the consensus rule</Command.Item>
+            <Command.Item onSelect={run(openPuzzle)} keywords={["monte", "monty", "hall", "probability", "game", "doors"]}>Try a puzzle</Command.Item>
           </Command.Group>
           <Command.Group heading="Go to">
             <Command.Item onSelect={go("top")} keywords={["home", "start"]}>Top of the page</Command.Item>
@@ -74,6 +75,7 @@ export default function Palette({ onClose }) {
           <Command.Group heading="View">
             <Command.Item onSelect={run(() => setPaper(!paper))} keywords={["latex", "academic", "typeset", "mode"]}>{paper ? "Leave paper mode" : "Paper mode"}</Command.Item>
             {!paper && <Command.Item onSelect={run(() => setDark(!dark))} keywords={["theme", "night", "light", "dark"]}>{dark ? "Light mode" : "Dark mode"}</Command.Item>}
+            <Command.Item onSelect={run(() => setSound(!sound))} keywords={["audio", "tick", "mute"]}>{sound ? "Turn sound off" : "Turn sound on"}</Command.Item>
             <Command.Item onSelect={run(() => print())} keywords={["pdf", "save"]}>Print as a paper</Command.Item>
           </Command.Group>
         </Command.List>

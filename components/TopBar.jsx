@@ -5,7 +5,7 @@ import { sections } from "@/data/profile";
 import { useSite } from "./Site";
 
 export default function TopBar() {
-  const { paper, dark, setPaper, setDark, openPalette } = useSite();
+  const { paper, dark, sound, setPaper, setDark, setSound, openPalette } = useSite();
   const [keys, setKeys] = useState("Ctrl K");
   const [current, setCurrent] = useState(null);
 
@@ -31,6 +31,7 @@ export default function TopBar() {
         <div className="tools">
           <button type="button" className="tool" aria-pressed={paper} onClick={() => setPaper(!paper)} title="Re-typeset the page as an academic paper">Paper</button>
           <button type="button" className="tool" aria-pressed={dark} onClick={() => setDark(!dark)} title="Lab at night" disabled={paper}>Dark</button>
+          <button type="button" className="tool tool-sound" aria-pressed={sound} onClick={() => setSound(!sound)} title="A tick as balls land, a scratch as red marks are drawn">Sound</button>
           <button type="button" className="tool tool-menu" onClick={openPalette} aria-haspopup="dialog"><span>Menu</span><kbd aria-hidden="true">{keys}</kbd></button>
         </div>
       </div>
