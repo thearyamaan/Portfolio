@@ -1,0 +1,166 @@
+{
+ "seats": {
+  "bg": "#4c5bff",
+  "ink": "light"
+ },
+ "files": {
+  "bg": "#111224",
+  "ink": "light"
+ },
+ "govern": {
+  "bg": "#33113f",
+  "ink": "light"
+ },
+ "taxonomy": {
+  "bg": "#ece6d8",
+  "ink": "dark"
+ },
+ "bluestock": {
+  "bg": "#07335c",
+  "ink": "light"
+ },
+ "semester": {
+  "bg": "#9fd0ff",
+  "ink": "dark"
+ },
+ "waves": {
+  "bg": "#0c5f55",
+  "ink": "light"
+ },
+ "votes63": {
+  "bg": "#0b0b0f",
+  "ink": "light"
+ },
+ "forward": {
+  "bg": "#1d3a9e",
+  "ink": "light"
+ },
+ "cvit": {
+  "bg": "#d8d0ff",
+  "ink": "dark"
+ },
+ "rank217": {
+  "bg": "#0f3b2c",
+  "ink": "light"
+ },
+ "scholar": {
+  "bg": "#ffb020",
+  "ink": "dark"
+ },
+ "brics": {
+  "bg": "#f2eee3",
+  "ink": "dark"
+ },
+ "essay": {
+  "bg": "#3a1430",
+  "ink": "light"
+ },
+ "medals": {
+  "bg": "#0b2a4a",
+  "ink": "light"
+ },
+ "security": {
+  "bg": "#10231f",
+  "ink": "light"
+ },
+ "civic": {
+  "bg": "#0c2f45",
+  "ink": "light"
+ },
+ "fin": {
+  "bg": "#2a1d5c",
+  "ink": "light"
+ },
+ "pill": {
+  "bg": "#ff9ec7",
+  "ink": "dark"
+ },
+ "smriti": {
+  "bg": "#f3eee4",
+  "ink": "dark"
+ },
+ "heat": {
+  "bg": "#26140a",
+  "ink": "light"
+ },
+ "quotes": {
+  "bg": "#4b1fa3",
+  "ink": "light"
+ },
+ "nodes": {
+  "bg": "#0d3a5c",
+  "ink": "light"
+ },
+ "mic": {
+  "bg": "#15203f",
+  "ink": "light"
+ },
+ "papers": {
+  "bg": "#cfe6d6",
+  "ink": "dark"
+ },
+ "globe": {
+  "bg": "#0f5f78",
+  "ink": "light"
+ },
+ "checks": {
+  "bg": "#f6d9a8",
+  "ink": "dark"
+ },
+ "models4": {
+  "bg": "#23285f",
+  "ink": "light"
+ },
+ "bulb": {
+  "bg": "#ffd45c",
+  "ink": "dark"
+ },
+ "news": {
+  "bg": "#e6e0d0",
+  "ink": "dark"
+ },
+ "bursts": {
+  "bg": "#3c0f52",
+  "ink": "light"
+ },
+ "stage": {
+  "bg": "#161028",
+  "ink": "light"
+ },
+ "ribbon": {
+  "bg": "#5b1533",
+  "ink": "light"
+ },
+ "columns": {
+  "bg": "#1c3b45",
+  "ink": "light"
+ },
+ "tree": {
+  "bg": "#d3f3e4",
+  "ink": "dark"
+ },
+ "seal": {
+  "bg": "#24408e",
+  "ink": "light"
+ },
+ "loop": {
+  "bg": "#0b4a45",
+  "ink": "light"
+ },
+ "terminal": {
+  "bg": "#ded9f7",
+  "ink": "dark"
+ },
+ "bricks": {
+  "bg": "#ffc2ad",
+  "ink": "dark"
+ },
+ "ship": {
+  "bg": "#a6dbff",
+  "ink": "dark"
+ },
+ "latitude": {
+  "bg": "#062a40",
+  "ink": "light"
+ }
+}

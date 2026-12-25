@@ -3,7 +3,9 @@
 import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { profiles } from "@/data/titles";
 import { reducedMotion } from "@/lib/css";
+import Gate from "./home/Gate";
 
 // Site-wide state: paper mode, sound and the menus. Everything big loads only when it is opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
@@ -23,6 +25,9 @@ export default function Site({ children, paperData }) {
   const [Doc, setDoc] = useState(null); // the paper version, once loaded
   const [sound, setSoundState] = useState(false);
   const [dialog, setDialog] = useState(null);
+  const [gate, setGateState] = useState(false);
+  const [profile, setProfile] = useState(null); // who is watching: an id from data/titles.js, or null
+  const [ready, setReady] = useState(false);
   const printing = useRef(false), docReady = useRef(false);
 
   const needDoc = useCallback(async () => {
@@ -47,6 +52,26 @@ export default function Site({ children, paperData }) {
   useEffect(() => {
     if (document.documentElement.classList.contains("paper")) { setPaperState(true); needDoc(); }
   }, [needDoc]);
+
+  // The profile gate. The script in app/layout.jsx has already decided whether to show it.
+  const setGate = useCallback((on) => { document.documentElement.classList.toggle("gate", on); setGateState(on); }, []);
+  useEffect(() => {
+    let id;
+    try { id = sessionStorage.getItem("for"); } catch {}
+    if (profiles.some((p) => p.id === id)) setProfile(id);
+    setGateState(document.documentElement.classList.contains("gate"));
+    setReady(true);
+  }, []);
+  /** An id picks that profile and puts it in the address, ready to share. No id keeps things as they are. */
+  const chooseProfile = useCallback((id) => {
+    try { if (id || !sessionStorage.getItem("for")) sessionStorage.setItem("for", id ?? "anyone"); } catch {}
+    if (id) {
+      setProfile(id);
+      history.replaceState(history.state, "", `/?for=${id}`);
+      scrollTo({ top: 0, behavior: "instant" });
+    }
+    setGate(false);
+  }, [setGate]);
 
   // Off on every visit: browsers only allow sound after a click anyway
   const setSound = useCallback(async (on) => {
@@ -112,12 +137,13 @@ export default function Site({ children, paperData }) {
   }, []);
 
   const value = useMemo(
-    () => ({ paper, sound, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, sound, setPaper, setSound]
+    () => ({ paper, sound, gate, profile, ready, chooseProfile, openGate: () => setGate(true), setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, gate, profile, ready, chooseProfile, setGate, setPaper, setSound]
   );
 
   return (
     <SiteContext.Provider value={value}>
+      <Gate />
       <div id="app">{children}</div>
       {Doc && <Doc {...paperData} />}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}

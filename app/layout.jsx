@@ -30,14 +30,15 @@ export const metadata = {
 
 export const viewport = { themeColor: "#0B0B0F" };
 
-// Runs before the first paint, so a page left in paper mode never flashes the screen version.
-const restore = `(function(){try{if(localStorage.getItem("paper")==="on")document.documentElement.classList.add("paper")}catch(e){}})()`;
+// Runs before the first paint. A page left in paper mode opens that way, and the profile gate shows
+// once per visit: not with a ?for= link, not when the address points at a title, not in paper mode.
+const first = `(function(){try{var c=document.documentElement.classList;if(localStorage.getItem("paper")==="on"){c.add("paper");return}var f=(location.search.match(/[?&]for=(\\w+)/)||[])[1];if(f)sessionStorage.setItem("for",f);if(!sessionStorage.getItem("for")&&location.hash.length<2)c.add("gate");c.add("wait")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${editorial.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: restore }} />
+        <script dangerouslySetInnerHTML={{ __html: first }} />
       </head>
       <body>{children}</body>
     </html>

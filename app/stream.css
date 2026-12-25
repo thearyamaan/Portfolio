@@ -39,3 +39,36 @@ dialog::backdrop { background: rgb(5 5 8 / 0.78); }
 .palette [cmdk-item][data-selected="true"] { background: var(--acid); color: var(--on-acid); }
 .palette [cmdk-empty] { padding: 20px 18px; }
 @media (hover: none) { .palette [cmdk-item] { padding: 12px 18px; } }
+
+/* ---------------------------------------------------------- profile gate */
+
+.avatar { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.bar-who { width: 36px; margin-left: 6px; }
+.bar-who .avatar { border-radius: 4px; }
+.bar-who:hover .avatar { box-shadow: 0 0 0 2px var(--acid); }
+
+#gate { display: none; }
+html.gate #gate {
+  position: fixed; inset: 0; z-index: 70; overflow-y: auto; background: var(--paper);
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: clamp(22px, 4.5vh, 48px); padding: 76px 20px 40px;
+}
+html.gate { overflow: hidden; }
+#gate .logo { position: absolute; top: 6px; left: var(--edge); }
+#gate h2 { font: 900 clamp(2.1rem, 6.4vw, 4.75rem)/0.95 var(--display); letter-spacing: -0.06em; text-align: center; }
+#gate ul { display: grid; grid-template-columns: repeat(4, minmax(0, 200px)); gap: clamp(14px, 2.4vw, 34px); }
+#gate li a { display: block; text-decoration: none; text-align: center; font-weight: 500; color: var(--ink-2); }
+#gate li span { display: block; margin-top: 12px; line-height: 1.3; }
+#gate li a:hover, #gate li a:focus-visible, #gate li a[aria-current] { color: var(--ink); }
+#gate li a:hover .avatar, #gate li a:focus-visible .avatar, #gate li a[aria-current] .avatar { box-shadow: 0 0 0 4px var(--acid); }
+#gate li a:focus-visible { outline: 0; }
+.gate-skip { padding: 11px 24px; border: 1.5px solid var(--rule); border-radius: 3px; text-decoration: none; font-weight: 500; }
+.gate-skip:hover { border-color: var(--ink); }
+@media (max-width: 720px) { #gate ul { grid-template-columns: repeat(2, minmax(0, 150px)); } }
+@media (prefers-reduced-motion: no-preference) {
+  #gate .avatar { transition: box-shadow 0.15s, transform 0.25s; }
+  #gate li a:hover .avatar { transform: scale(1.05); }
+}
+
+.tag-new { display: inline-block; background: var(--acid); color: var(--on-acid); font: 600 0.6875rem/1 var(--mono); padding: 4px 6px; border-radius: 2px; margin-left: 10px; vertical-align: 0.12em; letter-spacing: 0; }
+.mark { display: block; font: 900 1rem/0.86 var(--display); letter-spacing: -0.055em; }
+.mark > span { display: block; white-space: nowrap; }
