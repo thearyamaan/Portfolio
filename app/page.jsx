@@ -1,19 +1,37 @@
-import { contact, experience, identity, poem, projects, record, resumes, skills } from "@/data/profile";
+import forecast from "@/public/data/forecast.json";
+import { PaperHead, References } from "@/components/PaperParts";
+import Contact from "@/components/sections/Contact";
+import Failure from "@/components/sections/Failure";
+import Forecasting from "@/components/sections/Forecasting";
+import Governance from "@/components/sections/Governance";
+import Hero from "@/components/sections/Hero";
+import Work from "@/components/sections/Work";
+import Writing from "@/components/sections/Writing";
+import Site from "@/components/Site";
+import StatusStrip from "@/components/StatusStrip";
+import TopBar from "@/components/TopBar";
 
-// Plain listing of the new content. STEP 1 gives it its design.
+// The figures fetch the full forecast.json themselves. The page itself only needs these.
+const { summary_2022: summary, miss_2017: sentence, backtest_2017_up: up2017 } = forecast;
+const miss = { sentence, seats: up2017.seats, party: up2017.parties["BJP+"] };
+
 export default function Page() {
   return (
-    <main>
-      <h1>{identity.name}</h1>
-      <p>{identity.degree}, {identity.institute}, {identity.year}</p>
-      <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-      <ul>{resumes.map((r) => <li key={r.id}><a href={r.file} download>{r.label}</a></li>)}</ul>
-      <ul>{experience.map((e) => <li key={e.org}>{e.org}: {e.role}, {e.period}</li>)}</ul>
-      <ul>{projects.map((p) => <li key={p.name}>{p.name}: {p.description}</li>)}</ul>
-      <p>{skills.join(", ")}</p>
-      {record.map((g) => <ul key={g.title}>{g.items.map((i) => <li key={i.what + i.where}>{i.what}, {i.where}</li>)}</ul>)}
-      <h2>{poem.title}</h2>
-      {poem.stanzas.map((s, i) => <p key={i}>{s.join(" / ")}</p>)}
-    </main>
+    <Site>
+      <a className="skip" href="#forecasting">Skip to the research</a>
+      <StatusStrip />
+      <TopBar />
+      <main>
+        <PaperHead summary={summary} />
+        <Hero />
+        <Forecasting summary={summary} miss={miss} />
+        <Failure />
+        <Governance />
+        <Work />
+        <Writing />
+        <Contact />
+        <References />
+      </main>
+    </Site>
   );
 }

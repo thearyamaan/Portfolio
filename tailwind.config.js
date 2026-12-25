@@ -1,26 +1,24 @@
 /** @type {import('tailwindcss').Config} */
+// Design tokens. The values are CSS variables, set in app/globals.css for paper,
+// dark ("lab at night") and paper mode, so a colour is only ever defined in one place.
 module.exports = {
-  content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./data/**/*.{js,jsx}"],
+  content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        base: "#100E0C",
-        surface: "#191510",
-        raised: "#221D16",
-        line: "#302A21",
-        ivory: "#F4EFE6",
-        muted: "#A89E8E",
-        dim: "#786F62",
-        brass: "#C9A55C",
-        gilt: "#E2C384",
-        sage: "#7FA08A",
-        clay: "#B9764F",
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        "ink-2": "var(--ink-2)",
+        rule: "var(--rule)",
+        red: "var(--red)",
+        forecast: "var(--forecast)",
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: "var(--display)",
+        body: "var(--body)",
+        mono: "var(--mono)",
       },
-      maxWidth: { shell: "1120px", prose: "64ch" },
     },
   },
   plugins: [],

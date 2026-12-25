@@ -1,0 +1,105 @@
+// The claims ledger. Every number on the page points at one entry here: hover or tap a
+// number to see it, or switch to paper mode, where the list becomes the References.
+// `own: true` marks numbers that only my own records back up, with nothing public to open.
+
+const REPO = "https://github.com/thearyamaan/failure-type-clusters";
+
+export const sources = {
+  sims: {
+    title: "Election forecasting model, 2027 run",
+    text: "4,000 simulations for each state, using the model's own default settings. The seat totals are exported straight from the code.",
+    href: "/data/forecast.json",
+    link: "forecast.json",
+  },
+  live: {
+    title: "Computed in your browser",
+    text: "Re-run on your device: 4,000 simulations with the model's seat shares and error sizes, shifted by the swing you set.",
+    href: "/data/forecast.json",
+    link: "Seat shares and error sizes",
+  },
+  seats2027: {
+    title: "Election forecasting model, seat list",
+    text: "Uttar Pradesh 403, Punjab 117, Uttarakhand 70, Goa 40 and Manipur 60 assembly seats.",
+    href: "/data/forecast.json",
+    link: "forecast.json",
+  },
+  backtest2022: {
+    title: "Backtest on the 2022 elections",
+    text: "Predicted from the 2017 assembly and 2019 Lok Sabha results plus opinion polls, then scored on all 690 seats. The baseline repeats the last assembly election.",
+    href: "/data/forecast.json",
+    link: "forecast.json, summary_2022",
+  },
+  backtest2017: {
+    title: "Backtest on Uttar Pradesh, 2017",
+    text: "Predicted from the 2012 assembly and 2014 Lok Sabha results plus the state's two January 2017 polls.",
+    href: "/data/forecast.json",
+    link: "forecast.json, backtest_2017_up",
+  },
+  polls: {
+    title: "Technical report on the election model, page 3",
+    text: "415 exit polls from 52 elections, scored against the real seat counts. The 27-page report is not public yet.",
+  },
+  factors: {
+    title: "Election factor catalogue",
+    text: "242 rows, one for each factor, kept with the model. Not public yet.",
+  },
+  models: {
+    title: "Model comparison on the 2022 seats",
+    text: "Ridge regression and gradient boosting, trained on 38 seat-level features, against the simpler model. Brier score for each seat over 4,000 simulations.",
+  },
+  report: {
+    title: "Technical report on the election model",
+    text: "27 pages. Not public yet.",
+  },
+  processbench: {
+    title: "ProcessBench, by the Qwen team (Apache 2.0)",
+    text: "Maths solutions with the earliest wrong step marked by experts. I use 600 of those steps.",
+    href: "https://huggingface.co/datasets/Qwen/ProcessBench",
+    link: "Dataset on Hugging Face",
+  },
+  labels: {
+    title: "My 50 hand labels, three passes",
+    text: "Kappa 0.84 and 88% the same label on the third pass, begun 10.4 hours after the first pass ended.",
+    href: `${REPO}/blob/main/labels/hand_labels.csv`,
+    link: "hand_labels.csv",
+  },
+  reviewed: {
+    title: "My labels compared with an LLM's",
+    text: "An LLM labelled the same 50 steps separately. I then settled each disagreement, which changed 4 of my labels.",
+    href: `${REPO}/blob/main/labels/reviewed_labels.csv`,
+    link: "reviewed_labels.csv",
+  },
+  clusters: {
+    title: "Clustering results, layer 7",
+    text: "Adjusted Rand index: 1 is a perfect match and about 0 is chance. Here, shuffled labels stay under 0.06 in 95% of tries.",
+    href: `${REPO}#results`,
+    link: "Results table in the README",
+  },
+  points: {
+    title: "The 600 points",
+    text: "Counted from the exported clusters and UMAP positions.",
+    href: "/data/clusters.json",
+    link: "clusters.json",
+  },
+  votes: {
+    title: "Deepfake governance working paper, Table 2",
+    text: "Votes from the 11 experts on each of the 15 pairs of factors. The levels are worked out in your browser from those votes. The paper is not public yet.",
+  },
+  grades: {
+    title: "My academic record",
+    text: "CGPA after three semesters. My own record, with nothing public to link.",
+    own: true,
+  },
+  election: {
+    title: "Class representative elections, CS17",
+    text: "My own record of the counts, with nothing public to link.",
+    own: true,
+  },
+  own: {
+    title: "Awards from my own records",
+    text: "There is no public page I can link for this one.",
+    own: true,
+  },
+};
+
+export const sourceNumber = Object.fromEntries(Object.keys(sources).map((key, i) => [key, i + 1]));

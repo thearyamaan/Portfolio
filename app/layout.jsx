@@ -1,63 +1,43 @@
 import "./globals.css";
-import { Newsreader, Public_Sans } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 
-const serif = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-});
+const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-display", display: "swap" });
+const body = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const sans = Public_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600"],
-});
-
-// Change this to your custom domain if you add one — it is what turns the
-// share image and icons into absolute URLs.
+// Change this to your own domain once you have one: it turns the share image and icons
+// into absolute URLs.
 const SITE = "https://portfolio-rouge-delta-27.vercel.app";
 
 const description =
-  "Computer science undergraduate at MIT Bengaluru. Model evaluation for frontier AI labs, structural modelling of technology governance at IIT Delhi, and applied quantitative tooling.";
+  "Election forecasts you can steer, wrong maths steps you can label, and expert votes you can re-count. Research by Aryamaan Upadhyay, computer science student at Manipal Institute of Technology Bengaluru.";
 
 export const metadata = {
   metadataBase: new URL(SITE),
   title: "Aryamaan Upadhyay",
   description,
-  keywords: [
-    "Aryamaan Upadhyay",
-    "AI evaluation",
-    "Interpretive Structural Modelling",
-    "MICMAC",
-    "deepfake governance",
-    "MIT Bengaluru",
-  ],
   authors: [{ name: "Aryamaan Upadhyay" }],
-  openGraph: {
-    type: "profile",
-    siteName: "Aryamaan Upadhyay",
-    title: "Aryamaan Upadhyay",
-    description,
-    url: SITE,
-    locale: "en_IN",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Aryamaan Upadhyay",
-    description,
-  },
+  openGraph: { type: "profile", siteName: "Aryamaan Upadhyay", title: "Aryamaan Upadhyay", description, url: SITE, locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: "Aryamaan Upadhyay", description },
 };
 
 export const viewport = {
-  themeColor: "#100E0C",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#111210" },
+  ],
 };
+
+// Runs before the first paint, so the page never flashes the wrong theme.
+const restore = `(function(){try{var c=document.documentElement.classList,t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)c.add("dark");if(localStorage.getItem("paper")==="on")c.add("paper")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restore }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
