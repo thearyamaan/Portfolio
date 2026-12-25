@@ -6,6 +6,7 @@ import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
 import { runElection } from "@/lib/election";
 import Claim from "../Claim";
+import Scrub, { useInPlayer } from "../player/Scrub";
 import Range from "../Range";
 
 const share = (v, seats) => `${(100 * v) / seats}%`;
@@ -22,8 +23,13 @@ function Track({ seats, majority, low, high, dot, actual, miss }) {
   );
 }
 
-function State({ state, year }) {
-  const [swing, setSwing] = useState(0);
+const say = (swing, { government, opposition }) => (swing === 0 ? "No swing" : `${Math.abs(swing)} ${Math.abs(swing) === 1 ? "point" : "points"} to ${swing > 0 ? government : opposition}`);
+
+function Swing({ id, state, swing, setSwing }) {
+  return <Range id={id} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)} aria-label={`Swing in ${state.name}`} aria-valuetext={say(swing, state)} />;
+}
+
+function State({ state, year, swing, setSwing, picked, onPick }) {
   const [result, setResult] = useState(null);
   const id = useId();
   const { name, seats, majority, government, opposition } = state;
@@ -33,7 +39,6 @@ function State({ state, year }) {
   const past = year === "2022", score = state.score_2022;
   const rows = past ? Object.entries(state.backtest_2022) : result ? state.parties.map((p) => [p, result[p]]) : [];
   const nobody = result ? Math.max(0, 1 - state.parties.reduce((sum, p) => sum + result[p].p_win, 0)) : null;
-  const points = `${Math.abs(swing)} ${Math.abs(swing) === 1 ? "point" : "points"}`;
 
   return (
     <section className="steer-state" aria-labelledby={`${id}-name`}>
@@ -47,13 +52,19 @@ function State({ state, year }) {
           </p>
         ) : (
           <>
-            <div className="steer-swing no-print">
-              <label htmlFor={id}>{swing === 0 ? "No swing" : `${points} to ${swing > 0 ? government : opposition}`}</label>
-              <button type="button" className="text-btn" onClick={() => setSwing(0)} hidden={swing === 0}>Reset</button>
-              <Range id={id} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)}
-                aria-label={`Swing in ${name}`} aria-valuetext={swing === 0 ? "No swing" : `${points} to ${swing > 0 ? government : opposition}`} />
-              <span className="steer-ends" aria-hidden="true"><span>{opposition}</span><span>{government}</span></span>
-            </div>
+            {onPick ? (
+              <p className="steer-pick">
+                <button type="button" className="btn" aria-pressed={picked} onClick={onPick}>{picked ? "On the slider" : "Steer this one"}</button>
+                <span>{say(swing, state)}</span>
+              </p>
+            ) : (
+              <div className="steer-swing no-print">
+                <label htmlFor={id}>{say(swing, state)}</label>
+                <button type="button" className="text-btn" onClick={() => setSwing(0)} hidden={swing === 0}>Reset</button>
+                <Swing id={id} state={state} swing={swing} setSwing={setSwing} />
+                <span className="steer-ends" aria-hidden="true"><span>{opposition}</span><span>{government}</span></span>
+              </div>
+            )}
             {nobody !== null && <p className="steer-score" aria-live="polite">No majority for anyone: <Claim source={swing ? "live" : "sims"}>{percent(nobody)}</Claim></p>}
           </>
         )}
@@ -88,14 +99,25 @@ function State({ state, year }) {
   );
 }
 
-export default function Steer() {
+export default function Steer({ start = "2027" }) {
   const [states, setStates] = useState(null);
-  const [year, setYear] = useState("2027");
-  const name = useId();
+  const [year, setYear] = useState(start);
+  const [swings, setSwings] = useState({});
+  const [code, setCode] = useState("UP"); // in the player, the state on the scrubber
+  const name = useId(), inPlayer = useInPlayer();
+  const swingOf = (c) => swings[c] ?? 0, move = (c) => (v) => setSwings((s) => ({ ...s, [c]: v }));
   useEffect(() => { load("forecast").then((d) => setStates(d.states)); }, []);
   if (!states) return <div className="holder" style={{ minHeight: 640 }}><p>Loading the forecasts</p></div>;
+  const on = states.find((s) => s.code === code);
   return (
     <div className="steer">
+      {year === "2027" && (
+        <Scrub
+          left={<><select aria-label="State on the slider" value={code} onChange={(e) => setCode(e.target.value)}>{states.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}</select></>}
+          right={<>{say(swingOf(code), on)} <button type="button" className="text-btn" onClick={() => setSwings({})} hidden={!Object.values(swings).some(Boolean)}>Reset</button></>}>
+          <Swing id={`${name}-scrub`} state={on} swing={swingOf(code)} setSwing={move(code)} />
+        </Scrub>
+      )}
       <div className="steer-top">
         <fieldset className="tabs no-print">
           <legend className="sr-only">Which election</legend>
@@ -111,7 +133,7 @@ export default function Steer() {
           <li><i className="track-majority" /> majority</li>
         </ul>
       </div>
-      {states.map((s) => <State key={s.code} state={s} year={year} />)}
+      {states.map((s) => <State key={s.code} state={s} year={year} swing={swingOf(s.code)} setSwing={move(s.code)} picked={inPlayer && s.code === code} onPick={inPlayer ? () => setCode(s.code) : undefined} />)}
     </div>
   );
 }

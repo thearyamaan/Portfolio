@@ -7,6 +7,7 @@ import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
 import { runElection } from "@/lib/election";
 import Claim from "../Claim";
+import Scrub, { useInPlayer } from "../player/Scrub";
 import Range from "../Range";
 
 const signed = (v) => (v > 0 ? `+${v}` : v < 0 ? `\u2212${-v}` : "0");
@@ -19,7 +20,7 @@ export default function Galton() {
   const [result, setResult] = useState(null); // { code, swing, parties }
   const [settled, setSettled] = useState(false);
   const canvas = useRef(null), board = useRef(null), drawn = useRef({}), counter = useRef(null), tip = useRef(null);
-  const slider = useId();
+  const slider = useId(), inPlayer = useInPlayer();
 
   const state = data?.states.find((s) => s.code === code);
   const shown = party ?? state?.government;
@@ -79,8 +80,13 @@ export default function Galton() {
   };
   const leave = () => { board.current.look(null); tip.current.hidden = true; };
 
+  const range = state && (
+    <Range id={slider} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)}
+      aria-valuetext={`${Math.abs(swing)} points to ${swing < 0 ? state.opposition : state.government}`} />
+  );
   return (
     <div className="galton">
+      {state && <Scrub htmlFor={slider} left={<>Swing <b>{signed(swing)} {Math.abs(swing) === 1 ? "point" : "points"}</b></>} right={swing === 0 ? `${state.opposition} or ${state.government}` : `to ${swing < 0 ? state.opposition : state.government}`}>{range}</Scrub>}
       <div className="galton-top">
         <fieldset className="tabs no-print">
           <legend className="sr-only">State</legend>
@@ -104,15 +110,14 @@ export default function Galton() {
       </div>
       {state && (
         <div className="galton-controls no-print">
-          <div className="swing">
+          {!inPlayer && <div className="swing">
             <label htmlFor={slider}>Swing <output className="mono">{signed(swing)} {Math.abs(swing) === 1 ? "point" : "points"}</output></label>
             <div className="swing-line">
               <span>to {state.opposition}</span>
-              <Range id={slider} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)}
-                aria-valuetext={`${Math.abs(swing)} points to ${swing < 0 ? state.opposition : state.government}`} />
+              {range}
               <span>to {state.government}</span>
             </div>
-          </div>
+          </div>}
           <label className="picker">Count seats for{" "}
             <select value={shown} onChange={(e) => setParty(e.target.value)}>{state.parties.map((p) => <option key={p}>{p}</option>)}</select>
           </label>

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { puzzles } from "@/data/puzzles";
 import { reducedMotion } from "@/lib/css";
 import { hostOpens, newPrize, playMany } from "@/lib/monty";
-import Dialog from "./Dialog";
 
 const W = 560, H = 230, PAD = { l: 38, r: 136, t: 12, b: 26 };
 const share = (won, games) => `${((100 * won) / games).toFixed(1)}%`;
@@ -84,14 +83,14 @@ function Simulator() {
   );
 }
 
-export default function Puzzle({ onClose }) {
+export default function Puzzle() {
   const p = puzzles.find((q) => q.id === "monte");
   return (
-    <Dialog title={p.title} onClose={onClose} wide>
+    <div className="puzzle">
       <p>{p.question}</p>
       <Doors />
       {p.simulate && <Simulator />}
       <details className="answer"><summary>Show the answer</summary><p><b>{p.answer}</b></p><p>{p.explanation}</p></details>
-    </Dialog>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { load } from "@/lib/data";
 import { snippet } from "@/lib/math";
 import Claim from "../Claim";
 import MathText from "../MathText";
+import Scrub, { useInPlayer } from "../player/Scrub";
 
 const DATASETS = { gsm8k: "GSM8K word problems", math: "MATH competition problems" };
 const short = (id) => errorTypes.find((t) => t.id === id)?.name;
@@ -41,7 +42,7 @@ export default function Explorer({ mix }) {
   const [picked, setPicked] = useState(null);
   const [zoom, setZoom] = useState(1);
   const canvas = useRef(null), view = useRef({ k: 1, x: 0, y: 0 }), drag = useRef(null), cross = useRef(null), read = useRef(null);
-  const name = useId();
+  const name = useId(), inPlayer = useInPlayer();
 
   useEffect(() => { load("clusters").then(setPoints); }, []);
 
@@ -149,15 +150,20 @@ export default function Explorer({ mix }) {
       ? Object.entries(DATASETS).map(([k, text], i) => ({ key: k, colour: `c${i + 1}`, text, count: points?.filter((p) => p.dataset === k).length }))
       : Object.entries(SHAPES).map(([k, [colour, kind]]) => ({ key: k, colour, kind, text: short(k), count: points?.filter((p) => p.label === k).length }));
 
+  const tabs = (
+    <fieldset className="tabs no-print">
+      <legend className={inPlayer ? "sr-only" : undefined}>Colour by</legend>
+      {[["cluster", "Cluster"], ["label", "My label"], ["dataset", "Dataset"]].map(([k, text]) => (
+        <label key={k}><input type="radio" name={name} checked={by === k} onChange={() => { setBy(k); setPicked(null); }} />{text}</label>
+      ))}
+    </fieldset>
+  );
+
   return (
     <div className="explorer">
+      <Scrub left="Colour by">{tabs}</Scrub>
       <div className="explorer-top">
-        <fieldset className="tabs no-print">
-          <legend>Colour by</legend>
-          {[["cluster", "Cluster"], ["label", "My label"], ["dataset", "Dataset"]].map(([k, text]) => (
-            <label key={k}><input type="radio" name={name} checked={by === k} onChange={() => { setBy(k); setPicked(null); }} />{text}</label>
-          ))}
-        </fieldset>
+        {!inPlayer && tabs}
         <div className="zoom no-print">
           <button type="button" className="btn" aria-label="Zoom in" onClick={() => zoomTo(view.current.k * 1.5)}>+</button>
           <button type="button" className="btn" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => zoomTo(view.current.k / 1.5)}>&minus;</button>

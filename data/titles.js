@@ -29,7 +29,7 @@ export const titles = {
     behind: [
       ["Method", "The model takes a vote share for each alliance, shifts every seat by the same swing, and simulates the election with the sizes of error it made in the past."],
       ["Data", "{415|polls} exit polls, {242|factors} factors and {38|models} seat-level features."],
-      ["Limits", "In 2017 the polls missed the BJP wave and so did the model. For Goa and Manipur it had no 2027 polls, so those two forecasts rest on past results alone."],
+      ["Limits", "The 2017 test in Uttar Pradesh missed. It had two polls to go on, both from that January. For Goa and Manipur it had no 2027 polls, so those two forecasts rest on past results alone."],
     ],
     cast: [["Written and built by", "Aryamaan Upadhyay"], ["Guide", "Dr. Tusar Kanti Mishra"], ["Institution", "HPC-IBM Research Center, MIT Bengaluru"]],
     more: ["the-failure-files", "semaglutide", "fincalc"],

@@ -6,6 +6,7 @@ import { governance } from "@/data/profile";
 import { reducedMotion } from "@/lib/css";
 import { quadrant, solve } from "@/lib/ism";
 import Claim from "../Claim";
+import Scrub, { useInPlayer } from "../player/Scrub";
 import Range from "../Range";
 
 const { factors, experts, primary } = governance;
@@ -120,7 +121,7 @@ function Micmac({ model, width }) {
 
 export default function Consensus() {
   const [need, setNeed] = useState(primary);
-  const id = useId();
+  const id = useId(), inPlayer = useInPlayer();
   const [left, leftW] = useWidth(), [right, rightW] = useWidth();
   const model = useMemo(() => solve(governance, need), [need]);
   const paper = useMemo(() => solve(governance, primary), []);
@@ -133,14 +134,23 @@ export default function Consensus() {
   factors.forEach((f, i) => { if (spot(model, i) !== spot(paper, i)) (shifts[spot(model, i)] ??= []).push(f.code); });
   const moved = Object.entries(shifts).map(([q, codes]) => ` On the plot, ${codes.length > 1 ? `${codes.slice(0, -1).join(", ")} and ${codes.at(-1)} move` : `${codes[0]} moves`} to ${q}.`).join("");
 
+  const range = (
+    <>
+      <Range id={id} min={6} max={11} step={1} value={need} onChange={(e) => setNeed(+e.target.value)} aria-valuetext={`${need} of ${experts} experts`} />
+      <div className="ticks" aria-hidden="true">{[6, 7, 8, 9, 10, 11].map((v) => <span key={v} className={v === primary ? "on" : undefined}>{v}{v === primary && <i>the paper&rsquo;s rule</i>}</span>)}</div>
+    </>
+  );
+
   return (
     <div className="consensus">
+      <Scrub htmlFor={id} left="Experts who must agree" right={<b>{need} of {experts}</b>}>{range}</Scrub>
       <div className="consensus-top">
-        <div className="consensus-slider no-print">
-          <label htmlFor={id}>Experts who must agree: <output className="mono">{need} of {experts} ({Math.round((100 * need) / experts)}%)</output></label>
-          <Range id={id} min={6} max={11} step={1} value={need} onChange={(e) => setNeed(+e.target.value)} aria-valuetext={`${need} of ${experts} experts`} />
-          <div className="ticks" aria-hidden="true">{[6, 7, 8, 9, 10, 11].map((v) => <span key={v} className={v === primary ? "on" : undefined}>{v}{v === primary && <i>the paper&rsquo;s rule</i>}</span>)}</div>
-        </div>
+        {!inPlayer && (
+          <div className="consensus-slider no-print">
+            <label htmlFor={id}>Experts who must agree: <output className="mono">{need} of {experts} ({Math.round((100 * need) / experts)}%)</output></label>
+            {range}
+          </div>
+        )}
         <p className="consensus-read" aria-live="polite">
           {model.levels.length === 1
             ? <>Every factor ends up driving every other, so there is no hierarchy at all.</>

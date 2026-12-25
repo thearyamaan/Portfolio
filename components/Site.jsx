@@ -11,7 +11,6 @@ import { part, useTitles } from "./useTitles";
 // Site-wide state: paper mode, sound and the menus. Everything big loads only when it is opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
 const Palette = dynamic(() => import("./Palette"), { ssr: false });
-const Puzzle = dynamic(() => import("./Puzzle"), { ssr: false });
 const loadPaper = () => import("./PaperDoc");
 
 const SiteContext = createContext(null);
@@ -134,14 +133,14 @@ export default function Site({ children, paperData, photos }) {
       if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
       if (e.target.closest?.("select, textarea, [contenteditable], input:not([type=range], [type=radio]), dialog")) { typed = ""; return; }
       typed = (typed + e.key.toLowerCase()).slice(-5);
-      if (typed === "monte") { typed = ""; setDialog("puzzle"); }
+      if (typed === "monte") { typed = ""; playTitle("monte"); }
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
-  }, []);
+  }, [playTitle]);
 
   const value = useMemo(
-    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || (view ? "title" : !!dialog), over: !!dialog, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || (view ? "title" : !!dialog), over: !!dialog, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound, openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
     [paper, sound, gate, dialog, view, profile, ready, now, photos, paperData, openTitle, playTitle, switchScene, closeTitle, chooseProfile, setGate, setPaper, setSound]
   );
 
@@ -154,7 +153,6 @@ export default function Site({ children, paperData, photos }) {
       {view && Detail && (!view.scene || view.under) && <Detail id={view.id} under={!!view.scene} />}
       {view?.scene && Player && <Player id={view.id} scene={view.scene} />}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
-      {dialog === "puzzle" && <Puzzle onClose={() => setDialog(null)} />}
       {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}
     </SiteContext.Provider>
   );

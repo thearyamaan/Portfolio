@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { errorTypes } from "@/data/profile";
 import { load } from "@/lib/data";
 import Claim from "../Claim";
 import MathText from "../MathText";
+import Scrub from "../player/Scrub";
+import Range from "../Range";
 
 const FIRST = "gsm8k-55-step0"; // a short word problem, so the first round needs no algebra
 const nameOf = (id) => errorTypes.find((t) => t.id === id)?.name ?? id;
@@ -20,7 +22,7 @@ export default function Quiz({ mix }) {
   const [at, setAt] = useState(0);
   const [answer, setAnswer] = useState(null);
   const [score, setScore] = useState({ same: 0, tried: 0 });
-  const top = useRef(null), result = useRef(null);
+  const top = useRef(null), result = useRef(null), id = useId();
 
   useEffect(() => { load("steps").then((s) => setSteps(shuffled(s))); }, []);
   useEffect(() => { if (answer) result.current?.focus({ preventScroll: true }); }, [answer]);
@@ -45,6 +47,9 @@ export default function Quiz({ mix }) {
 
   return (
     <div className="quiz" ref={top} tabIndex={-1}>
+      <Scrub htmlFor={id} left={<>Step <b>{at + 1} of {steps.length}</b></>} right={score.tried ? `${score.same} of ${score.tried} like me` : "of the 50 I labelled"}>
+        <Range id={id} min={1} max={steps.length} step={1} value={at + 1} onChange={(e) => { setAnswer(null); setAt(+e.target.value - 1); }} aria-valuetext={`Step ${at + 1} of ${steps.length}`} />
+      </Scrub>
       <h4>The problem</h4>
       <p className="quiz-text"><MathText dollars={dollars}>{s.problem}</MathText></p>
       {s.previous_steps && (
