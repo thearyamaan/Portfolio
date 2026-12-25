@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import clusters from "@/public/data/clusters.json";
 import forecast from "@/public/data/forecast.json";
 import { PaperHead, References } from "@/components/PaperParts";
@@ -22,6 +23,8 @@ const mix = [1, 2, 3, 4].map((c) => {
   return { cluster: c, steps: own.length, gsm8k: own.filter((p) => p.dataset === "gsm8k").length };
 });
 
+// Each section is its own Suspense boundary so the browser can wake the page up in small pieces
+// instead of one long block.
 export default function Page() {
   return (
     <Site>
@@ -31,13 +34,13 @@ export default function Page() {
       <main>
         <PaperHead summary={summary} />
         <Hero />
-        <Forecasting summary={summary} miss={miss} />
-        <Failure mix={mix} />
-        <Governance />
-        <Work />
-        <Writing />
-        <Contact />
-        <References />
+        <Suspense><Forecasting summary={summary} miss={miss} /></Suspense>
+        <Suspense><Failure mix={mix} /></Suspense>
+        <Suspense><Governance /></Suspense>
+        <Suspense><Work /></Suspense>
+        <Suspense><Writing /></Suspense>
+        <Suspense><Contact /></Suspense>
+        <Suspense><References /></Suspense>
       </main>
     </Site>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { governance } from "@/data/profile";
 import { reducedMotion } from "@/lib/css";
 import { quadrant, solve } from "@/lib/ism";
@@ -32,7 +33,14 @@ function useSprings(targets) {
 function useWidth() {
   const ref = useRef(null);
   const [w, setW] = useState(0);
-  useEffect(() => { const o = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width))); o.observe(ref.current); return () => o.disconnect(); }, []);
+  useEffect(() => {
+    const o = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
+    o.observe(ref.current);
+    // Printing switches to the paper layout and takes the page at once, before the observer runs
+    const now = () => flushSync(() => setW(Math.round(ref.current.getBoundingClientRect().width)));
+    addEventListener("themechange", now);
+    return () => { o.disconnect(); removeEventListener("themechange", now); };
+  }, []);
   return [ref, w];
 }
 
@@ -92,7 +100,7 @@ function Micmac({ model, width }) {
   factors.forEach((f, i) => { (spots[`${model.dependence[i]},${model.driving[i]}`] ??= []).push(i); });
   const names = [["Independent", 0.62, 6.3, "start"], ["Linkage", 6.4, 6.3, "end"], ["Autonomous", 0.62, 0.62, "start"], ["Dependent", 6.4, 0.62, "end"]];
   return (
-    <svg className="micmac" width={width} height={H} aria-hidden="true">
+    <svg className="micmac" width={width} height={H} viewBox={`0 0 ${width} ${H}`} aria-hidden="true">
       <rect x={pad.l} y={pad.t} width={width - pad.l - pad.r} height={H - pad.t - pad.b} fill="none" stroke="var(--rule)" />
       <path d={`M${X(3.5)} ${pad.t}V${H - pad.b}M${pad.l} ${Y(3.5)}H${width - pad.r}`} stroke="var(--rule)" />
       {names.map(([t, x, y, a]) => <text key={t} x={X(x)} y={Y(y) + 4} textAnchor={a} className="axis">{t}</text>)}

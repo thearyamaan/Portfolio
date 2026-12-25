@@ -41,13 +41,15 @@ export default function Galton() {
     size.observe(canvas.current);
     const seen = new IntersectionObserver(([e]) => b.setVisible(e.isIntersecting));
     seen.observe(canvas.current);
-    const restyle = () => b.restyle();
+    const restyle = () => { b.resize(); b.restyle(); };
     addEventListener("themechange", restyle);
+    const settle = () => { if (b.totals) b.finish(); }; // never print balls in mid-air
+    addEventListener("beforeprint", settle);
     const again = () => drawn.current.redrop?.();
     addEventListener("simulate", again);
     load("forecast").then(setData);
     document.fonts.ready.then(restyle);
-    return () => { size.disconnect(); seen.disconnect(); removeEventListener("themechange", restyle); removeEventListener("simulate", again); b.playing = false; };
+    return () => { size.disconnect(); seen.disconnect(); removeEventListener("themechange", restyle); removeEventListener("beforeprint", settle); removeEventListener("simulate", again); b.playing = false; };
   }, []);
 
   useEffect(() => {

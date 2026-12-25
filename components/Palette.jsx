@@ -19,6 +19,13 @@ function match(value, search, keywords = []) {
   return score / typed.length;
 }
 
+// Wait for every figure before printing (four seconds at most)
+async function printPage() {
+  dispatchEvent(new Event("loadfigures"));
+  for (let i = 0; i < 40 && document.querySelector(".holder"); i++) await new Promise((done) => setTimeout(done, 100));
+  setTimeout(() => print(), 300);
+}
+
 const fire = (name, after = 0) => setTimeout(() => dispatchEvent(new Event(name)), after);
 
 export default function Palette({ onClose }) {
@@ -76,7 +83,7 @@ export default function Palette({ onClose }) {
             <Command.Item onSelect={run(() => setPaper(!paper))} keywords={["latex", "academic", "typeset", "mode"]}>{paper ? "Leave paper mode" : "Paper mode"}</Command.Item>
             {!paper && <Command.Item onSelect={run(() => setDark(!dark))} keywords={["theme", "night", "light", "dark"]}>{dark ? "Light mode" : "Dark mode"}</Command.Item>}
             <Command.Item onSelect={run(() => setSound(!sound))} keywords={["audio", "tick", "mute"]}>{sound ? "Turn sound off" : "Turn sound on"}</Command.Item>
-            <Command.Item onSelect={run(() => print())} keywords={["pdf", "save"]}>Print as a paper</Command.Item>
+            <Command.Item onSelect={run(printPage)} keywords={["pdf", "save"]}>Print as a paper</Command.Item>
           </Command.Group>
         </Command.List>
       </Command>

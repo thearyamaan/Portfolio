@@ -1,8 +1,11 @@
 import "./globals.css";
-import { Fraunces, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 
-const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-display", display: "swap" });
-const body = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-body", display: "swap" });
+// Fraunces (SIL Open Font License), cut down to the soft, wonky letters and the weights the
+// headings use, which makes the file less than half the size. Weights outside 380 to 500 need a new cut.
+const display = localFont({ src: "./fonts/fraunces.woff2", weight: "380 500", variable: "--font-display", display: "swap" });
+const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 // Change this to your own domain once you have one: it turns the share image and icons
