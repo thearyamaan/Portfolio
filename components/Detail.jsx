@@ -16,9 +16,10 @@ import Trailer from "./trailers";
 
 /** The big page a poster grows into: trailer, synopsis, episodes, how it was made, who made it */
 export default function Detail({ id, under }) {
-  const { closeTitle, openTitle, playTitle, now, covered, over } = useSite();
+  const { closeTitle, openTitle, playTitle, now, covered, over, photos } = useSite();
   const t = titles[id], { bg, ink } = art[t.art], photo = usePhoto(id), box = useRef(null);
   const cv = resumes.find((r) => r.id === t.cv), p = progressOf(t.progress, now);
+  const second = t.second && photos.includes(t.second[0]) ? t.second : null;
 
   useLayoutEffect(() => {
     const d = box.current;
@@ -50,13 +51,14 @@ export default function Detail({ id, under }) {
 
         <div className="detail-body">
           <p className="meta" id="detail-name"><span className="sr-only">{t.name}. </span>{t.meta.map((m, i) => <span key={m}>{i > 0 && " \u00b7 "}<Rich>{m}</Rich></span>)}</p>
-          <div className="detail-top" data-alone={!t.stat && p?.share == null ? "" : undefined}>
+          <div className="detail-top" data-alone={!t.stat && !second && p?.share == null ? "" : undefined}>
             <p className="synopsis"><Rich>{t.synopsis}</Rich></p>
             {p?.share != null ? (
               <div className="detail-stat"><b><Claim source="dates">{Math.round(100 * p.share)}%</Claim></b><span className="bar-track"><i style={{ width: `${100 * p.share}%` }} /></span><p>{p.label}</p></div>
             ) : t.stat && (
               <div className="detail-stat"><b>{t.stat[2] ? <Claim source={t.stat[2]}>{t.stat[0]}</Claim> : t.stat[0]}</b><p>{t.stat[1]}</p></div>
             )}
+            {second && <figure className="detail-second"><Image src={`/photos/${second[0]}`} alt={second[1]} width={1199} height={1600} sizes="(max-width: 760px) 100vw, 360px" /><figcaption>{second[2]}</figcaption></figure>}
           </div>
 
           {t.episodes && (

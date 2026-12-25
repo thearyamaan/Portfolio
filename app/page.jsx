@@ -21,7 +21,7 @@ const mix = [1, 2, 3, 4].map((c) => {
 // Titles name the photo they would like. Only files that are really in public/photos/ are used.
 // next.config.mjs reads that folder when the site is built.
 const folder = JSON.parse(process.env.PHOTOS);
-const photos = Object.values(titles).map((t) => t.photo).filter((f) => f && folder.includes(f));
+const photos = Object.values(titles).flatMap((t) => [t.photo, t.second?.[0]]).filter((f) => folder.includes(f));
 
 export default async function Page() {
   const commit = await latestCommit();

@@ -38,7 +38,8 @@ In `data/titles.js`, write a sourced number as `{495|backtest2022}`. Everywhere 
 
 A title can name a photo it would like, for example `photo: "aley-win.jpg"`. Put a file with that name
 in `public/photos/` and build again: the poster, the hover card and the detail page all use it. Until
-then the title keeps its drawing.
+then the title keeps its drawing. `second` adds another photo, shown whole beside the text on the
+detail page.
 
 ### Links worth sharing
 

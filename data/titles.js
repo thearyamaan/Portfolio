@@ -6,6 +6,7 @@
 //   art      a drawing in public/posters/ (made by scripts/make_posters.mjs)
 //   photo    a file in public/photos/. If it is missing, the drawing is used alone, so adding a
 //            photo later only means dropping the file in that folder.
+//   second   another photo, shown whole beside the text on the detail page: [file, description, caption]
 //   stat     one real number: [value, what it counts, source]
 //   play     the scene that Play opens (components/player/scenes.jsx), or `open` for a live app
 //   progress real dates only. Without both ends there is no bar, just the words.
@@ -347,6 +348,7 @@ export const titles = {
   },
   "off-duty": {
     name: "Off Duty", mark: ["Off", "duty"], art: "latitude", photo: "off-duty.jpg", focus: "50% 62%", cv: "research",
+    second: ["off-duty-family.jpg", "Black and white photo of Aryamaan and three family members on stone steps, under hanging vines", "With my family"],
     tags: ["Delhi", "Champaran", "Poetry"], meta: ["Delhi", "Champaran roots"],
     synopsis: "I\u2019m from Delhi, with roots in Champaran. When I\u2019m not working, I write poems and debate.",
     more: ["a-latitude-of-labour", "behes-medals", "literature-society"],
