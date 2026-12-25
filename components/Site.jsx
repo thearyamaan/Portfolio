@@ -20,7 +20,7 @@ const save = (key, value) => { try { localStorage.setItem(key, value); } catch {
 // Canvases read their colours from CSS, so they redraw when this fires.
 const announce = () => window.dispatchEvent(new Event("themechange"));
 
-export default function Site({ children, paperData }) {
+export default function Site({ children, paperData, photos }) {
   const [paper, setPaperState] = useState(false);
   const [Doc, setDoc] = useState(null); // the paper version, once loaded
   const [sound, setSoundState] = useState(false);
@@ -28,6 +28,7 @@ export default function Site({ children, paperData }) {
   const [gate, setGateState] = useState(false);
   const [profile, setProfile] = useState(null); // who is watching: an id from data/titles.js, or null
   const [ready, setReady] = useState(false);
+  const [now, setNow] = useState(null); // today, for progress bars and "New". Unknown while the page is built.
   const printing = useRef(false), docReady = useRef(false);
 
   const needDoc = useCallback(async () => {
@@ -60,6 +61,7 @@ export default function Site({ children, paperData }) {
     try { id = sessionStorage.getItem("for"); } catch {}
     if (profiles.some((p) => p.id === id)) setProfile(id);
     setGateState(document.documentElement.classList.contains("gate"));
+    setNow(Date.now());
     setReady(true);
   }, []);
   /** An id picks that profile and puts it in the address, ready to share. No id keeps things as they are. */
@@ -137,8 +139,8 @@ export default function Site({ children, paperData }) {
   }, []);
 
   const value = useMemo(
-    () => ({ paper, sound, gate, profile, ready, chooseProfile, openGate: () => setGate(true), covered: gate || paper || !!dialog, openTitle: () => {}, playTitle: () => {}, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, sound, gate, dialog, profile, ready, chooseProfile, setGate, setPaper, setSound]
+    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || !!dialog, openTitle: () => {}, playTitle: () => {}, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, gate, dialog, profile, ready, now, photos, chooseProfile, setGate, setPaper, setSound]
   );
 
   return (

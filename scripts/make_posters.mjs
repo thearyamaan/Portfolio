@@ -94,7 +94,7 @@ const art = {
 };
 
 // Drawings that would run into a three-line title are drawn a little smaller, from the top centre
-const smaller = { files: 0.84, govern: 0.82, votes63: 0.86, rank217: 0.93, checks: 0.84, terminal: 0.88, essay: 0.84, bursts: 0.82, cvit: 0.96, seats: 0.98 };
+const smaller = { files: 0.84, govern: 0.82, votes63: 0.72, rank217: 0.88, checks: 0.84, terminal: 0.84, essay: 0.84, bursts: 0.82, cvit: 0.96, seats: 0.9, nodes: 0.84, fin: 0.84, heat: 0.88, waves: 0.94 };
 const place = (id, body) => { const s = smaller[id]; return s ? `<g transform="translate(${n1(200 * (1 - s))} ${n1(30 * (1 - s))}) scale(${s})">${body}</g>` : body; };
 
 /* ---------------------------------------------------------- profile avatars */
