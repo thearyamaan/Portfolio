@@ -1,12 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
 import clusters from "@/public/data/clusters.json";
 import forecast from "@/public/data/forecast.json";
 import Billboard from "@/components/home/Billboard";
+import Credits from "@/components/home/Credits";
 import Shelves from "@/components/home/Shelves";
 import Site from "@/components/Site";
 import TopBar from "@/components/TopBar";
 import { titles } from "@/data/titles";
+import { latestCommit } from "@/lib/github";
 
 // The figures fetch the full forecast.json themselves. The page itself only needs these.
 const { summary_2022: summary, miss_2017: sentence, backtest_2017_up: up2017 } = forecast;
@@ -19,10 +19,12 @@ const mix = [1, 2, 3, 4].map((c) => {
 });
 
 // Titles name the photo they would like. Only files that are really in public/photos/ are used.
-const folder = fs.readdirSync(path.join(process.cwd(), "public/photos"));
+// next.config.mjs reads that folder when the site is built.
+const folder = JSON.parse(process.env.PHOTOS);
 const photos = Object.values(titles).map((t) => t.photo).filter((f) => f && folder.includes(f));
 
-export default function Page() {
+export default async function Page() {
+  const commit = await latestCommit();
   return (
     <Site paperData={{ summary, miss, mix }} photos={photos}>
       <TopBar />
@@ -30,6 +32,7 @@ export default function Page() {
         <Billboard />
         <Shelves />
       </main>
+      <Credits commit={commit} />
     </Site>
   );
 }

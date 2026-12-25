@@ -58,6 +58,7 @@ button { cursor: pointer; }
   font: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap;
   text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
 }
+.stay { white-space: nowrap; }
 .claim-num:hover, .claim[data-open] .claim-num { text-decoration-style: solid; text-decoration-color: currentColor; }
 .claim-note {
   position: fixed; inset: auto; margin: 0; width: min(330px, calc(100vw - 24px)); z-index: 90;
