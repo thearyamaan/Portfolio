@@ -11,8 +11,7 @@ export function GET() {
   return Response.json({
     simulations: forecast.simulations,
     states: forecast.states.map((s) => ({
-      name: s.name, seats: s.seats, majority: s.majority, party: s.government,
-      chance: s.forecast_2027[s.government].p_win, histogram: s.histogram[s.government],
+      name: s.name, seats: s.seats, majority: s.majority, histogram: s.histogram[s.government],
     })),
     points: clusters.map((p) => [p.x, p.y, p.cluster, p.dataset === "gsm8k" ? 1 : 2, p.label ? labels.indexOf(p.label) + 1 : 0]),
   });

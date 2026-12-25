@@ -48,7 +48,6 @@ table.plain .num { text-align: right; }
 
 .galton-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 28px; min-height: 52px; }
 .galton-read { display: flex; align-items: baseline; gap: 12px; font: 400 0.875rem/1.4 var(--mono); max-width: none; }
-.galton-read strong { font: 900 2.7rem/1 var(--display); letter-spacing: -0.04em; }
 .galton-read .claim-num { font-size: 1em; }
 .galton-board { position: relative; }
 .galton-board canvas { height: 410px; touch-action: pan-y; cursor: crosshair; }
@@ -66,7 +65,6 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 @media (max-width: 600px) {
   .galton-board canvas { height: 340px; }
   .galton-top { flex-direction: column; align-items: flex-start; }
-  .galton-read strong { font-size: 2.1rem; }
   .swing-line { flex-wrap: wrap; justify-content: space-between; gap: 0; }
   .swing-line input { order: 3; }
 }

@@ -14,6 +14,12 @@ export const identity = {
   aGrades: ["Computational Mathematics II", "Discrete Mathematical Structures", "Data Analytics"],
 };
 
+// The first screen. Update `now` when the internship ends (February 2027) or the search does.
+export const intro = {
+  pitch: "I build forecasting and evaluation systems, then test where they break.",
+  now: ["Second-year CSE, MIT Bengaluru", "Data Analyst Intern, Bluestock Fintech", "Looking for a summer 2027 internship in data, ML or quant"],
+};
+
 export const contact = {
   email: "the.aryamaan.upadhyay@gmail.com",
   linkedin: "https://www.linkedin.com/in/aryamaan-upadhyay-ishie",
@@ -98,6 +104,7 @@ export const experience = [
     role: "Data Analyst Intern",
     period: "Dec 2026 to Feb 2027",
     mode: "Remote",
+    note: "Building pipelines and SQL reports on mutual-fund data.",
   },
   {
     org: "HPC-IBM Research Center, MIT Bengaluru",
@@ -118,6 +125,7 @@ export const experience = [
     role: "Fellowship: AI training and evaluation work",
     period: "Ended Oct 2026",
     mode: "Remote",
+    note: "Wrote adversarial, multi-step tasks across 15+ domains to expose failures in frontier models, checking every answer against primary sources.",
   },
   {
     org: "Personifwy",
@@ -132,8 +140,9 @@ export const projects = [
   {
     name: "CivicLens",
     context: "Built at the Vibe2Ship hackathon",
+    // TODO: name Gemini Vision here again once Aryamaan confirms the AI call works
     description:
-      "Gemini Vision sorts citizens' photo reports by type and severity, then a live map routes each one to the right department.",
+      "Photo reports are sorted by category and severity, then a live map routes each one to the right department.",
     links: [
       { label: "Open the app", href: "https://civiclens-66030.web.app" },
       { label: "Code", href: "https://github.com/thearyamaan/civiclens" },

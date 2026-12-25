@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Board } from "@/lib/board";
-import { percent, reducedMotion } from "@/lib/css";
+import { reducedMotion } from "@/lib/css";
 import { useTrailer } from "./useTrailer";
 
 // The Galton board from the player, running by itself: one 2027 election after another.
@@ -46,7 +46,7 @@ export default function SeatsTrailer({ playing, caption = true, quick }) {
   return (
     <div className="trailer trailer-seats" aria-hidden="true">
       <canvas ref={canvas} />
-      {caption && state && <p className="trailer-note">{state.name} 2027: {state.party} majority in {percent(state.chance)} of {data.simulations.toLocaleString("en-IN")} simulations</p>}
+      {caption && state && <p className="trailer-note">{state.name}: {data.simulations.toLocaleString("en-IN")} simulated elections, one ball each</p>}
     </div>
   );
 }

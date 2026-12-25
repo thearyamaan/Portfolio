@@ -17,9 +17,9 @@ export const titles = {
   "690-seats": {
     name: "690 Seats", mark: ["690", "Seats"], art: "seats", trailer: "seats", cv: "quant-finance", isNew: "2026-12",
     tags: ["Forecasting", "Monte Carlo", "2026"], meta: ["2026", "Python", "HPC-IBM Research Center", "{27-page report|report}"],
-    line: "Called {495|backtest2022} of {690|backtest2022} seats right in the 2022 backtest. Repeating the last result gets {431|backtest2022}.",
+    line: "Called {495|backtest2022} of {690|backtest2022} seats in a 2022 backtest, {64|backtest2022} more than repeating the last result, and cut per-seat Brier score by {26%|backtest2022} ({0.523|backtest2022} to {0.387|backtest2022}).",
     stat: ["495 of 690", "seats called right in the 2022 backtest", "backtest2022"],
-    synopsis: "I built a model that forecasts {690|seats2027} seats in five 2027 state elections by running each election {4,000|sims} times. Then I tested it on past elections and wrote down where it failed.",
+    synopsis: "Called {495|backtest2022} of {690|backtest2022} seats in a 2022 backtest, {64|backtest2022} more than repeating the last result, and cut per-seat Brier score by {26%|backtest2022} ({0.523|backtest2022} to {0.387|backtest2022}).",
     play: "steer", playLabel: "Steer the forecast",
     episodes: [
       { scene: "model", name: "The model", text: "One swing for every seat, then {4,000|sims} simulated elections per state. Each ball is one of them." },
@@ -28,7 +28,8 @@ export const titles = {
       { scene: "models", name: "Why the fancy models lost", text: "Ridge regression and gradient boosting scored {0.399|models} and {0.410|models}. The simpler model scored {0.387|backtest2022}." },
     ],
     behind: [
-      ["Method", "The model takes a vote share for each alliance, shifts every seat by the same swing, and simulates the election with the sizes of error it made in the past."],
+      ["What it does", "The model forecasts {690|seats2027} seats in five 2027 state elections. I tested it on past elections and wrote down where it failed."],
+      ["Method", "It takes a vote share for each alliance, shifts every seat by the same swing, and runs each election {4,000|sims} times with the sizes of error it made in the past."],
       ["Data", "{415|polls} exit polls, {242|factors} factors and {38|models} seat-level features."],
       ["Limits", "The 2017 test in Uttar Pradesh missed. It had two polls to go on, both from that January. For Goa and Manipur it had no 2027 polls, so those two forecasts rest on past results alone."],
     ],
@@ -92,7 +93,7 @@ export const titles = {
   "bluestock": {
     name: "Bluestock Fintech", mark: ["Bluestock", "Fintech"], art: "bluestock", cv: "quant-finance", isNew: "2026-12",
     tags: ["Data analyst", "Internship", "Remote"], meta: ["Dec 2026 to Feb 2027", "Data Analyst Intern", "Remote"],
-    synopsis: "I\u2019m a data analyst intern at Bluestock Fintech, working remotely from December 2026 to February 2027.",
+    synopsis: "Data Analyst Intern: building pipelines and SQL reports on mutual-fund data.",
     progress: { start: "2026-12-16", end: "2027-02-16", label: "16 Dec 2026 to 16 Feb 2027" },
     more: ["fincalc", "semaglutide", "finlatics"],
   },
@@ -180,9 +181,10 @@ export const titles = {
   /* --------------------------------------------------- built by Aryamaan */
   "civiclens": {
     name: "CivicLens", mark: ["Civic", "Lens"], art: "civic", photo: "civiclens.jpg", shot: true, cv: "ai-ml",
-    tags: ["Gemini Vision", "Live app", "Hackathon"], meta: ["Vibe2Ship hackathon", "Gemini Vision", "Live app"],
+    tags: ["React", "Firebase", "Live app"], meta: ["Vibe2Ship hackathon", "React and Firebase", "Live app"],
     stat: ["Live", "an app you can open now"],
-    synopsis: "I built CivicLens at the Vibe2Ship hackathon. Gemini Vision sorts citizens\u2019 photo reports by type and severity, then a live map routes each one to the right department.",
+    // TODO: name Gemini Vision here again once Aryamaan confirms the AI call works
+    synopsis: "I built CivicLens at the Vibe2Ship hackathon. Photo reports are sorted by category and severity, then a live map routes each one to the right department.",
     open: ["Open the app", "https://civiclens-66030.web.app"], links: [["Code", "https://github.com/thearyamaan/civiclens"]],
     more: ["vibe2ship", "smriti", "fincalc"],
   },
@@ -250,7 +252,7 @@ export const titles = {
   "handshake": {
     name: "Handshake AI", mark: ["Hand", "shake", "AI"], art: "checks", cv: "ai-ml",
     tags: ["Fellowship", "AI evaluation", "Remote"], meta: ["Ended Oct 2026", "Fellowship", "Remote"],
-    synopsis: "I did AI training and evaluation work as a Handshake AI fellow. The fellowship ended in October 2026.",
+    synopsis: "Wrote adversarial, multi-step tasks across {15+|cv} domains to expose failures in frontier models, checking every answer against primary sources.",
     more: ["personifwy", "bluestock", "cvit"],
   },
   "personifwy": {
@@ -364,10 +366,10 @@ export const titles = {
 
 export const rows = [
   { id: "originals", name: "AU Originals", tint: "#4c5bff", items: ["690-seats", "the-failure-files", "who-governs-deepfakes", "the-taxonomy"], big: true },
-  { id: "continue", name: "Continue watching", tint: "#319cfc", items: ["bluestock", "semester-4", "the-taxonomy"], progress: true },
-  { id: "top10", name: "Top 10 moments", tint: "#e8ff3a", items: ["aley-win", "class-rep", "mckinsey-forward", "cvit", "rank-217", "delhi-scholarship", "brics-maths", "commonwealth-essay", "behes-medals", "ai-security-workshop"], ranked: true },
   { id: "built", name: "Built by Aryamaan", tint: "#37b19e", items: ["civiclens", "fincalc", "semaglutide", "smriti", "heat-safe"] },
+  { id: "continue", name: "Continue watching", tint: "#319cfc", items: ["bluestock", "semester-4", "the-taxonomy"], progress: true },
   { id: "leading", name: "Now leading", tint: "#b6770b", items: ["literature-society", "ieee-cis", "class-rep", "alumni-relations", "research-committee", "sage"] },
+  { id: "top10", name: "Top 10 moments", tint: "#e8ff3a", items: ["cvit", "ai-security-workshop", "mckinsey-forward", "aley-win", "class-rep", "rank-217", "delhi-scholarship", "brics-maths", "commonwealth-essay", "behes-medals"], ranked: true },
   { id: "previously", name: "Previously on", tint: "#952d9d", items: ["handshake", "personifwy", "mic-content", "mimansa", "festivals", "becon", "oar-inaugural", "cerebria"] },
   { id: "certified", name: "Certified", tint: "#319cfc", items: ["cvit", "finlatics", "mckinsey-forward", "gemini-student", "copado", "claude-code", "ai-buildathon", "vibe2ship"] },
   { id: "poetry", name: "Poetry", tint: "#37b19e", items: ["a-latitude-of-labour"], feature: "poem" },
@@ -376,20 +378,23 @@ export const rows = [
 
 export const featured = ["690-seats", "the-failure-files", "who-governs-deepfakes"];
 
-// Who is watching. The choice reorders the rows, picks the billboard and highlights a CV.
+// Who is watching. The choice picks the billboard, highlights a CV and can change the order:
+//   lead    rows that move to the top. The others keep the order above.
+//   first   titles that move to the front of a row
 export const profiles = [
-  { id: "research", name: "Research", cv: "research", billboard: "the-failure-files", rows: ["originals", "continue", "top10", "certified", "built", "leading", "previously", "poetry", "bonus"] },
-  { id: "quant", name: "Quant and Finance", cv: "quant-finance", billboard: "690-seats", rows: ["originals", "built", "continue", "top10", "leading", "previously", "certified", "poetry", "bonus"], first: { built: ["fincalc", "semaglutide"] } },
-  { id: "consulting", name: "Consulting and Strategy", cv: "consulting", billboard: "who-governs-deepfakes", rows: ["originals", "leading", "certified", "continue", "top10", "built", "previously", "poetry", "bonus"], first: { certified: ["finlatics", "mckinsey-forward"] } },
-  { id: "curious", name: "Just curious", cv: null, billboard: "690-seats", rows: ["bonus", "originals", "poetry", "continue", "top10", "built", "leading", "previously", "certified"] },
+  { id: "research", name: "Research", cv: "research", billboard: "the-failure-files" },
+  { id: "ai", name: "AI and Software", cv: "ai-ml", billboard: "the-failure-files", first: { originals: ["the-failure-files"], built: ["civiclens"] } },
+  { id: "quant", name: "Quant and Finance", cv: "quant-finance", billboard: "690-seats", first: { built: ["fincalc", "semaglutide"] } },
+  { id: "consulting", name: "Consulting and Strategy", cv: "consulting", billboard: "who-governs-deepfakes", lead: ["originals", "leading", "certified"], first: { certified: ["finlatics", "mckinsey-forward"] } },
+  { id: "curious", name: "Just curious", cv: null, billboard: "690-seats", lead: ["bonus", "originals", "poetry"] },
 ];
 
 /** The rows in the order one profile sees them */
 export function rowsFor(id) {
-  const p = profiles.find((x) => x.id === id);
-  if (!p) return rows;
-  return p.rows.map((r) => {
-    const row = rows.find((x) => x.id === r), first = p.first?.[r];
-    return first ? { ...row, items: [...first, ...row.items.filter((i) => !first.includes(i))] } : row;
+  const { lead = [], first = {} } = profiles.find((x) => x.id === id) ?? {};
+  const top = lead.map((r) => rows.find((x) => x.id === r));
+  return [...top, ...rows.filter((r) => !top.includes(r))].map((row) => {
+    const front = first[row.id];
+    return front ? { ...row, items: [...front, ...row.items.filter((i) => !front.includes(i))] } : row;
   });
 }

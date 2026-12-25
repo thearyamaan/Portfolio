@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { contact, resumes } from "@/data/profile";
 import { profiles, rows, titles } from "@/data/titles";
 import { useSite } from "./Site";
@@ -36,7 +36,7 @@ export default function Palette({ onClose }) {
   const { sound, profile, setPaper, setSound, openTitle, playTitle, chooseProfile, closeTitle } = useSite();
   const box = useRef(null), input = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = box.current;
     if (!d.open) d.showModal();
     // On a touch screen, leave the keyboard down so the whole menu is visible

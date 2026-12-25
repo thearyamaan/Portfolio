@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 // The browser's own <dialog>: it traps focus, closes on Escape and returns focus after.
 export default function Dialog({ title, onClose, children, wide }) {
   const el = useRef(null);
   const id = useId();
-  useEffect(() => {
+  useLayoutEffect(() => { // closes before it leaves the page, or the browser cannot give focus back
     const d = el.current;
     if (!d.open) d.showModal();
     return () => d.close();

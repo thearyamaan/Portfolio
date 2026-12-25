@@ -104,6 +104,7 @@ const some = [...clusters].sort((a, b) => a.id.localeCompare(b.id)).filter((_, i
 const avatars = {
   research: ["#111224", points(24, 24, 152, 152, 5.5, some)],
   quant: ["#4c5bff", times(5, (r) => times(r % 2 ? 6 : 7, (i) => dot(16 + (r % 2) * 14 + i * 28, 22 + r * 17, 3, "#b9c0ff"))) + seats(12, 176, 188, 76, "#f5f5f0", "#2731b8")],
+  ai: ["#0d4f4a", `<path d="M66 52 22 100l44 48M134 52l44 48-44 48" fill="none" stroke="#f5f5f0" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>` + dot(100, 70, 11, "#319cfc") + dot(100, 100, 11, "#e8ff3a") + dot(100, 130, 11, "#ff5a36")],
   consulting: ["#33113f", hierarchy(12, 26, 176, 148, 36, 24, "#e7c6ff", "#33113f", 3.5)],
 };
 

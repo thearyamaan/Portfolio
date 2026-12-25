@@ -32,7 +32,7 @@ export const viewport = { themeColor: "#0B0B0F" };
 
 // Runs before the first paint. A page left in paper mode opens that way, and the profile gate shows
 // once per visit: not with a ?for= link, not when the address points at a title, not in paper mode.
-const first = `(function(){try{var c=document.documentElement.classList;if(localStorage.getItem("paper")==="on"){c.add("paper");return}var f=(location.search.match(/[?&]for=(\\w+)/)||[])[1];if(f)sessionStorage.setItem("for",f);if(!sessionStorage.getItem("for")&&location.hash.length<2)c.add("gate");if(/^(research|consulting)$/.test(sessionStorage.getItem("for")))c.add("wait")}catch(e){}})()`;
+const first = `(function(){try{var c=document.documentElement.classList;if(localStorage.getItem("paper")==="on"){c.add("paper");return}var f=(location.search.match(/[?&]for=(\\w+)/)||[])[1];if(f)sessionStorage.setItem("for",f);if(!sessionStorage.getItem("for")&&location.hash.length<2)c.add("gate");if(/^(research|ai|consulting)$/.test(sessionStorage.getItem("for")))c.add("wait")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (

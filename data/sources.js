@@ -25,7 +25,7 @@ export const sources = {
   },
   backtest2022: {
     title: "Backtest on the 2022 elections",
-    text: "Predicted from the 2017 assembly and 2019 Lok Sabha results plus opinion polls, then scored on all 690 seats. The baseline repeats the last assembly election.",
+    text: "Predicted from the 2017 assembly and 2019 Lok Sabha results plus opinion polls, then scored on all 690 seats. The baseline repeats the last assembly election: it called 431, and its Brier score was 0.523 against the model's 0.387, which is 26% lower.",
     href: "/data/forecast.json",
     link: "forecast.json, summary_2022",
   },
@@ -101,14 +101,13 @@ export const sources = {
     own: true,
   },
   cv: {
-    screen: true, // cited on the screen version only, so paper mode leaves it out
     title: "My CV",
     text: "Listed on the PDF you can download here.",
     href: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf",
     link: "Research CV",
   },
   quantcv: {
-    screen: true,
+    screen: true, // cited on the screen version only, so paper mode leaves it out
     title: "My quant and finance CV",
     text: "Listed on the PDF you can download here. The note itself is not public yet.",
     href: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf",

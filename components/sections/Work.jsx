@@ -4,8 +4,8 @@ import Claim from "../Claim";
 import { Section } from "../parts";
 
 // Numbers inside the plain-text notes that need a source
-const noted = { "690-seat": "seats2027", "27-page": "report" };
-const withSources = (text) => text.split(/(690-seat|27-page)/).map((t, i) => (noted[t] ? <Claim key={i} source={noted[t]}>{t}</Claim> : curly(t)));
+const noted = { "690-seat": "seats2027", "27-page": "report", "15+": "cv" };
+const withSources = (text) => text.split(/(690-seat|27-page|15\+)/).map((t, i) => (noted[t] ? <Claim key={i} source={noted[t]}>{t}</Claim> : curly(t)));
 
 function Entry({ item }) {
   return (

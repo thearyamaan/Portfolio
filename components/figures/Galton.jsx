@@ -96,10 +96,7 @@ export default function Galton() {
         </fieldset>
         <p className="galton-read" title={cite(swing ? "live" : "sims")} aria-live={settled ? "polite" : "off"}>
           {now ? (
-            <>
-              <strong>{percent(now.p_win)}</strong>
-              <span>{shown} majority in <Claim source={swing ? "live" : "sims"}><span ref={counter} /></Claim></span>
-            </>
+            <span>{shown} majority in <Claim source={swing ? "live" : "sims"}><span ref={counter} /></Claim> simulations, {percent(now.p_win)}</span>
           ) : <span>Loading the simulations</span>}
         </p>
       </div>

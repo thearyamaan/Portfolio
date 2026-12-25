@@ -22,7 +22,7 @@ GitHub does not answer, the credits leave the commit out.
 
 | To change | Edit |
 | --- | --- |
-| Titles, their text, the rows and the four profiles | `data/titles.js` |
+| Titles, their text, the rows and the five profiles | `data/titles.js` |
 | Links, skills, expert votes, the poem, the text of paper mode | `data/profile.js` |
 | Where a number comes from | `data/sources.js` |
 | What I am studying | `public/data/status.json` |
@@ -45,7 +45,7 @@ detail page.
 
 | Link | Opens |
 | --- | --- |
-| `/?for=research`, `quant`, `consulting` or `curious` | the home screen arranged for that reader |
+| `/?for=research`, `ai`, `quant`, `consulting` or `curious` | the home screen arranged for that reader |
 | `/#690-seats` | a detail page |
 | `/#690-seats/miss` | one scene in the player |
 
