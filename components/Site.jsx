@@ -3,52 +3,50 @@
 import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { reducedMotion } from "@/lib/css";
 
-// Site-wide switches (paper, dark) and the two dialogs. Dialog code only loads when opened.
+// Site-wide state: paper mode, sound and the menus. Everything big loads only when it is opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
 const Palette = dynamic(() => import("./Palette"), { ssr: false });
 const Puzzle = dynamic(() => import("./Puzzle"), { ssr: false });
+const loadPaper = () => import("./PaperDoc");
 
 const SiteContext = createContext(null);
 export const useSite = () => useContext(SiteContext);
 
-const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-
 // Canvases read their colours from CSS, so they redraw when this fires.
 const announce = () => window.dispatchEvent(new Event("themechange"));
 
-export default function Site({ children }) {
+export default function Site({ children, paperData }) {
   const [paper, setPaperState] = useState(false);
-  const [dark, setDarkState] = useState(false);
+  const [Doc, setDoc] = useState(null); // the paper version, once loaded
   const [sound, setSoundState] = useState(false);
   const [dialog, setDialog] = useState(null);
-  const printing = useRef(false);
+  const printing = useRef(false), docReady = useRef(false);
 
-  useEffect(() => {
-    const c = document.documentElement.classList;
-    setPaperState(c.contains("paper"));
-    setDarkState(c.contains("dark"));
+  const needDoc = useCallback(async () => {
+    const m = await loadPaper();
+    flushSync(() => setDoc(() => m.default));
+    docReady.current = true;
   }, []);
 
-  const setPaper = useCallback((on) => {
+  const setPaper = useCallback(async (on) => {
+    if (on) await needDoc();
     const apply = () => {
       document.documentElement.classList.toggle("paper", on);
       flushSync(() => setPaperState(on));
       announce();
+      scrollTo({ top: 0, behavior: "instant" });
     };
     save("paper", on ? "on" : "off");
-    if (document.startViewTransition && !reduced()) document.startViewTransition(apply);
+    if (document.startViewTransition && !reducedMotion()) document.startViewTransition(apply);
     else apply();
-  }, []);
+  }, [needDoc]);
 
-  const setDark = useCallback((on) => {
-    document.documentElement.classList.toggle("dark", on);
-    setDarkState(on);
-    save("dark-chosen", "yes");
-    save("theme", on ? "dark" : "light");
-    announce();
-  }, []);
+  useEffect(() => {
+    if (document.documentElement.classList.contains("paper")) { setPaperState(true); needDoc(); }
+  }, [needDoc]);
 
   // Off on every visit: browsers only allow sound after a click anyway
   const setSound = useCallback(async (on) => {
@@ -57,11 +55,23 @@ export default function Site({ children }) {
     setSoundState(on);
   }, []);
 
-  // Printing always uses the paper layout, then puts things back.
+  // Printing always uses the paper version. On a computer it is fetched quietly once someone has
+  // used the page for a while, because the print command cannot wait for a download.
+  useEffect(() => {
+    if (!matchMedia("(hover: hover)").matches) return;
+    let timer;
+    const warm = () => {
+      stop();
+      timer = setTimeout(() => (window.requestIdleCallback ?? setTimeout)(async () => { await needDoc(); setTimeout(() => dispatchEvent(new Event("loadfigures")), 1500); }), 6000);
+    };
+    const first = ["scroll", "pointerdown", "keydown"], stop = () => first.forEach((e) => removeEventListener(e, warm));
+    first.forEach((e) => addEventListener(e, warm, { passive: true }));
+    return () => { stop(); clearTimeout(timer); };
+  }, [needDoc]);
   useEffect(() => {
     const before = () => {
       const c = document.documentElement.classList;
-      if (c.contains("paper")) return;
+      if (c.contains("paper") || !docReady.current) return;
       printing.current = true;
       c.add("paper");
       announce();
@@ -102,13 +112,14 @@ export default function Site({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ paper, dark, sound, setPaper, setDark, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, dark, sound, setPaper, setDark, setSound]
+    () => ({ paper, sound, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, setPaper, setSound]
   );
 
   return (
     <SiteContext.Provider value={value}>
-      {children}
+      <div id="app">{children}</div>
+      {Doc && <Doc {...paperData} />}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
       {dialog === "puzzle" && <Puzzle onClose={() => setDialog(null)} />}
       {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}

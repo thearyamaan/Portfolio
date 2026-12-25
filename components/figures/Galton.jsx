@@ -7,6 +7,7 @@ import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
 import { runElection } from "@/lib/election";
 import Claim from "../Claim";
+import Range from "../Range";
 
 const signed = (v) => (v > 0 ? `+${v}` : v < 0 ? `\u2212${-v}` : "0");
 
@@ -107,7 +108,7 @@ export default function Galton() {
             <label htmlFor={slider}>Swing <output className="mono">{signed(swing)} {Math.abs(swing) === 1 ? "point" : "points"}</output></label>
             <div className="swing-line">
               <span>to {state.opposition}</span>
-              <input id={slider} type="range" min="-10" max="10" step="0.5" value={swing} onChange={(e) => setSwing(+e.target.value)}
+              <Range id={slider} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)}
                 aria-valuetext={`${Math.abs(swing)} points to ${swing < 0 ? state.opposition : state.government}`} />
               <span>to {state.government}</span>
             </div>

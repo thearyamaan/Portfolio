@@ -6,6 +6,7 @@ import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
 import { runElection } from "@/lib/election";
 import Claim from "../Claim";
+import Range from "../Range";
 
 const share = (v, seats) => `${(100 * v) / seats}%`;
 
@@ -49,7 +50,7 @@ function State({ state, year }) {
             <div className="steer-swing no-print">
               <label htmlFor={id}>{swing === 0 ? "No swing" : `${points} to ${swing > 0 ? government : opposition}`}</label>
               <button type="button" className="text-btn" onClick={() => setSwing(0)} hidden={swing === 0}>Reset</button>
-              <input id={id} type="range" min="-10" max="10" step="0.5" value={swing} onChange={(e) => setSwing(+e.target.value)}
+              <Range id={id} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)}
                 aria-label={`Swing in ${name}`} aria-valuetext={swing === 0 ? "No swing" : `${points} to ${swing > 0 ? government : opposition}`} />
               <span className="steer-ends" aria-hidden="true"><span>{opposition}</span><span>{government}</span></span>
             </div>

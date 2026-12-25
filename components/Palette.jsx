@@ -2,7 +2,7 @@
 
 import { Command } from "cmdk";
 import { useEffect, useRef } from "react";
-import { contact, resumes, sections } from "@/data/profile";
+import { contact, resumes } from "@/data/profile";
 import { useSite } from "./Site";
 
 // Every word typed must start a word in the command, or in its keywords (which count for less).
@@ -19,17 +19,10 @@ function match(value, search, keywords = []) {
   return score / typed.length;
 }
 
-// Wait for every figure before printing (four seconds at most)
-async function printPage() {
-  dispatchEvent(new Event("loadfigures"));
-  for (let i = 0; i < 40 && document.querySelector(".holder"); i++) await new Promise((done) => setTimeout(done, 100));
-  setTimeout(() => print(), 300);
-}
-
 const fire = (name, after = 0) => setTimeout(() => dispatchEvent(new Event(name)), after);
 
 export default function Palette({ onClose }) {
-  const { paper, dark, sound, setPaper, setDark, setSound, openPuzzle } = useSite();
+  const { paper, sound, setPaper, setSound, openPuzzle } = useSite();
   const box = useRef(null), input = useRef(null);
 
   useEffect(() => {
@@ -71,7 +64,6 @@ export default function Palette({ onClose }) {
           </Command.Group>
           <Command.Group heading="Go to">
             <Command.Item onSelect={go("top")} keywords={["home", "start"]}>Top of the page</Command.Item>
-            {sections.map((s) => <Command.Item key={s.id} value={s.label} onSelect={go(s.id)}><span className="palette-n">§{s.n}</span>{s.label}</Command.Item>)}
           </Command.Group>
           <Command.Group heading="Take away">
             {resumes.map((r) => <Command.Item key={r.id} onSelect={open(r.file, true)} keywords={["resume", "pdf", ...r.keywords.split(" ")]}>Download CV: {r.label}</Command.Item>)}
@@ -81,9 +73,7 @@ export default function Palette({ onClose }) {
           </Command.Group>
           <Command.Group heading="View">
             <Command.Item onSelect={run(() => setPaper(!paper))} keywords={["latex", "academic", "typeset", "mode"]}>{paper ? "Leave paper mode" : "Paper mode"}</Command.Item>
-            {!paper && <Command.Item onSelect={run(() => setDark(!dark))} keywords={["theme", "night", "light", "dark"]}>{dark ? "Light mode" : "Dark mode"}</Command.Item>}
             <Command.Item onSelect={run(() => setSound(!sound))} keywords={["audio", "tick", "mute"]}>{sound ? "Turn sound off" : "Turn sound on"}</Command.Item>
-            <Command.Item onSelect={run(printPage)} keywords={["pdf", "save"]}>Print as a paper</Command.Item>
           </Command.Group>
         </Command.List>
       </Command>

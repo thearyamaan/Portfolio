@@ -1,12 +1,16 @@
 import "./globals.css";
-import { JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import "./figures.css";
+import "./stream.css";
+import "./paper.css";
+import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
-// Fraunces (SIL Open Font License), cut down to the soft, wonky letters and the weights the
-// headings use, which makes the file less than half the size. Weights outside 380 to 500 need a new cut.
-const display = localFont({ src: "./fonts/fraunces.woff2", weight: "380 500", variable: "--font-display", display: "swap" });
-const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Three SIL Open Font License files, each cut to what the site uses. Archivo at its widest and
+// heaviest sets titles, Archivo at its normal width sets text, and Fraunces italic sets quotes.
+const display = localFont({ src: "./fonts/archivo-expanded-black.woff2", weight: "900", variable: "--font-display", display: "swap" });
+const body = localFont({ src: "./fonts/archivo.woff2", weight: "400 700", variable: "--font-body", display: "swap" });
+const editorial = localFont({ src: "./fonts/fraunces-italic.woff2", weight: "400", style: "italic", variable: "--font-editorial", display: "swap", adjustFontFallback: "Times New Roman", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
 
 // Change this to your own domain once you have one: it turns the share image and icons
 // into absolute URLs.
@@ -24,19 +28,14 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "Aryamaan Upadhyay", description },
 };
 
-export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F1EA" },
-    { media: "(prefers-color-scheme: dark)", color: "#111210" },
-  ],
-};
+export const viewport = { themeColor: "#0B0B0F" };
 
-// Runs before the first paint, so the page never flashes the wrong theme.
-const restore = `(function(){try{var c=document.documentElement.classList,t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)c.add("dark");if(localStorage.getItem("paper")==="on")c.add("paper")}catch(e){}})()`;
+// Runs before the first paint, so a page left in paper mode never flashes the screen version.
+const restore = `(function(){try{if(localStorage.getItem("paper")==="on")document.documentElement.classList.add("paper")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${editorial.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: restore }} />
       </head>

@@ -23,9 +23,9 @@ export const contact = {
 // The files live in public/resumes/. The picker and the command palette both read this list.
 export const resumes = [
   { id: "research", label: "Research", pages: 2, file: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf", keywords: "academic cv phd lab" },
-  { id: "ai-ml", label: "AI and machine learning", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_AI_ML.pdf", keywords: "data science engineering" },
-  { id: "quant-finance", label: "Quant and finance", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf", keywords: "finance trading markets probability" },
-  { id: "consulting", label: "Consulting", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", keywords: "strategy business analytics" },
+  { id: "ai-ml", label: "AI and Data", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_AI_ML.pdf", keywords: "data science engineering" },
+  { id: "quant-finance", label: "Quant and Finance", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf", keywords: "finance trading markets probability" },
+  { id: "consulting", label: "Consulting and Strategy", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", keywords: "strategy business analytics" },
 ];
 
 export const sections = [
@@ -101,7 +101,7 @@ export const experience = [
   },
   {
     org: "HPC-IBM Research Center, MIT Bengaluru",
-    role: "Election forecasting research",
+    role: "Election forecasting research, guided by Dr. Tusar Kanti Mishra",
     period: "2026 to now",
     note: "The 690-seat forecast in §1, written up as a 27-page technical report.",
     see: "forecasting",
@@ -150,6 +150,20 @@ export const projects = [
     ],
   },
   {
+    name: "Semaglutide research note",
+    context: "PredictRAM QuantCode Hackathon 2026, sole author",
+    description:
+      "Asks which product earns the highest margin in the world, and answers with one drug. It covers production cost, prices across markets, margins, sector impact and risks.",
+    links: [],
+  },
+  {
+    name: "SMRITI",
+    context: "Team entry, Smart India Hackathon 2026",
+    description:
+      "A memory app for elderly people with dementia. It turns family photos into games that work offline, and texts safety alerts to caregivers.",
+    links: [],
+  },
+  {
     name: "Adaptive Heat-Safe Work System",
     context: "Group concept for a Semester 2 course, not built",
     description:
@@ -189,6 +203,7 @@ export const record = [
       { what: "Newsletter editor", where: "Mimansa debate club" },
       { what: "Organising committee", where: "Falak, Rubaru and Techsolstice" },
       { what: "Host", where: "Becon (Bengaluru) and the Office of Alumni Relations' inaugural event" },
+      { what: "Founding member and editor", where: "Cerebria, Mount Carmel School", note: "Political Affairs and Social Issues desk" },
     ],
   },
   {
@@ -207,7 +222,7 @@ export const record = [
     title: "Courses and certificates",
     items: [
       { what: "10th CVIT Summer School on AI", where: "IIIT Hyderabad, 5 to 10 July 2026", note: "AI and computer vision. Selected as a first-year student. Certificate of participation" },
-      { what: "Business Analytics Program", where: "Finlatics, December 2025 to July 2026" },
+      { what: "Business Analytics Program", where: "Finlatics, December 2025 to July 2026", note: "Four industry cases" },
       { what: "Forward", where: "McKinsey.org, December 2026" },
       { what: "Gemini Certified Student", where: "Google for Education, February 2026" },
       { what: "Copado Certified: Copado AI", where: "Copado, July 2026" },

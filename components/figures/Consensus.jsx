@@ -6,6 +6,7 @@ import { governance } from "@/data/profile";
 import { reducedMotion } from "@/lib/css";
 import { quadrant, solve } from "@/lib/ism";
 import Claim from "../Claim";
+import Range from "../Range";
 
 const { factors, experts, primary } = governance;
 
@@ -137,7 +138,7 @@ export default function Consensus() {
       <div className="consensus-top">
         <div className="consensus-slider no-print">
           <label htmlFor={id}>Experts who must agree: <output className="mono">{need} of {experts} ({Math.round((100 * need) / experts)}%)</output></label>
-          <input id={id} className="plain" type="range" min="6" max="11" step="1" value={need} onChange={(e) => setNeed(+e.target.value)} aria-valuetext={`${need} of ${experts} experts`} />
+          <Range id={id} min={6} max={11} step={1} value={need} onChange={(e) => setNeed(+e.target.value)} aria-valuetext={`${need} of ${experts} experts`} />
           <div className="ticks" aria-hidden="true">{[6, 7, 8, 9, 10, 11].map((v) => <span key={v} className={v === primary ? "on" : undefined}>{v}{v === primary && <i>the paper&rsquo;s rule</i>}</span>)}</div>
         </div>
         <p className="consensus-read" aria-live="polite">
