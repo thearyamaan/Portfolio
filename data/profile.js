@@ -206,7 +206,7 @@ export const record = [
   {
     title: "Courses and certificates",
     items: [
-      { what: "CVIT Summer School", where: "IIIT Hyderabad, 2026", note: "AI and computer vision. Selected as a first-year student" },
+      { what: "10th CVIT Summer School on AI", where: "IIIT Hyderabad, 5 to 10 July 2026", note: "AI and computer vision. Selected as a first-year student. Certificate of participation" },
       { what: "Business Analytics Program", where: "Finlatics, December 2025 to July 2026" },
       { what: "Forward", where: "McKinsey.org, December 2026" },
       { what: "Gemini Certified Student", where: "Google for Education, February 2026" },
