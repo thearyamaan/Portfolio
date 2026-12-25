@@ -1,3 +1,4 @@
+import clusters from "@/public/data/clusters.json";
 import forecast from "@/public/data/forecast.json";
 import { PaperHead, References } from "@/components/PaperParts";
 import Contact from "@/components/sections/Contact";
@@ -15,6 +16,12 @@ import TopBar from "@/components/TopBar";
 const { summary_2022: summary, miss_2017: sentence, backtest_2017_up: up2017 } = forecast;
 const miss = { sentence, seats: up2017.seats, party: up2017.parties["BJP+"] };
 
+// How many steps each cluster holds, and how many of them are GSM8K word problems.
+const mix = [1, 2, 3, 4].map((c) => {
+  const own = clusters.filter((p) => p.cluster === c);
+  return { cluster: c, steps: own.length, gsm8k: own.filter((p) => p.dataset === "gsm8k").length };
+});
+
 export default function Page() {
   return (
     <Site>
@@ -25,7 +32,7 @@ export default function Page() {
         <PaperHead summary={summary} />
         <Hero />
         <Forecasting summary={summary} miss={miss} />
-        <Failure />
+        <Failure mix={mix} />
         <Governance />
         <Work />
         <Writing />

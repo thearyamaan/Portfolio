@@ -3,7 +3,7 @@ import Claim from "../Claim";
 import LiveFigure from "../figures/LiveFigure";
 import { Figure, Note, Row, Section } from "../parts";
 
-export default function Failure() {
+export default function Failure({ mix }) {
   return (
     <Section
       id="failure" n={2} title="Failure"
@@ -46,7 +46,7 @@ export default function Failure() {
           n={5}
           caption={<>A real first-wrong step from <a href="https://huggingface.co/datasets/Qwen/ProcessBench">ProcessBench</a> (Qwen team, Apache 2.0), one of the 50 I labelled.</>}
         >
-          <LiveFigure name="quiz" minHeight={620} describe="A maths problem, the steps so far, and the first wrong step, with six types of mistake to choose from." />
+          <LiveFigure name="quiz" minHeight={620} mix={mix} describe="A maths problem, the steps so far, and the first wrong step, with six types of mistake to choose from." />
         </Figure>
       </Row>
 
@@ -62,7 +62,7 @@ export default function Failure() {
 
       <Row wide>
         <Figure n={6} caption="600 first-wrong steps in layer 7 of Qwen2.5-1.5B-Instruct, flattened to two dimensions with UMAP for viewing. The clustering itself happened in 50 dimensions.">
-          <LiveFigure name="explorer" minHeight={620} describe="A map of 600 points that can be recoloured by cluster, my label or source dataset." />
+          <LiveFigure name="explorer" minHeight={620} mix={mix} describe="A map of 600 points that can be recoloured by cluster, my label or source dataset." />
         </Figure>
       </Row>
 

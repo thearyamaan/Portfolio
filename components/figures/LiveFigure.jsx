@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 
 // Interactive figures load when they come near the screen, or at once when paper mode is on
 // (so a printed page has every figure). Until then the reader gets a short description.
-const loaders = {};
+const loaders = {
+  galton: () => import("./Galton"),
+  quiz: () => import("./Quiz"),
+  explorer: () => import("./Explorer"),
+  consensus: () => import("./Consensus"),
+};
 
 export default function LiveFigure({ name, minHeight, describe, ...props }) {
   const box = useRef(null);
