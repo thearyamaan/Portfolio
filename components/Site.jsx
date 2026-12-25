@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import { profiles } from "@/data/titles";
 import { reducedMotion } from "@/lib/css";
 import Gate from "./home/Gate";
+import { part, useTitles } from "./useTitles";
 
 // Site-wide state: paper mode, sound and the menus. Everything big loads only when it is opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
@@ -29,6 +30,7 @@ export default function Site({ children, paperData, photos }) {
   const [profile, setProfile] = useState(null); // who is watching: an id from data/titles.js, or null
   const [ready, setReady] = useState(false);
   const [now, setNow] = useState(null); // today, for progress bars and "New". Unknown while the page is built.
+  const { view, openTitle, playTitle, switchScene, closeTitle } = useTitles();
   const printing = useRef(false), docReady = useRef(false);
 
   const needDoc = useCallback(async () => {
@@ -139,15 +141,18 @@ export default function Site({ children, paperData, photos }) {
   }, []);
 
   const value = useMemo(
-    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || !!dialog, openTitle: () => {}, playTitle: () => {}, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, sound, gate, dialog, profile, ready, now, photos, chooseProfile, setGate, setPaper, setSound]
+    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || (view ? "title" : !!dialog), over: !!dialog, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound, openPuzzle: () => setDialog("puzzle"), openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, gate, dialog, view, profile, ready, now, photos, paperData, openTitle, playTitle, switchScene, closeTitle, chooseProfile, setGate, setPaper, setSound]
   );
 
+  const Detail = part("detail"), Player = part("player");
   return (
     <SiteContext.Provider value={value}>
       <Gate />
       <div id="app">{children}</div>
       {Doc && <Doc {...paperData} />}
+      {view && Detail && (!view.scene || view.under) && <Detail id={view.id} under={!!view.scene} />}
+      {view?.scene && Player && <Player id={view.id} scene={view.scene} />}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
       {dialog === "puzzle" && <Puzzle onClose={() => setDialog(null)} />}
       {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}

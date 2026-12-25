@@ -18,7 +18,7 @@ export default function Poster({ id, sizes = "(max-width: 700px) 42vw, 240px", b
   const note = t.badge ?? (isNew(t.isNew, now) ? "New" : null);
   const pictured = photo && !t.shot;
   return (
-    <span className="poster" data-ink={ink} data-photo={pictured || undefined} style={{ backgroundColor: bg }}>
+    <span className="poster" data-id={id} data-ink={ink} data-photo={pictured || undefined} style={{ backgroundColor: bg }}>
       {pictured
         ? <span className="poster-photo"><Image src={photo} alt="" fill sizes={sizes} draggable={false} style={{ objectPosition: t.focus }} /></span>
         : <img className="poster-art" src={`/posters/${t.art}.svg`} alt="" width="400" height="600" loading="lazy" decoding="async" draggable={false} />}

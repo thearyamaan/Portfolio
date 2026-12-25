@@ -107,6 +107,28 @@ const avatars = {
   consulting: ["#33113f", hierarchy(12, 26, 176, 148, 36, 24, "#e7c6ff", "#33113f", 3.5)],
 };
 
+/* ----------------------------------------------- one picture per episode */
+
+const P = "#f5f5f0", G = "#4a4a58", B = "#4c5bff", R = "#ff5a36";
+const { clusterAgreement, modelComparison } = await load("data/profile.js");
+const up17 = forecast.backtest_2017_up;
+const thumbs = {
+  steer: () => forecast.states.map((s, i) => { const f = s.forecast_2027[s.government], x = (v) => 30 + (260 * v) / s.seats, y = 34 + i * 28; return box(30, y, 260, 1.5, G) + box(x(f.low80), y - 5, x(f.high80) - x(f.low80), 11, "#39407a", 'rx="5"') + dot(x(f.expected), y, 8, B); }).join(""),
+  model: () => seats(46, 228, 164, 132, B, "#3b417c"),
+  backtest: () => forecast.states.map((s, i) => { const f = s.backtest_2022[s.government] ?? Object.values(s.backtest_2022)[0], x = (v) => 30 + (260 * v) / s.seats, y = 34 + i * 28; return box(30, y, 260, 1.5, G) + box(x(f.low80), y - 5, x(f.high80) - x(f.low80), 11, "#39407a", 'rx="5"') + `<rect x="${n1(x(f.actual) - 6)}" y="${y - 6}" width="12" height="12" transform="rotate(45 ${n1(x(f.actual))} ${y})" fill="none" stroke="${f.actual < f.low80 || f.actual > f.high80 ? R : P}" stroke-width="4"/>`; }).join(""),
+  miss: () => { const f = up17.parties["BJP+"], x = (v) => 24 + (272 * v) / up17.seats; return box(24, 118, 272, 2, P) + box(x(f.low80), 96, x(f.high80) - x(f.low80), 22, "#39407a") + box(x(f.forecast) - 3, 74, 6, 44, B) + box(x(f.actual) - 5, 44, 10, 86, R); },
+  models: () => modelComparison.map((m, i) => { const x = 34 + (252 * (m.brier - 0.35)) / 0.2, y = 36 + i * 36; return box(34, y, 252, 2, G) + dot(x, y, 10, m.mine ? B : "#101018", `stroke="${m.mine ? B : P}" stroke-width="4"`); }).join(""),
+  quiz: () => [[30, 220], [54, 180]].map(([y, w]) => box(40, y, w, 10, G)).join("") + box(28, 84, 5, 58, R) + box(44, 88, 214, 14, P) + box(44, 118, 132, 14, P) + line("M44 142q8-9 16 0t16 0t16 0t16 0t16 0t16 0t16 0", R, 4),
+  map: () => points(46, 14, 228, 152, 2.6),
+  scores: () => [["dataset", B], ["label", P], ["chance", G]].map(([k, c], i) => box(34, 32 + i * 44, (252 * clusterAgreement[k]) / 0.45, 28, c)).join(""),
+  agree: () => grid(50, 10, 47, 42, 25, 8.6, (i) => (i < 44 ? P : G)),
+  votes: () => { const f = governance.factors.map((x) => x.code), v = {}; governance.votes.forEach((x) => { v[x.from + x.to] = x.forward; v[x.to + x.from] = x.reverse; }); return f.map((a, r) => f.map((b, c) => box(82 + c * 27, 11 + r * 27, 24, 24, a === b ? "#1b1b24" : B, a === b ? "" : `fill-opacity="${n1(0.12 + 0.88 * (v[a + b] / 11) ** 1.6)}"`)).join("")).join(""); },
+  consensus: () => hierarchy(38, 20, 244, 140, 46, 26, P, "#101018", 3),
+  stretch: () => [6, 7, 8, 9, 10, 11].map((need, k) => { const m = solve(governance, need), h = 132 / m.levels.length; return m.levels.map((l, i) => box(34 + k * 43, 24 + i * h, 36, h - 5, m.signature === solve(governance, governance.primary).signature ? B : G)).join(""); }).join(""),
+  poem: () => [30, 58, 86, 114, 142].map((y, i) => line(wave(y, 7, 80, i, 320), ["#6fc7e8", "#6fc7e8", "#e8ff3a", "#6fc7e8", "#6fc7e8"][i], 6)).join(""),
+  doors: () => [50, 130, 210].map((x, i) => box(x, 36, 60, 108, i === 1 ? "none" : P, `stroke="${P}" stroke-width="4"`)).join("") + dot(160, 92, 13, B),
+};
+
 const out = new URL("../public/posters/", import.meta.url);
 fs.mkdirSync(out, { recursive: true });
 const meta = {};
@@ -117,5 +139,9 @@ for (const [id, [bg, ink, draw]] of Object.entries(art)) {
 }
 for (const [id, [bg, body]] of Object.entries(avatars))
   fs.writeFileSync(new URL(`avatar-${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs>${sketch}</defs><rect width="200" height="200" fill="${bg}"/><g filter="url(#s)">${body}</g></svg>\n`);
+for (const [id, draw] of Object.entries(thumbs)) {
+  seed = 7;
+  fs.writeFileSync(new URL(`episode-${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#101018"/>${draw()}</svg>\n`);
+}
 fs.writeFileSync(new URL("../data/art.json", import.meta.url), JSON.stringify(meta, null, 1) + "\n");
-console.log(Object.keys(art).length, "posters,", Object.keys(avatars).length, "avatars");
+console.log(Object.keys(art).length, "posters,", Object.keys(avatars).length, "avatars,", Object.keys(thumbs).length, "episodes");
