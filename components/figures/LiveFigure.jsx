@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // (so a printed page has every figure). Until then the reader gets a short description.
 const loaders = {
   galton: () => import("./Galton"),
+  steer: () => import("./Steer"),
   quiz: () => import("./Quiz"),
   explorer: () => import("./Explorer"),
   consensus: () => import("./Consensus"),

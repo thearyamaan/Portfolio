@@ -25,8 +25,9 @@ export default function Claim({ source, children }) {
     closeOpen = close;
     const row = root.current.closest(".row");
     if (row) {
-      const y = root.current.getBoundingClientRect().top - row.getBoundingClientRect().top - 4;
-      setTop(Math.max(0, y));
+      const r = row.getBoundingClientRect(), c = root.current.getBoundingClientRect();
+      const under = c.right > r.left + r.width * 0.75; // a number in the margin column: open below it, not over it
+      setTop(Math.max(0, (under ? c.bottom + 6 : c.top - 4) - r.top));
     }
     setOpen(true);
   };

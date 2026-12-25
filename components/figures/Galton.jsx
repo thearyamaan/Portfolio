@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Board } from "@/lib/board";
+import { cite } from "@/data/sources";
 import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
 import { runElection } from "@/lib/election";
@@ -84,7 +85,7 @@ export default function Galton() {
             <label key={s.code}><input type="radio" name={`${slider}-state`} checked={s.code === code} onChange={() => { setCode(s.code); setParty(null); setSwing(0); }} />{s.name}</label>
           ))}
         </fieldset>
-        <p className="galton-read" aria-live={settled ? "polite" : "off"}>
+        <p className="galton-read" title={cite(swing ? "live" : "sims")} aria-live={settled ? "polite" : "off"}>
           {now ? (
             <>
               <strong>{percent(now.p_win)}</strong>
@@ -119,7 +120,7 @@ export default function Galton() {
         <details className="data">
           <summary>Table of this forecast</summary>
           <div className="scroll-x">
-            <table className="plain">
+            <table className="plain" title={cite(swing ? "live" : "sims")}>
               <thead><tr><th scope="col">{state.name}</th><th scope="col" className="num">Expected seats</th><th scope="col" className="num">80% range</th><th scope="col" className="num">Majority</th></tr></thead>
               <tbody>{state.parties.map((p) => <tr key={p}><th scope="row">{p}</th><td className="num">{result.parties[p].expected}</td><td className="num">{result.parties[p].low80} to {result.parties[p].high80}</td><td className="num">{percent(result.parties[p].p_win)}</td></tr>)}</tbody>
             </table>

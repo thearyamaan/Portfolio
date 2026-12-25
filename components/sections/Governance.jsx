@@ -1,4 +1,5 @@
 import { governance } from "@/data/profile";
+import { cite } from "@/data/sources";
 import Claim from "../Claim";
 import LiveFigure from "../figures/LiveFigure";
 import { Figure, Note, Row, Section } from "../parts";
@@ -43,7 +44,7 @@ export default function Governance() {
         <details className="data">
           <summary>All {votes.length} pairs of votes</summary>
           <div className="scroll-x">
-            <table className="plain">
+            <table className="plain" title={cite("votes")}>
               <thead><tr><th scope="col">Pair</th><th scope="col" className="num">First drives second</th><th scope="col" className="num">Second drives first</th></tr></thead>
               <tbody>
                 {votes.map((v) => (
@@ -65,8 +66,12 @@ export default function Governance() {
         <h3>How far the finding stretches</h3>
         <p>
           The three levels are the same at <Claim source="votes">7 of 11</Claim> experts (64%) and at{" "}
-          <Claim source="votes">8 of 11</Claim> (73%), the rule I use. At 7, workforce training moves from the Autonomous to the
-          Linkage quadrant. Outside that band the levels change, which you can check above.
+          <Claim source="votes">8 of 11</Claim> (73%), the rule I use. At 7, though, the four outcome factors, workforce training
+          included, all move to the Linkage quadrant.
+        </p>
+        <p>
+          At 6 everything collapses into one level, and at 9 and 10 the levels change. At 11 the same levels come back, but only{" "}
+          <Claim source="votes">2</Claim> direct links are left by then, so that match says little.
         </p>
       </Row>
     </Section>

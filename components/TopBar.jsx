@@ -5,9 +5,11 @@ import { sections } from "@/data/profile";
 import { useSite } from "./Site";
 
 export default function TopBar() {
-  const { paper, dark, setPaper, setDark } = useSite();
+  const { paper, dark, setPaper, setDark, openPalette } = useSite();
+  const [keys, setKeys] = useState("Ctrl K");
   const [current, setCurrent] = useState(null);
 
+  useEffect(() => { if (/Mac|iPhone|iPad/.test(navigator.platform)) setKeys("\u2318K"); }, []);
   useEffect(() => {
     const seen = new IntersectionObserver(
       (entries) => entries.forEach((e) => setCurrent((c) => (e.isIntersecting ? e.target.id : c === e.target.id ? null : c))),
@@ -29,6 +31,7 @@ export default function TopBar() {
         <div className="tools">
           <button type="button" className="tool" aria-pressed={paper} onClick={() => setPaper(!paper)} title="Re-typeset the page as an academic paper">Paper</button>
           <button type="button" className="tool" aria-pressed={dark} onClick={() => setDark(!dark)} title="Lab at night" disabled={paper}>Dark</button>
+          <button type="button" className="tool tool-menu" onClick={openPalette} aria-haspopup="dialog"><span>Menu</span><kbd aria-hidden="true">{keys}</kbd></button>
         </div>
       </div>
     </header>

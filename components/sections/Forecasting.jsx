@@ -7,7 +7,9 @@ import Miss2017 from "../figures/Miss2017";
 import { Figure, Note, Row, Section } from "../parts";
 
 export default function Forecasting({ miss, summary }) {
+  // The sentence comes from the data file. Its numbers get their source here.
   const [before, after] = miss.sentence.split(/; it won \d+\.$/);
+  const numbers = [`${miss.party.forecast} of ${miss.seats}`, `${miss.party.low80} to ${miss.party.high80}`];
   return (
     <Section
       id="forecasting" n={1} title="Forecasting"
@@ -45,7 +47,7 @@ export default function Forecasting({ miss, summary }) {
       <Row wide>
         <Figure
           n={2}
-          caption="Each line is the range a party’s seats should fall in 80% of the time, and the dot is the expected total. States are drawn to the same width, so the majority mark lines up. Switch to 2022 to see the same model against the real results."
+          caption="Each line is the range a party’s seats should fall in 80% of the time, and the dot is the expected total. Every state is drawn to the same width, so the thin majority lines nearly match up. Switch to 2022 to see the same model against the real results."
         >
           <LiveFigure name="steer" minHeight={640} describe="Swing sliders for five states, with seat ranges and chances of a majority." />
         </Figure>
@@ -70,7 +72,7 @@ export default function Forecasting({ miss, summary }) {
       >
         <h3>The 2017 test missed</h3>
         <p className="redpen">
-          {curly(before)}; it won <Claim source="backtest2017">{miss.party.actual}</Claim>.{after}
+          {before.split(new RegExp(`(${numbers.join("|")})`)).map((t, i) => (numbers.includes(t) ? <Claim key={i} source="backtest2017">{t}</Claim> : curly(t)))}; it won <Claim source="backtest2017">{miss.party.actual}</Claim>.{after}
         </p>
         <Figure n={3} className="mt-8" caption="Uttar Pradesh, 2017. BJP alliance seats: what the model expected, its 80% range, and the real result.">
           <Miss2017 seats={miss.seats} party={miss.party} />

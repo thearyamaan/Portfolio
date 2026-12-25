@@ -3,6 +3,10 @@ import { curly } from "@/lib/text";
 import Claim from "../Claim";
 import { Section } from "../parts";
 
+// Numbers inside the plain-text notes that need a source
+const noted = { "690-seat": "seats2027", "27-page": "report" };
+const withSources = (text) => text.split(/(690-seat|27-page)/).map((t, i) => (noted[t] ? <Claim key={i} source={noted[t]}>{t}</Claim> : curly(t)));
+
 function Entry({ item }) {
   return (
     <li>
@@ -36,7 +40,7 @@ export default function Work() {
               <div>
                 <p><b>{e.org}</b></p>
                 <p>{e.role}{e.mode && <span className="quiet">, {e.mode.toLowerCase()}</span>}</p>
-                {e.note && <p className="ledger-note">{e.note}{e.see && <> <a href={`#${e.see}`}>See the work</a></>}</p>}
+                {e.note && <p className="ledger-note">{withSources(e.note)}{e.see && <> <a href={`#${e.see}`}>See the work</a></>}</p>}
               </div>
             </li>
           ))}

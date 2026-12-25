@@ -102,4 +102,7 @@ export const sources = {
   },
 };
 
+// The same source as plain text, for tables and charts where every number shares one.
+export const cite = (key) => `Source: ${sources[key].title}. ${sources[key].text}`;
+
 export const sourceNumber = Object.fromEntries(Object.keys(sources).map((key, i) => [key, i + 1]));

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { clusterAgreement, errorTypes } from "@/data/profile";
+import { cite } from "@/data/sources";
 import { tokens } from "@/lib/css";
 import { load } from "@/lib/data";
 import { snippet } from "@/lib/math";
@@ -170,7 +171,7 @@ export default function Explorer({ mix }) {
           <span ref={cross} className="crosshair" hidden aria-hidden="true"><i /><i /><span ref={read} /></span>
         </div>
         <div className="explorer-side">
-          <ul className="legend">
+          <ul className="legend" title={cite("points")}>
             {groups.map((g) => <li key={g.key}><Key colour={g.colour} kind={g.kind} /><span>{g.text}</span><span className="mono">{g.count}</span>{g.more && <span className="legend-more">{g.more}</span>}</li>)}
             {by === "label" && <li><Key colour="rule" /><span>Not labelled</span><span className="mono">550</span></li>}
           </ul>
@@ -192,7 +193,7 @@ export default function Explorer({ mix }) {
       <details className="data">
         <summary>Table of the clusters</summary>
         <div className="scroll-x">
-          <table className="plain">
+          <table className="plain" title={cite("points")}>
             <thead><tr><th scope="col">Cluster</th><th scope="col" className="num">Steps</th><th scope="col" className="num">GSM8K</th><th scope="col" className="num">MATH</th>{Object.keys(SHAPES).map((k) => <th scope="col" className="num" key={k}>{short(k)}</th>)}</tr></thead>
             <tbody>{mix.map((m) => <tr key={m.cluster}><th scope="row">{m.cluster}</th><td className="num">{m.steps}</td><td className="num">{m.gsm8k}</td><td className="num">{m.steps - m.gsm8k}</td>{Object.keys(SHAPES).map((k) => <td className="num" key={k}>{points?.filter((p) => p.cluster === m.cluster && p.label === k).length}</td>)}</tr>)}</tbody>
           </table>

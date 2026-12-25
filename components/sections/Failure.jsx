@@ -70,7 +70,7 @@ export default function Failure({ mix }) {
         notes={
           <Note title="Limits">
             <p>
-              There are only 50 hand labels, all mine. Clustering the plain text of the steps does almost as well (
+              There are only <Claim source="labels">50</Claim> hand labels, all mine. Clustering the plain text of the steps does almost as well (
               <Claim source="clusters">0.20</Claim>), so this pilot does not show that hidden states group mistakes by type.
             </p>
             <p><a href="https://github.com/thearyamaan/failure-type-clusters">Code, labels and results on GitHub</a></p>

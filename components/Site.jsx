@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 
 // Site-wide switches (paper, dark) and the two dialogs. Dialog code only loads when opened.
 const ResumePicker = dynamic(() => import("./ResumePicker"), { ssr: false });
+const Palette = dynamic(() => import("./Palette"), { ssr: false });
 
 const SiteContext = createContext(null);
 export const useSite = () => useContext(SiteContext);
@@ -67,8 +68,19 @@ export default function Site({ children }) {
     return () => { removeEventListener("beforeprint", before); removeEventListener("afterprint", after); };
   }, []);
 
+  // Cmd+K or Ctrl+K opens the command palette from anywhere
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      setDialog((d) => (d === "palette" ? null : "palette"));
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, []);
+
   const value = useMemo(
-    () => ({ paper, dark, setPaper, setDark, openResumes: () => setDialog("resumes") }),
+    () => ({ paper, dark, setPaper, setDark, openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
     [paper, dark, setPaper, setDark]
   );
 
@@ -76,6 +88,7 @@ export default function Site({ children }) {
     <SiteContext.Provider value={value}>
       {children}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
+      {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}
     </SiteContext.Provider>
   );
 }
