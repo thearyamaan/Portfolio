@@ -95,8 +95,8 @@ html.wait .slide { visibility: hidden; }
 .slide .tags { margin-top: 1.1rem; }
 .slide-line { margin: 0.7rem 0 1.5rem; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.42; max-width: 30em; min-height: 2.84em; }
 .billboard-foot { position: absolute; z-index: 3; inset: auto var(--edge) 24px var(--edge); display: flex; align-items: center; justify-content: space-between; }
-.dots { display: flex; align-items: center; gap: 2px; }
-.dots button:not(.round) { padding: 14px 4px; }
+.dots { display: flex; align-items: center; margin-left: -8px; }
+.dots button:not(.round) { padding: 14px 8px; }
 .dots i { display: block; position: relative; width: 10px; height: 10px; border-radius: 5px; background: #5c5c6b; overflow: hidden; }
 .dots button:hover i { background: var(--ink-2); }
 .dots [aria-current] i { width: 46px; background: #44444f; }
