@@ -24,6 +24,7 @@ export const contact = {
   email: "the.aryamaan.upadhyay@gmail.com",
   linkedin: "https://www.linkedin.com/in/aryamaan-upadhyay-ishie",
   github: "https://github.com/thearyamaan",
+  blog: "https://thearyamaan.substack.com", // The Residual
 };
 
 // The files live in public/resumes/. The picker and the command palette both read this list.
@@ -108,7 +109,7 @@ export const experience = [
   },
   {
     org: "HPC-IBM Research Center, MIT Bengaluru",
-    role: "Election forecasting research, guided by Dr. Tusar Kanti Mishra",
+    role: "Election forecasting research, with Revathy Nair",
     period: "2026 to now",
     note: "The 690-seat forecast in §1, written up as a 27-page technical report.",
     see: "forecasting",
@@ -116,14 +117,14 @@ export const experience = [
   {
     org: "Department of Management Studies, IIT Delhi",
     role: "Deepfake governance research, with Prof. Ravi Shankar",
-    period: "Jul 2026",
-    note: "The expert survey in §3, now a working paper.",
+    period: "Jul to Aug 2026",
+    note: "Project scoping from Nov 2025. The expert survey in §3 is a working paper, not yet published.",
     see: "governance",
   },
   {
     org: "Handshake AI",
     role: "Fellowship: AI training and evaluation work",
-    period: "Ended Oct 2026",
+    period: "Jul to Oct 2026",
     mode: "Remote",
     note: "Wrote adversarial, multi-step tasks across 15+ domains to expose failures in frontier models, checking every answer against primary sources.",
   },

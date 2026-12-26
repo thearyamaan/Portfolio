@@ -59,7 +59,7 @@ export default function Governance() {
       <Row
         notes={
           <Note title="Status">
-            <p>Working paper, not yet presented or published.</p>
+            <p>Working paper, not yet published.</p>
           </Note>
         }
       >

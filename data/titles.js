@@ -33,15 +33,15 @@ export const titles = {
       ["Data", "{415|polls} exit polls, {242|factors} factors and {38|models} seat-level features."],
       ["Limits", "The 2017 test in Uttar Pradesh missed. It had two polls to go on, both from that January. For Goa and Manipur it had no 2027 polls, so those two forecasts rest on past results alone."],
     ],
-    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Guide", "Dr. Tusar Kanti Mishra"], ["Institution", "HPC-IBM Research Center, MIT Bengaluru"]],
+    cast: [["Written and built by", "Aryamaan Upadhyay"], ["With", "Revathy Nair"], ["Institution", "HPC-IBM Research Center, MIT Bengaluru"]],
     more: ["the-failure-files", "semaglutide", "fincalc"],
   },
   "the-failure-files": {
     name: "The Failure Files", mark: ["The", "Failure", "Files"], art: "files", trailer: "files", cv: "research", isNew: "2026-12",
     tags: ["LLMs", "Interpretability", "Dec 2026"], meta: ["Dec 2026", "PyTorch", "Qwen2.5-1.5B-Instruct", "Independent project"],
-    line: "{600|processbench} wrong maths steps, sorted by a language model\u2019s hidden states. They group by topic more than by mistake.",
-    stat: ["600", "wrong maths steps mapped", "processbench"],
-    synopsis: "I labelled {50|labels} wrong maths steps by type of mistake, then checked whether a language model\u2019s hidden states sort them the same way. They mostly sort them by topic instead.",
+    line: "ARI {0.41|clusters} vs {0.23|clusters}: a language model\u2019s hidden states group wrong maths steps by where they came from, more than by the kind of mistake.",
+    stat: ["0.41 vs 0.23", "ARI: how well the groups match the source dataset, against how well they match my labels", "clusters"],
+    synopsis: "A negative result. I grouped {600|processbench} wrong maths steps by a language model\u2019s hidden states. The groups match the dataset each step came from (ARI {0.41|clusters}) better than my labels for the kind of mistake ({0.23|clusters}).",
     play: "quiz", playLabel: "Spot the mistake",
     episodes: [
       { scene: "quiz", name: "Spot the mistake", text: "Read a real wrong step, name the mistake, then compare with my label and an LLM\u2019s." },
@@ -50,7 +50,7 @@ export const titles = {
       { scene: "agree", name: "I disagree with myself", text: "On a third pass I gave {88%|labels} of the steps the same label (kappa {0.84|labels})." },
     ],
     behind: [
-      ["Method", "I recorded how the model represents each step inside, cut that down to 50 dimensions and grouped it with k-means. I labelled before looking at any groups."],
+      ["Method", "I labelled {50|labels} steps by type of mistake before looking at any groups. Then I recorded how the model represents each of the {600|processbench} steps inside, cut that down to 50 dimensions and grouped it with k-means."],
       ["Data", "First wrong steps from ProcessBench, by the Qwen team (Apache 2.0)."],
       ["Limits", "There are only {50|labels} hand labels, all mine. Clustering the plain text does almost as well ({0.20|clusters}), so this pilot does not show that hidden states group mistakes by type."],
     ],
@@ -60,7 +60,7 @@ export const titles = {
   },
   "who-governs-deepfakes": {
     name: "Who Governs Deepfakes", mark: ["Who", "Governs", "Deepfakes"], art: "govern", trailer: "govern", cv: "consulting",
-    tags: ["Policy", "ISM-MICMAC", "IIT Delhi"], meta: ["Jul 2026", "ISM and MICMAC", "IIT Delhi", "Working paper"],
+    tags: ["Policy", "ISM-MICMAC", "IIT Delhi"], meta: ["Jul to Aug 2026", "Project scoping from Nov 2025", "IIT Delhi", "Working paper"],
     line: "{11|votes} experts voted on {15|votes} pairs of factors. One root driver came out: the legal framework.",
     stat: ["11", "experts, voting on every pair of six factors", "votes"],
     synopsis: "I asked {11|votes} experts which of six factors drive the others in governing deepfakes in India. Their votes put the strength of the legal framework alone at the root.",
@@ -73,7 +73,8 @@ export const titles = {
     behind: [
       ["Method", "Interpretive Structural Modelling turns the votes into levels, from drivers at the bottom to outcomes at the top. MICMAC then plots how much each factor drives the others and depends on them."],
       ["Data", "An expert survey: {16|cv} responses, {11|votes} kept after quality screening."],
-      ["Limits", "Everything rests on how many experts must agree before a link counts. It is a working paper, not yet presented or published."],
+      ["Limits", "Everything rests on how many experts must agree before a link counts. I re-ran it with other thresholds and with each expert left out."],
+      ["Status", "A {59-page|cv} working paper, not yet published."],
     ],
     cast: [["Written by", "Aryamaan Upadhyay"], ["Supervisor", "Prof. Ravi Shankar"], ["Institution", "Department of Management Studies, IIT Delhi"]],
     more: ["690-seats", "finlatics", "the-taxonomy"],
@@ -251,7 +252,7 @@ export const titles = {
   /* ------------------------------------------------------ previously on */
   "handshake": {
     name: "Handshake AI", mark: ["Hand", "shake", "AI"], art: "checks", cv: "ai-ml",
-    tags: ["Fellowship", "AI evaluation", "Remote"], meta: ["Ended Oct 2026", "Fellowship", "Remote"],
+    tags: ["Fellowship", "AI evaluation", "Remote"], meta: ["Jul to Oct 2026", "Fellowship", "Remote"],
     synopsis: "Wrote adversarial, multi-step tasks across {15+|cv} domains to expose failures in frontier models, checking every answer against primary sources.",
     more: ["personifwy", "bluestock", "cvit"],
   },

@@ -9,7 +9,8 @@ export default function Failure({ mix }) {
       id="failure" n={2} title="Failure"
       claim={
         <>
-          I sorted <Claim source="labels">50</Claim> wrong maths steps by type of mistake. A language model&rsquo;s hidden states sort them by topic instead.
+          ARI <Claim source="clusters">0.41</Claim> vs <Claim source="clusters">0.23</Claim>: a language model&rsquo;s hidden states group wrong maths steps by
+          source dataset more than by type of mistake. It is a negative result.
         </>
       }
     >

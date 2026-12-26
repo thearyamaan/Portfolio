@@ -80,6 +80,7 @@ export default function Palette({ onClose }) {
             <Command.Item onSelect={open(`mailto:${contact.email}`)} keywords={["contact", "write", "mail"]}>Email me</Command.Item>
             <Command.Item onSelect={open(contact.github)} keywords={["code"]}>GitHub</Command.Item>
             <Command.Item onSelect={open(contact.linkedin)}>LinkedIn</Command.Item>
+            <Command.Item onSelect={open(contact.blog)} keywords={["blog", "substack", "posts", "writing", "newsletter"]}>The Residual, my blog</Command.Item>
           </Command.Group>
           <Command.Group heading="View">
             <Command.Item onSelect={run(() => setPaper(true))} keywords={["latex", "academic", "print", "pdf"]}>Paper mode: the whole site as a CV</Command.Item>

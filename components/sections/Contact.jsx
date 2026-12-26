@@ -9,6 +9,7 @@ export default function Contact() {
         <p className="band contact-links">
           <a href={contact.github}>github.com/thearyamaan</a>
           <a href={contact.linkedin}>linkedin.com/in/aryamaan-upadhyay-ishie</a>
+          <a href={contact.blog}>thearyamaan.substack.com</a>
         </p>
       </div>
       <div className="row no-print">

@@ -52,7 +52,7 @@ export default function Credits({ commit }) {
             <div><dt>For a</dt><dd>{identity.degree}, {identity.year}</dd></div>
             <div><dt>CGPA</dt><dd><Claim source="grades">{identity.cgpa}</Claim> after three semesters</dd></div>
             <div><dt>A grades in</dt><dd>{identity.aGrades.map((g) => <span key={g}>{g}</span>)}</dd></div>
-            <div><dt>Forecasting guide</dt><dd>Dr. Tusar Kanti Mishra</dd></div>
+            <div><dt>Forecasting with</dt><dd><span>Revathy Nair</span><span>HPC-IBM Research Center</span></dd></div>
             <div><dt>Governance supervisor</dt><dd>Prof. Ravi Shankar</dd></div>
             <div><dt>Tools</dt><dd>{skills.map((s) => <span key={s}>{s}</span>)}</dd></div>
             <div><dt>Wrong maths steps</dt><dd>ProcessBench, by the Qwen team</dd></div>
@@ -70,7 +70,7 @@ export default function Credits({ commit }) {
         <div className="end-grid">
           <div>
             <h3>Find me on</h3>
-            <ul><li><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href={contact.github} target="_blank" rel="noreferrer">GitHub</a></li></ul>
+            <ul><li><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href={contact.github} target="_blank" rel="noreferrer">GitHub</a></li><li><a href={contact.blog} target="_blank" rel="noreferrer">The Residual</a></li></ul>
           </div>
           <div>
             <h3>Download the script</h3>

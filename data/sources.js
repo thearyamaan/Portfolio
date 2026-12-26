@@ -29,6 +29,12 @@ export const sources = {
     href: "/data/forecast.json",
     link: "forecast.json, summary_2022",
   },
+  held: {
+    title: "Backtest on the 2022 elections, the surest calls",
+    text: "Of the 46 seats the model called at 90% or more, 44 went the way it said. I wrote it up on my blog, The Residual.",
+    href: "https://thearyamaan.substack.com/p/what-a-brier-score-actually-tells",
+    link: "What a Brier score actually tells you",
+  },
   backtest2017: {
     title: "Backtest on Uttar Pradesh, 2017",
     text: "Predicted from the 2012 assembly and 2014 Lok Sabha results plus the state's two January 2017 polls.",
