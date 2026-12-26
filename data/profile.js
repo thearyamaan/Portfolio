@@ -28,10 +28,10 @@ export const contact = {
 
 // The files live in public/resumes/. The picker and the command palette both read this list.
 export const resumes = [
-  { id: "research", label: "Research", pages: 2, file: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf", keywords: "academic cv phd lab" },
-  { id: "ai-ml", label: "AI and Data", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_AI_ML.pdf", keywords: "data science engineering" },
-  { id: "quant-finance", label: "Quant and Finance", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf", keywords: "finance trading markets probability" },
-  { id: "consulting", label: "Consulting and Strategy", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", keywords: "strategy business analytics" },
+  { id: "research", label: "Research", pages: 2, file: "/resumes/Aryamaan_Upadhyay_CV_Research.pdf", who: "For professors, labs and research programmes. Full detail on methods and results.", keywords: "academic cv phd lab" },
+  { id: "ai-ml", label: "AI and Data", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_AI_ML.pdf", who: "For ML, data science and AI evaluation roles.", keywords: "data science engineering" },
+  { id: "quant-finance", label: "Quant and Finance", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Quant_Finance.pdf", who: "For quant research, trading and fintech roles.", keywords: "finance trading markets probability" },
+  { id: "consulting", label: "Consulting and Strategy", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", who: "For consulting, strategy and policy roles.", keywords: "strategy business analytics" },
 ];
 
 export const sections = [
