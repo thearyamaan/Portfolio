@@ -42,9 +42,12 @@ html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; backgroun
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
-/* Without lining figures, 11 in Cormorant looks like the Roman numeral II */
-body { background: var(--paper); color: var(--text); font: 300 1rem/1.7 var(--body); font-variant-numeric: lining-nums; overflow-x: clip; }
-button, input, select, textarea { font-variant-numeric: inherit; border-radius: 0; }
+/* Without lining figures, 11 in Cormorant looks like the Roman numeral II. It needs !important
+   because every "font:" shorthand quietly sets it back to normal. */
+*, ::before, ::after { font-variant-numeric: lining-nums !important; }
+.mono, table, table *, .tabular { font-variant-numeric: lining-nums tabular-nums !important; }
+body { background: var(--paper); color: var(--text); font: 300 1rem/1.7 var(--body); overflow-x: clip; }
+button, input, select, textarea { border-radius: 0; }
 
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
@@ -52,7 +55,6 @@ b, strong { font-weight: 500; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 ::selection { background: var(--cream); color: var(--on-cream); }
-.mono, table { font-variant-numeric: lining-nums tabular-nums; }
 .small { font-size: 0.875rem; line-height: 1.5; }
 .quiet { color: var(--ink-2); }
 

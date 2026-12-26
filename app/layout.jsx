@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./figures.css";
 import "./stream.css";
+import "./cinema.css";
 import "./paper.css";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 
@@ -27,9 +28,9 @@ export const metadata = {
 
 export const viewport = { themeColor: "#000000" };
 
-// Runs before the first paint. A page left in paper mode opens that way, and the profile gate shows
-// once per visit: not with a ?for= link, not when the address points at a title, not in paper mode.
-const first = `(function(){try{var c=document.documentElement.classList;if(localStorage.getItem("paper")==="on"){c.add("paper");return}var f=(location.search.match(/[?&]for=(\\w+)/)||[])[1];if(f)sessionStorage.setItem("for",f);if(!sessionStorage.getItem("for")&&location.hash.length<2)c.add("gate");if(/^(research|ai|consulting)$/.test(sessionStorage.getItem("for")))c.add("wait")}catch(e){}})()`;
+// Runs before the first paint: a page left in paper mode opens that way, and a ?for= link is kept
+// for the rest of the visit.
+const first = `(function(){try{if(localStorage.getItem("paper")==="on")document.documentElement.classList.add("paper");var f=(location.search.match(/[?&]for=(\\w+)/)||[])[1];if(f)sessionStorage.setItem("for",f)}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (

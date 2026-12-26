@@ -12,3 +12,4 @@ export const SoundOn = (p) => <Icon {...p}><path d="M4 9.5v5h4l5 4.5V5L8 9.5z" f
 export const SoundOff = (p) => <Icon {...p}><path d="M4 9.5v5h4l5 4.5V5L8 9.5z" fill="currentColor" /><path d="m17 9.5 5 5M22 9.5l-5 5" /></Icon>;
 export const List = (p) => <Icon {...p}><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" /></Icon>;
 export const Out = (p) => <Icon {...p}><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9" /></Icon>;
+export const Search = (p) => <Icon {...p}><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></Icon>;

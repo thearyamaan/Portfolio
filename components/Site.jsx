@@ -3,9 +3,8 @@
 import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { profiles } from "@/data/titles";
+import { visitors } from "@/data/profile";
 import { reducedMotion } from "@/lib/css";
-import Gate from "./home/Gate";
 import { part, useTitles } from "./useTitles";
 
 // Site-wide state: paper mode, sound and the menus. Everything big loads only when it is opened.
@@ -25,10 +24,8 @@ export default function Site({ children, paperData, photos }) {
   const [Doc, setDoc] = useState(null); // the paper version, once loaded
   const [sound, setSoundState] = useState(false);
   const [dialog, setDialog] = useState(null);
-  const [gate, setGateState] = useState(false);
-  const [profile, setProfile] = useState(null); // who is watching: an id from data/titles.js, or null
-  const [ready, setReady] = useState(false);
-  const [now, setNow] = useState(null); // today, for progress bars and "New". Unknown while the page is built.
+  const [visitor, setVisitor] = useState(null); // the id of the résumé that suits them, or null
+  const [now, setNow] = useState(null); // today, for progress bars. Unknown while the page is built.
   const { view, openTitle, playTitle, switchScene, closeTitle } = useTitles();
   const printing = useRef(false), docReady = useRef(false);
 
@@ -55,26 +52,11 @@ export default function Site({ children, paperData, photos }) {
     if (document.documentElement.classList.contains("paper")) { setPaperState(true); needDoc(); }
   }, [needDoc]);
 
-  // The profile gate. The script in app/layout.jsx has already decided whether to show it.
-  const setGate = useCallback((on) => { document.documentElement.classList.toggle("gate", on); setGateState(on); }, []);
+  // A link like /?for=quant marks the matching résumé. The script in app/layout.jsx keeps it for the visit.
   useEffect(() => {
-    let id;
-    try { id = sessionStorage.getItem("for"); } catch {}
-    if (profiles.some((p) => p.id === id)) setProfile(id);
-    setGateState(document.documentElement.classList.contains("gate"));
+    try { setVisitor(visitors[sessionStorage.getItem("for")] ?? null); } catch {}
     setNow(Date.now());
-    setReady(true);
   }, []);
-  /** An id picks that profile and puts it in the address, ready to share. No id keeps things as they are. */
-  const chooseProfile = useCallback((id) => {
-    try { if (id || !sessionStorage.getItem("for")) sessionStorage.setItem("for", id ?? "anyone"); } catch {}
-    if (id) {
-      setProfile(id);
-      history.replaceState(history.state, "", `/?for=${id}`);
-      scrollTo({ top: 0, behavior: "instant" });
-    }
-    setGate(false);
-  }, [setGate]);
 
   // Off on every visit: browsers only allow sound after a click anyway
   const setSound = useCallback(async (on) => {
@@ -140,17 +122,16 @@ export default function Site({ children, paperData, photos }) {
   }, [playTitle]);
 
   const value = useMemo(
-    () => ({ paper, sound, gate, profile, ready, now, photos, chooseProfile, openGate: () => setGate(true), covered: gate || paper || (view ? "title" : !!dialog), over: !!dialog, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound, openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
-    [paper, sound, gate, dialog, view, profile, ready, now, photos, paperData, openTitle, playTitle, switchScene, closeTitle, chooseProfile, setGate, setPaper, setSound]
+    () => ({ paper, sound, visitor, now, photos, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound, openResumes: () => setDialog("resumes"), openPalette: () => setDialog("palette") }),
+    [paper, sound, visitor, now, photos, paperData, openTitle, playTitle, switchScene, closeTitle, setPaper, setSound]
   );
 
   const Detail = part("detail"), Player = part("player");
   return (
     <SiteContext.Provider value={value}>
-      <Gate />
       <div id="app">{children}</div>
       {Doc && <Doc {...paperData} />}
-      {view && Detail && (!view.scene || view.under) && <Detail id={view.id} under={!!view.scene} />}
+      {view && Detail && (!view.scene || view.under) && <Detail id={view.id} />}
       {view?.scene && Player && <Player id={view.id} scene={view.scene} />}
       {dialog === "resumes" && <ResumePicker onClose={() => setDialog(null)} />}
       {dialog === "palette" && <Palette onClose={() => setDialog(null)} />}

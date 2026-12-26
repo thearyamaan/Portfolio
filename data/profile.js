@@ -14,12 +14,6 @@ export const identity = {
   aGrades: ["Computational Mathematics II", "Discrete Mathematical Structures", "Data Analytics"],
 };
 
-// The first screen. Update `now` when the internship ends (February 2027) or the search does.
-export const intro = {
-  pitch: "I build forecasting and evaluation systems, then test where they break.",
-  now: ["Second-year CSE, MIT Bengaluru", "Data Analyst Intern, Bluestock Fintech", "Looking for a summer 2027 internship in data, ML or quant"],
-};
-
 export const contact = {
   email: "the.aryamaan.upadhyay@gmail.com",
   linkedin: "https://www.linkedin.com/in/aryamaan-upadhyay-ishie",
@@ -35,6 +29,10 @@ export const resumes = [
   { id: "consulting", label: "Consulting and Strategy", pages: 1, file: "/resumes/Aryamaan_Upadhyay_Resume_Consulting.pdf", who: "For consulting, strategy and policy roles.", keywords: "strategy business analytics" },
 ];
 
+// Links like /?for=quant mark the matching résumé "For you"
+export const visitors = { research: "research", ai: "ai-ml", quant: "quant-finance", consulting: "consulting" };
+
+// The sections of paper mode
 export const sections = [
   { id: "forecasting", n: 1, label: "Forecasting" },
   { id: "failure", n: 2, label: "Failure" },
