@@ -1,21 +1,21 @@
 /* The interactive figures. Colours come from the tokens in globals.css, so the same rules serve
-   the full-screen player and paper mode. */
+   the page, the full-screen player and paper mode. */
 
 .figure { min-width: 0; }
 
 .figure canvas, .figure svg.plot { display: block; width: 100%; }
 .axis { font: 400 11px/1 var(--mono); fill: var(--ink-2); }
 .axis-strong { font: 500 12px/1 var(--mono); fill: var(--ink); }
-.holder { display: grid; place-items: center; border: 1px dashed var(--rule); color: var(--ink-2); font: 400 0.8125rem/1.5 var(--mono); text-align: center; padding: 20px; }
+.holder { display: grid; place-items: center; border: 1px solid var(--rule); color: var(--ink-2); font: 400 0.8125rem/1.5 var(--mono); text-align: center; padding: 20px; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 18px; border: 0; }
 .tabs legend { float: left; margin-right: 14px; padding: 8px 0; font: 400 0.8125rem/1.4 var(--mono); color: var(--ink-2); }
-.tabs label { position: relative; cursor: pointer; font: 400 0.875rem/1.4 var(--mono); padding: 8px 0; color: var(--ink-2); }
+.tabs label { position: relative; cursor: pointer; font: 400 0.875rem/1.4 var(--mono); padding: 12px 0; color: var(--ink-2); }
 .tabs label:hover { color: var(--ink); }
 .tabs input { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer; }
-.tabs label:has(input:checked) { color: var(--ink); box-shadow: inset 0 -3px 0 var(--acid); }
-.tabs label:has(input:focus-visible) { outline: 3px solid var(--acid); outline-offset: 2px; }
+.tabs label:has(input:checked) { color: var(--ink); box-shadow: inset 0 -1px 0 var(--cream); }
+.tabs label:has(input:focus-visible) { outline: 2px solid var(--cream); outline-offset: 2px; }
 
 details.data { margin-top: 0.9rem; font-size: 0.9rem; }
 details.data summary { cursor: pointer; font: 400 0.8125rem/1.6 var(--mono); color: var(--ink-2); }
@@ -57,7 +57,7 @@ table.plain .num { text-align: right; }
 .swing-line { display: flex; align-items: center; gap: 14px; }
 .swing-line > span { white-space: nowrap; font-size: 0.8125rem; color: var(--ink-2); }
 .picker { font: 400 0.875rem/1.4 var(--mono); padding: 8px 0; }
-select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 8px 10px; color: var(--ink); border-radius: 3px; }
+select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 11px 12px; color: var(--ink); }
 
 @media (max-width: 1023px) {
   .galton-board canvas { height: 380px; }
@@ -93,7 +93,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 .quiz-choices .yours span { color: var(--paper); }
 .quiz-choices [data-mine]:not(.yours) { box-shadow: inset 0 0 0 2px var(--ink); }
 .quiz-result { padding-top: 1rem; min-height: 3.6rem; outline: none; }
-.quiz-verdict { font: 900 1.5rem/1.1 var(--display); letter-spacing: -0.03em; }
+.quiz-verdict { font: 500 1.9rem/1.1 var(--display); color: var(--ink); }
 .quiz-result dl { margin-top: 0.6rem; }
 .quiz-result dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 0 14px; padding: 4px 0; }
 .quiz-result dt { font: 400 0.875rem/1.8 var(--mono); color: var(--ink-2); }
@@ -103,7 +103,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 /* Latent-space explorer */
 .explorer-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 0.6rem; }
 .zoom { display: flex; gap: 6px; }
-.zoom .btn { width: 40px; height: 40px; padding: 0; font-size: 1.1rem; }
+.zoom .btn { width: 44px; height: 44px; padding: 0; font-size: 1.1rem; }
 .explorer-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 24px; }
 .explorer-map { position: relative; border: 1px solid var(--rule); overflow: hidden; }
 .explorer-map canvas { height: 520px; cursor: crosshair; }
@@ -166,7 +166,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 .steer-key .track-range { width: 26px; }
 .steer-key .track-majority { height: 14px; }
 .steer-state { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 12px 40px; padding: 18px 0 20px; border-top: 1px solid var(--rule); }
-.steer-state :is(h3, h4) { font: 900 1.15rem/1.2 var(--display); letter-spacing: -0.03em; }
+.steer-state :is(h3, h4) { font: 500 1.6rem/1.2 var(--display); color: var(--ink); }
 .steer-swing { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 0.5rem; font: 500 0.875rem/1.4 var(--mono); }
 .steer-swing .text-btn { padding: 2px 0; }
 .steer-swing label { min-height: 26px; padding-top: 3px; }
@@ -184,7 +184,7 @@ select { font: 500 0.875rem/1.3 var(--mono); background: var(--paper); border: 1
 .track { position: relative; height: 25px; }
 .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
 .track-majority { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); }
-.track-range { position: absolute; top: 50%; height: 6px; margin-top: -3px; min-width: 2px; border-radius: 3px; background: var(--forecast-2); }
+.track-range { position: absolute; top: 50%; height: 6px; margin-top: -3px; min-width: 2px; background: var(--forecast-2); }
 .track-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--forecast); box-shadow: 0 0 0 2px var(--paper); }
 .track-actual { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; transform: rotate(45deg); border: 2.5px solid var(--ink); background: var(--paper); }
 .track-actual.missed { border-color: var(--red); }

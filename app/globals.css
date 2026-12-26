@@ -6,87 +6,95 @@
 
 :root {
   color-scheme: dark;
-  --paper: #0b0b0f;   /* the page */
-  --card: #17171e;    /* a raised surface: detail pages, menus */
-  --ink: #f5f5f0;
-  --ink-2: #a6a6b3;
-  --rule: #33333f;
-  --acid: #e8ff3a;    /* the signature: wordmark, focus, progress, "New", Top 10 numerals */
-  --on-acid: #0b0b0f;
-  --red: #ff5a36;     /* only for failures: the 2017 miss, wrong steps */
-  --forecast: #4c5bff;
-  --forecast-2: #4a4f80; /* the same cobalt, dimmed: simulations short of a majority, ranges */
+  --paper: #0d0b09;     /* the page */
+  --letterbox: #000000; /* the top bar and the bars of the opening shot */
+  --card: #15110d;      /* a panel */
+  --ticker: #120f0c;    /* the blog ticker and the menus */
+  --rule: #2a241e;      /* thin lines */
+  --rule-2: #3a3128;    /* the line round a panel */
+  --text: #b8ae9f;
+  --ink: #ffffff;       /* headings and numbers */
+  --ink-2: #928874;     /* small labels */
+  --cream: #e8d9c0;     /* the accent */
+  --on-cream: #0d0b09;
+  --red: #e04a3a;       /* the live dot, "New", and failures */
+  --green: #7cc48a;     /* a right answer, a good score */
+  --forecast: #e8d9c0;
+  --forecast-2: #6e604e; /* the same cream, dimmed: simulations short of a majority, ranges */
+  --heat: #7d5b2b;       /* filled cells with white text on them */
   /* Clusters: four hues that pass the colour-blindness check on this background, in every pair */
-  --c1: #319cfc;
-  --c2: #b6770b;
-  --c3: #37b19e;
-  --c4: #952d9d;
-  --display: var(--font-display), "Arial Black", sans-serif;
-  --body: var(--font-body), Arial, sans-serif;
-  --editorial: var(--font-editorial), Georgia, serif;
-  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
-  --bar: 60px;
-  --edge: clamp(18px, 4vw, 60px);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --c1: #4f93d2;
+  --c2: #c08a2e;
+  --c3: #4fae8b;
+  --c4: #b0568f;
+  --display: var(--font-display), "Cormorant Garamond", Garamond, Georgia, serif;
+  --italic: var(--font-italic), "Cormorant Garamond", Garamond, Georgia, serif;
+  --body: var(--font-body), Inter, system-ui, sans-serif;
+  --mono: var(--body); /* tables and labels: Inter too, with figures that line up */
+  --bar: 72px;
+  --edge: clamp(20px, 3.2vw, 40px);
 }
+@media (max-width: 900px) { :root { --bar: 113px; } } /* two rows */
 
 /* ------------------------------------------------------------------ base */
 
-html { scroll-padding-top: calc(var(--bar) + 16px); -webkit-text-size-adjust: 100%; background: var(--paper); }
+html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; background: var(--paper); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
-body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); overflow-x: clip; }
+/* Without lining figures, 11 in Cormorant looks like the Roman numeral II */
+body { background: var(--paper); color: var(--text); font: 300 1rem/1.7 var(--body); font-variant-numeric: lining-nums; overflow-x: clip; }
+button, input, select, textarea { font-variant-numeric: inherit; border-radius: 0; }
 
-p { max-width: 62ch; text-wrap: pretty; }
-p + p { margin-top: 0.8em; }
-a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:hover { text-decoration-thickness: 2px; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 500; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
-::selection { background: var(--acid); color: var(--on-acid); }
-.mono { font-family: var(--mono); letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+::selection { background: var(--cream); color: var(--on-cream); }
+.mono, table { font-variant-numeric: lining-nums tabular-nums; }
 .small { font-size: 0.875rem; line-height: 1.5; }
 .quiet { color: var(--ink-2); }
 
-.skip { position: absolute; left: 12px; top: -80px; z-index: 80; background: var(--acid); color: var(--on-acid); padding: 10px 16px; font-weight: 600; }
-.skip:focus { top: 10px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 80; background: var(--cream); color: var(--on-cream); padding: 12px 18px; font-weight: 600; }
+.skip:focus { top: 14px; }
 
 /* --------------------------------------------------------- claims ledger */
 
 .claim-num {
-  font: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap;
-  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  font: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap; text-transform: inherit;
+  text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.24em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 .stay { white-space: nowrap; }
-.claim-num:hover, .claim[data-open] .claim-num { text-decoration-style: solid; text-decoration-color: currentColor; }
+.claim-num:hover, .claim[data-open] .claim-num { text-decoration-style: solid; text-decoration-color: var(--cream); }
 .claim-note {
-  position: fixed; inset: auto; margin: 0; width: min(330px, calc(100vw - 24px)); z-index: 90;
-  background: var(--ink); color: var(--paper); border: 0; padding: 14px 16px 15px;
-  font: 400 0.9rem/1.5 var(--body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal;
+  position: fixed; inset: auto; margin: 0; width: min(340px, calc(100vw - 24px)); z-index: 90;
+  background: var(--ticker); color: var(--text); border: 1px solid var(--rule-2); padding: 18px 20px 19px;
+  font: 300 0.875rem/1.6 var(--body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal;
 }
-.claim .claim-note b { display: block; font: 700 1em/1.4 var(--body); letter-spacing: 0; color: inherit; margin: 0 0 2px; }
-.claim-note a { display: inline-block; margin-top: 4px; }
+.claim .claim-note b { display: block; font: 500 1.3em/1.25 var(--display); letter-spacing: 0; color: var(--ink); margin: 0 0 6px; }
+.claim-note a { display: inline-block; margin-top: 6px; color: var(--cream); border-bottom: 1px solid var(--cream); line-height: 1.4; }
 .claim-close { display: none; }
 @media (max-width: 760px) {
-  .claim-note { inset: auto 0 0 0 !important; width: 100%; max-width: none; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); font-size: 1rem; }
+  .claim-note { inset: auto 0 0 0 !important; width: 100%; max-width: none; border-width: 1px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); font-size: 1rem; }
   .claim-close { display: block; margin-top: 8px; }
 }
 
 /* ------------------------------------------------------ buttons, sliders */
 
-.btn { border: 1.5px solid var(--ink); padding: 9px 16px; font: 600 0.9rem/1.25 var(--body); background: none; border-radius: 3px; }
-.btn:hover { background: var(--ink); color: var(--paper); }
-.btn:disabled { border-color: var(--rule); color: var(--ink-2); cursor: default; background: none; }
-.text-btn { font: 500 0.875rem/1.4 var(--body); text-decoration: underline; text-underline-offset: 0.2em; padding: 8px 0; }
+.btn { border: 1px solid var(--cream); color: var(--cream); padding: 11px 18px; font: 400 0.875rem/1.4 var(--body); background: none; }
+.btn:hover { background: var(--cream); color: var(--on-cream); }
+.btn:disabled { border-color: var(--rule-2); color: var(--ink-2); cursor: default; background: none; }
+.text-btn { font: 400 0.875rem/1.4 var(--body); color: var(--ink); text-decoration: underline; text-decoration-color: var(--cream); text-decoration-thickness: 1px; text-underline-offset: 0.3em; padding: 8px 0; }
+.text-btn:hover { color: var(--cream); }
 
-/* A slider drawn like a video scrubber. --a and --b mark the filled part. */
-input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 34px; background: none; cursor: grab; touch-action: pan-y; }
+/* A slider drawn as a thin line. --a and --b mark the filled part. */
+input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: none; cursor: grab; touch-action: pan-y; }
 input[type="range"]:active { cursor: grabbing; }
-input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--rule) var(--a), var(--acid) var(--a) var(--b), var(--rule) var(--b)); }
-input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--rule) var(--a), var(--acid) var(--a) var(--b), var(--rule) var(--b)); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 19px; height: 19px; margin-top: -7px; background: var(--acid); border: 0; border-radius: 50%; }
-input[type="range"]::-moz-range-thumb { width: 19px; height: 19px; background: var(--acid); border: 0; border-radius: 50%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(to right, var(--rule-2) var(--a), var(--cream) var(--a) var(--b), var(--rule-2) var(--b)); }
+input[type="range"]::-moz-range-track { height: 3px; background: linear-gradient(to right, var(--rule-2) var(--a), var(--cream) var(--a) var(--b), var(--rule-2) var(--b)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 25px; margin-top: -11px; background: var(--cream); border: 0; border-radius: 0; }
+input[type="range"]::-moz-range-thumb { width: 13px; height: 25px; background: var(--cream); border: 0; border-radius: 0; }
 
 /* The switch to paper mode: one cross-fade of the whole page */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
