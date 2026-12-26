@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-// Design tokens. The values are CSS variables, set in app/globals.css for paper,
-// dark ("lab at night") and paper mode, so a colour is only ever defined in one place.
+// Design tokens. The values are CSS variables, set in app/globals.css and, for paper mode, in
+// app/paper.css, so a colour is only ever defined in one place.
 module.exports = {
   content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}"],
   darkMode: "class",

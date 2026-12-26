@@ -8,7 +8,7 @@ import { solve } from "@/lib/ism";
 import Claim from "../Claim";
 import { useSite } from "../Site";
 
-// What Play and each episode show. The big interactive figures are the same ones paper mode uses.
+// What each scene shows. The big interactive figures are the same ones paper mode uses.
 const loading = () => <div className="holder" style={{ minHeight: 420 }}><p>Loading</p></div>;
 const Galton = dynamic(() => import("../figures/Galton"), { ssr: false, loading });
 const Steer = dynamic(() => import("../figures/Steer"), { ssr: false, loading });

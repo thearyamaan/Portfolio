@@ -2,8 +2,6 @@ const Icon = ({ children, size = 20 }) => <svg className="icon" width={size} hei
 
 export const Play = (p) => <Icon {...p}><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></Icon>;
 export const Pause = (p) => <Icon {...p}><path d="M8 5v14M16 5v14" strokeWidth="4" strokeLinecap="butt" /></Icon>;
-export const Info = (p) => <Icon {...p}><circle cx="12" cy="12" r="9.3" /><path d="M12 11v5.5M12 7.4v.1" /></Icon>;
-export const Down = (p) => <Icon {...p}><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></Icon>;
 export const Back = (p) => <Icon {...p}><path d="M20 12H4M11 5l-7 7 7 7" /></Icon>;
 export const Close = (p) => <Icon {...p}><path d="M5 5l14 14M19 5 5 19" /></Icon>;
 export const Left = (p) => <Icon {...p}><path d="M15 4 7 12l8 8" /></Icon>;

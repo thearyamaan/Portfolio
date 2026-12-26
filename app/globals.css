@@ -45,7 +45,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 /* Without lining figures, 11 in Cormorant looks like the Roman numeral II. It needs !important
    because every "font:" shorthand quietly sets it back to normal. */
 *, ::before, ::after { font-variant-numeric: lining-nums !important; }
-.mono, table, table *, .tabular { font-variant-numeric: lining-nums tabular-nums !important; }
+.mono, table, table * { font-variant-numeric: lining-nums tabular-nums !important; }
 body { background: var(--paper); color: var(--text); font: 300 1rem/1.7 var(--body); overflow-x: clip; }
 button, input, select, textarea { border-radius: 0; }
 

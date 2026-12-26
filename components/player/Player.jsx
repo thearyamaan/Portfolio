@@ -8,13 +8,13 @@ import { useSite } from "../Site";
 import { scenes } from "./scenes";
 import { ScrubSlot } from "./Scrub";
 
-/** Everything a title can play: the thing Play opens, then its episodes */
+/** Everything a title can play: the thing Play opens, then its other scenes */
 export function playlist(t) {
-  const list = (t.episodes ?? []).map((e, i) => ({ ...e, n: i + 1 }));
+  const list = (t.scenes ?? []).map((e, i) => ({ ...e, n: i + 1 }));
   return !t.play || list.some((e) => e.scene === t.play) ? list : [{ scene: t.play, name: t.playLabel }, ...list];
 }
 
-// Full screen, like a video: back arrow, the figure, a scrubber along the bottom, episodes at the side
+// Full screen: a back arrow, the figure, its main control along the bottom, and the list of scenes at the side
 export default function Player({ id, scene }) {
   const { closeTitle, switchScene, sound, setSound } = useSite();
   const t = titles[id], list = playlist(t), now = list.find((e) => e.scene === scene) ?? list[0], { View, lead, note, source, plain } = scenes[now.scene];
@@ -45,10 +45,10 @@ export default function Player({ id, scene }) {
   return (
     <dialog ref={box} className="player" aria-label={`${t.name}: ${now.name}`} onKeyDown={keys} onCancel={(e) => { e.preventDefault(); if (panel && innerWidth < 1000) setPanel(false); else closeTitle(); }}>
       <header className="player-top">
-        <button type="button" className="player-back" aria-label="Back" onClick={closeTitle}><Back size={26} /></button>
+        <button type="button" className="square" aria-label="Back" onClick={closeTitle}><Back size={18} /></button>
         <p><b>{t.name}</b> {t.name !== now.name && <span>{now.n ? `${now.n}. ` : ""}{now.name}</span>}</p>
-        <button type="button" className="round" aria-pressed={sound} aria-label="Sound" title={sound ? "Sound is on" : "Sound is off"} onClick={() => setSound(!sound)}>{sound ? <SoundOn /> : <SoundOff />}</button>
-        {list.length > 1 && <button type="button" className="bar-btn player-list" aria-expanded={panel} onClick={() => setPanel(!panel)}><List /> <span>Episodes</span></button>}
+        <button type="button" className="square" aria-pressed={sound} aria-label="Sound" title={sound ? "Sound is on" : "Sound is off"} onClick={() => setSound(!sound)}>{sound ? <SoundOn size={18} /> : <SoundOff size={18} />}</button>
+        {list.length > 1 && <button type="button" className="player-list" aria-label="Scenes" aria-expanded={panel} onClick={() => setPanel(!panel)}><List size={18} /> <span>Scenes</span></button>}
       </header>
       <div className="player-main">
         <div className="player-stage" ref={stage} tabIndex={-1}>
@@ -61,13 +61,12 @@ export default function Player({ id, scene }) {
           </div>
         </div>
         {panel && (
-          <nav className="player-panel" aria-label="Episodes">
+          <nav className="player-panel" aria-label="Scenes">
             <ol>
               {list.map((e) => (
                 <li key={e.scene}>
                   <button type="button" aria-current={e === now ? "true" : undefined} onClick={() => jump(e.scene)}>
-                    <span className="thumb"><img src={`/posters/episode-${e.scene}.svg`} alt="" width="320" height="180" /></span>
-                    <span>{e.n && <span className="mono">{e.n} </span>}{e.name}</span>
+                    <span className="scene-n">{e.n ?? "\u25b8"}</span> {e.name}
                   </button>
                 </li>
               ))}
@@ -78,7 +77,7 @@ export default function Player({ id, scene }) {
       <footer className="player-foot">
         <div className="scrub-slot" ref={setSlot} />
         {list.length > 1 && (
-          <div className="chapters" role="group" aria-label="Episodes">
+          <div className="chapters" role="group" aria-label="Scenes">
             {list.map((e) => <button key={e.scene} type="button" aria-current={e === now ? "true" : undefined} onClick={() => jump(e.scene)}><i /><span>{e.n ? `${e.n}. ` : ""}{e.name}</span></button>)}
           </div>
         )}

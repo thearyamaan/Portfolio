@@ -1,7 +1,7 @@
 import "./globals.css";
 import "./figures.css";
-import "./stream.css";
 import "./cinema.css";
+import "./panels.css";
 import "./paper.css";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 
@@ -15,7 +15,7 @@ const body = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], v
 const SITE = "https://portfolio-rouge-delta-27.vercel.app";
 
 const description =
-  "Election forecasts you can steer, wrong maths steps you can label, and expert votes you can re-count. Research by Aryamaan Upadhyay, computer science student at Manipal Institute of Technology Bengaluru.";
+  "Researcher, forecaster, writer. I study how AI models fail, score my election forecasts in public, and research how deepfakes should be governed. Computer science at MIT Bengaluru.";
 
 export const metadata = {
   metadataBase: new URL(SITE),

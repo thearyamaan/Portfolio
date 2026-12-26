@@ -1,8 +1,9 @@
 # Aryamaan Upadhyay
 
-My portfolio, laid out like a streaming service. Each project is a title with a poster, a detail page
-with episodes, and a full-screen player for the interactive figures. Every number has a source you can
-open.
+My portfolio. The home page is one long scroll, told like a film: an opening shot, six reels (the
+research, the forecasts, the builds, the roles, the words, off duty) and the end credits. Each piece of
+work has a detail page, and the interactive figures also open full screen. Every number has a source you
+can open.
 
 Built with Next.js 14, React and Tailwind. The charts are plain canvas and SVG, and the election
 simulation runs in the browser.
@@ -15,37 +16,42 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 ```
 
-The build downloads JetBrains Mono from Google Fonts and asks GitHub for my latest public commit. If
-GitHub does not answer, the credits leave the commit out.
+The build downloads Cormorant Garamond and Inter from Google Fonts. The page also asks GitHub for my
+latest public commit and Substack for my newest posts, at most once an hour. If GitHub does not answer,
+the credits leave the commit out. If Substack does not answer, the page shows the posts saved in
+`data/home.js`.
 
 ## Where things are
 
 | To change | Edit |
 | --- | --- |
-| Titles, their text, the rows and the five profiles | `data/titles.js` |
-| Links, skills, expert votes, the poem, the text of paper mode | `data/profile.js` |
+| The words on the home page, in page order | `data/home.js` |
+| The detail pages | `data/titles.js` |
+| Links, résumés, skills, expert votes, the poem, the text of paper mode | `data/profile.js` |
 | Where a number comes from | `data/sources.js` |
+| Which series a blog post belongs to | `series` in `data/home.js` |
 | What I am studying | `public/data/status.json` |
-| CV files | `public/resumes/`, listed in `data/profile.js` |
-| Poster drawings | `scripts/make_posters.mjs`, then run it |
+| Résumé files | `public/resumes/`, listed in `data/profile.js` |
 | What each player scene shows | `components/player/scenes.jsx` |
 | Colours and type | `app/globals.css` |
+| The home page layout | `app/cinema.css`, `components/home/` |
+| Detail pages, player and menus | `app/panels.css` |
 
-In `data/titles.js`, write a sourced number as `{495|backtest2022}`. Everywhere else, write
-`<Claim source="backtest2022">495</Claim>`. The key must exist in `data/sources.js`, or the build fails.
+In `data/home.js` and `data/titles.js`, write a sourced number as `{495|backtest2022}`. In a component,
+write `<Claim source="backtest2022">495</Claim>`. The key must exist in `data/sources.js`, or the build fails.
 
 ### Photos
 
-A title can name a photo it would like, for example `photo: "aley-win.jpg"`. Put a file with that name
-in `public/photos/` and build again: the poster, the hover card and the detail page all use it. Until
-then the title keeps its drawing. `second` adds another photo, shown whole beside the text on the
-detail page.
+An entry in `data/titles.js` can name a photo it would like, for example `photo: "aley-win.jpg"`. Put a
+file with that name in `public/photos/`, describe it with `alt`, and build again: the detail page shows
+it. Until then the page simply has no photo.
 
 ### Links worth sharing
 
 | Link | Opens |
 | --- | --- |
-| `/?for=research`, `ai`, `quant`, `consulting` or `curious` | the home screen arranged for that reader |
+| `/?for=research`, `ai`, `quant` or `consulting` | the home page, with the matching résumé marked "For you" |
+| `/#research`, `/#forecasts`, `/#builds`, `/#roles`, `/#words`, `/#offduty` | one reel |
 | `/#690-seats` | a detail page |
 | `/#690-seats/miss` | one scene in the player |
 
@@ -61,7 +67,7 @@ detail page.
 | Map of 600 steps | `components/figures/Explorer.jsx` | `clusters.json` |
 | Consensus slider | `components/figures/Consensus.jsx`, `lib/ism.js` | `data/profile.js` |
 
-The player and paper mode use the same components. In the player, a figure's main control moves into
+The home page, the player and paper mode use the same components. In the player, a figure's main control moves into
 the scrubber (`components/player/Scrub.jsx`).
 
 The JSON files are in `public/data/`. They are exported from the research code by
@@ -76,5 +82,5 @@ node scripts/check_simulation.mjs
 ## Credits
 
 - Maths steps: [ProcessBench](https://huggingface.co/datasets/Qwen/ProcessBench) by the Qwen team, Apache 2.0.
-- Archivo, Fraunces and JetBrains Mono: SIL Open Font License.
+- Cormorant Garamond and Inter: SIL Open Font License.
 - Paper mode: Latin Modern, under the GUST Font License (`public/fonts/`).

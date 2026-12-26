@@ -17,7 +17,7 @@ function parse(hash) {
   try { [id, scene] = decodeURIComponent(hash.slice(1)).split("/"); } catch { return null; }
   const t = Object.hasOwn(titles, id) ? titles[id] : null;
   if (!t || (t.hidden && !scene)) return null;
-  const scenes = [t.play, ...(t.episodes ?? []).map((e) => e.scene)];
+  const scenes = [t.play, ...(t.scenes ?? []).map((e) => e.scene)];
   return { id, scene: scenes.includes(scene) ? scene : undefined };
 }
 const read = () => { const v = parse(location.hash); return v && { ...v, under: !!history.state?.under }; };

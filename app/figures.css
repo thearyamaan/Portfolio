@@ -8,7 +8,6 @@
 .axis-strong { font: 500 12px/1 var(--mono); fill: var(--ink); }
 .holder { display: grid; place-items: center; border: 1px solid var(--rule); color: var(--ink-2); font: 400 0.8125rem/1.5 var(--mono); text-align: center; padding: 20px; }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 18px; border: 0; }
 .tabs legend { float: left; margin-right: 14px; padding: 8px 0; font: 400 0.8125rem/1.4 var(--mono); color: var(--ink-2); }
 .tabs label { position: relative; cursor: pointer; font: 400 0.875rem/1.4 var(--mono); padding: 12px 0; color: var(--ink-2); }
