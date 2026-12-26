@@ -1,9 +1,10 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef } from "react";
+import { Close } from "./icons";
 
 // The browser's own <dialog>: it traps focus, closes on Escape and returns focus after.
-export default function Dialog({ title, onClose, children, wide }) {
+export default function Dialog({ kicker, title, onClose, children, wide }) {
   const el = useRef(null);
   const id = useId();
   useLayoutEffect(() => { // closes before it leaves the page, or the browser cannot give focus back
@@ -21,8 +22,8 @@ export default function Dialog({ title, onClose, children, wide }) {
     >
       <div className="dialog-in">
         <div className="dialog-head">
-          <h2 id={id}>{title}</h2>
-          <button type="button" className="text-btn" onClick={onClose}>Close</button>
+          <div>{kicker && <p className="kicker kicker-red">{kicker}</p>}<h2 id={id}>{title}</h2></div>
+          <button type="button" className="square" aria-label="Close" onClick={onClose}><Close size={16} /></button>
         </div>
         {children}
       </div>

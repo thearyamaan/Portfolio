@@ -1,22 +1,22 @@
 "use client";
 
 import { resumes } from "@/data/profile";
-import { profiles } from "@/data/titles";
 import Dialog from "./Dialog";
 import { useSite } from "./Site";
 
 export default function ResumePicker({ onClose }) {
-  const { profile } = useSite();
-  const yours = profiles.find((p) => p.id === profile)?.cv;
-  const list = [...resumes].sort((a, b) => (b.id === yours) - (a.id === yours));
+  const { visitor } = useSite();
   return (
-    <Dialog title="Download a CV" onClose={onClose}>
-      <p className="small quiet">Pick the version closest to why you&rsquo;re here. Each one is a PDF.</p>
-      <ul className="resume-list">
-        {list.map((r) => (
-          <li key={r.id} data-yours={r.id === yours || undefined}>
-            <a href={r.file} download onClick={onClose}>{r.label}{r.id === yours && <span className="tag-new">For you</span>}</a>
-            <span className="mono small quiet">{r.pages} {r.pages === 1 ? "page" : "pages"}</span>
+    <Dialog kicker="Choose your cut" title="Four r&eacute;sum&eacute;s, one person" onClose={onClose} wide>
+      <ul className="cuts">
+        {resumes.map((r, i) => (
+          <li key={r.id}>
+            <a href={r.file} download onClick={onClose} data-yours={r.id === visitor || undefined}>
+              <span className="cut-top"><span>Cut 0{i + 1}</span>{r.id === visitor && <b>For you</b>}<span>{r.pages} {r.pages === 1 ? "page" : "pages"}</span></span>
+              <span className="cut-name">{r.label}</span>
+              <span className="cut-who">{r.who}</span>
+              <span className="cut-get">Download PDF <span aria-hidden="true">{"\u2193"}</span></span>
+            </a>
           </li>
         ))}
       </ul>
