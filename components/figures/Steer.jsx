@@ -29,10 +29,10 @@ function Swing({ id, state, swing, setSwing }) {
   return <Range id={id} from={0} min={-10} max={10} step={0.5} value={swing} onChange={(e) => setSwing(+e.target.value)} aria-label={`Swing in ${state.name}`} aria-valuetext={say(swing, state)} />;
 }
 
-function State({ state, year, swing, setSwing, picked, onPick }) {
+function State({ state, year, swing, setSwing, picked, onPick, heading: Name }) {
   const [result, setResult] = useState(null);
   const id = useId();
-  const { name, seats, majority, government, opposition } = state, Name = onPick ? "h3" : "h4";
+  const { name, seats, majority, government, opposition } = state;
 
   useEffect(() => { runElection(`steer-${state.code}`, state, swing, setResult); }, [state, swing]);
 
@@ -99,7 +99,7 @@ function State({ state, year, swing, setSwing, picked, onPick }) {
   );
 }
 
-export default function Steer({ start = "2027" }) {
+export default function Steer({ start = "2027", heading = "h3" }) {
   const [states, setStates] = useState(null);
   const [year, setYear] = useState(start);
   const [swings, setSwings] = useState({});
@@ -133,7 +133,7 @@ export default function Steer({ start = "2027" }) {
           <li><i className="track-majority" /> majority</li>
         </ul>
       </div>
-      {states.map((s) => <State key={s.code} state={s} year={year} swing={swingOf(s.code)} setSwing={move(s.code)} picked={inPlayer && s.code === code} onPick={inPlayer ? () => setCode(s.code) : undefined} />)}
+      {states.map((s) => <State key={s.code} heading={heading} state={s} year={year} swing={swingOf(s.code)} setSwing={move(s.code)} picked={inPlayer && s.code === code} onPick={inPlayer ? () => setCode(s.code) : undefined} />)}
     </div>
   );
 }

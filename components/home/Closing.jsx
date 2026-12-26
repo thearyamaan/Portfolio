@@ -21,7 +21,7 @@ export default function Closing() {
       <p className="closing-end">To be continued.</p>
       <p className="label">&copy; 2026 Aryamaan Upadhyay</p>
       <p className="closing-paper"><button type="button" className="text-btn" onClick={() => setPaper(true)}>Read or print the whole site as a paper</button></p>
-      <a className="after" href="#monte/doors" aria-label="Post-credits scene: three doors"><i /><i /><i /><span>One more scene</span></a>
+      <a className="after" href="#monte/doors" aria-label="One more scene: three doors"><i /><i /><i /><span>One more scene</span></a>
     </footer>
   );
 }

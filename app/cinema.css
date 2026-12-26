@@ -26,6 +26,7 @@
 .link-quiet { color: var(--text); text-decoration-color: var(--rule-2); }
 .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cream); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .inline-link:hover { color: var(--cream); }
+@media (hover: none) { .inline-link { display: inline-block; padding-block: 12px; margin-block: -12px; } }
 
 :is(.study-main h3, .built h3, .also h4, .roles h3, .supporting li, .credits li) a { color: var(--ink); text-decoration: underline transparent 1px; text-underline-offset: 0.18em; }
 :is(.study-main h3, .built h3, .also h4, .roles h3, .supporting li, .credits li) a:hover { text-decoration-color: var(--cream); }
@@ -43,8 +44,11 @@
 .topbar-cv { min-height: 44px; padding: 12px 18px; background: var(--cream); color: var(--on-cream); font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.24em; text-transform: uppercase; }
 .topbar-cv:hover { background: var(--ink); }
 @media (hover: none) { .topbar-search kbd { display: none; } }
-@media (max-width: 1240px) { .topbar-search span, .topbar-search kbd { display: none; } }
-@media (max-width: 900px) {
+@media (max-width: 1240px) {
+  .topbar-search kbd { display: none; }
+  .topbar-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 980px) {
   .topbar { display: grid; grid-template: 62px 50px / 1fr auto auto; gap: 0 8px; align-items: center; border-bottom: 1px solid var(--rule); }
   .topbar nav { grid-row: 2; grid-column: 1 / -1; margin-inline: calc(-1 * var(--edge)); padding-inline: calc(var(--edge) - 12px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .topbar nav::-webkit-scrollbar { display: none; }
@@ -70,6 +74,8 @@
 .opening .actions { justify-content: center; margin-top: 36px; }
 .opening .cta:not(.cta-white) { border-color: rgb(255 255 255 / 0.6); color: var(--ink); }
 @media (max-width: 480px) { .now { letter-spacing: 0.24em; margin-right: -0.24em; } .opening-line { font-size: 1.75rem; } }
+
+@media (max-width: 359px) { .now { font-size: 0.6875rem; letter-spacing: 0.12em; margin-right: -0.12em; } .opening-line { font-size: 1.45rem; } }
 
 /* -------------------------------------------------------------- ticker */
 
@@ -154,18 +160,30 @@
 .steer-block { margin-top: 64px; }
 .steer-block > h3 { font: 500 2.25rem/1.2 var(--display); color: var(--ink); }
 .steer-block > h3 + p { margin: 10px 0 28px; max-width: 46em; }
+/* The height the figure will have, so the page does not jump when it arrives */
+.steer-space { display: grid; align-items: start; min-height: 1140px; }
+.steer-space > .holder { height: 100%; }
+@media (max-width: 799px) { .steer-space { min-height: 1233px; } }
+@media (max-width: 760px) { .steer-space { min-height: 1876px; } }
+@media (max-width: 699px) { .steer-space { min-height: 1900px; } }
+@media (max-width: 370px) { .steer-space { min-height: 2028px; } }
 .steer-block .links { margin-top: 28px; gap: 12px; }
 
 /* Reel three */
 .built { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; }
 .built li { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--rule); padding: 28px 28px 14px; text-align: center; }
 .built h3 { font: 500 1.875rem/1.2 var(--display); }
+.built h3 a { display: block; padding-block: 5px; margin-block: -5px; }
 .built p { font-size: 0.875rem; line-height: 1.7; }
 .built .label { font-size: 0.6875rem; line-height: 1.5; }
 .built-link { display: flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; margin-top: auto; border-top: 1px solid var(--rule); font: 400 0.75rem/1.4 var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); }
 .built-link:hover { color: var(--ink); }
 .also-head { margin-top: 36px; letter-spacing: 0.3em; }
 .also { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; margin-top: 12px; }
+/* The whole entry can be tapped. A source inside it stays on top. */
+.also li, .supporting li { position: relative; }
+.also h4 a::after, .supporting li a::after { content: ""; position: absolute; inset: 0; }
+.also .claim, .supporting .claim { position: relative; z-index: 1; }
 .also li { border-top: 1px solid var(--rule); padding: 18px 0; }
 .also h4 { font: 400 1.5rem/1.2 var(--display); }
 .also p { margin-top: 6px; font-size: 0.875rem; line-height: 1.65; }
@@ -179,13 +197,14 @@
 .roles li { padding: 18px 0; border-top: 1px solid var(--rule); }
 .roles .label { color: var(--cream); }
 .roles h3 { margin-top: 4px; font: 400 1.75rem/1.2 var(--display); }
+@media (hover: none) { .roles h3 a { display: inline-block; padding-block: 6px; margin-block: -6px; } }
 .roles li > p:not(.label) { font-size: 0.875rem; line-height: 1.4; margin-top: 2px; }
 .progress { max-width: 380px; margin-top: 14px; min-height: 28px; }
 .progress-line { display: block; height: 2px; background: var(--rule-2); }
 .progress-line i { display: block; height: 100%; background: var(--cream); }
 .progress p { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
 .supporting li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.4; }
-.supporting li a { font-weight: 400; }
+.supporting li a { display: inline-block; padding-block: 4px; margin-block: -4px; font-weight: 400; }
 
 /* Reel five */
 .words { gap: 48px; margin-top: 40px; }
@@ -220,6 +239,7 @@
 .credits-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 48px 40px; }
 .credits h3 { font: 400 0.6875rem/1.5 var(--body); letter-spacing: 0.3em; margin-right: -0.3em; text-transform: uppercase; color: var(--ink-2); }
 .credits li { padding-top: 10px; font: 400 1.375rem/1.25 var(--display); color: var(--ink); text-wrap: balance; }
+@media (hover: none) { .credits li:has(> a:not(.inline-link)) { padding-top: 0; } .credits li > a:not(.inline-link) { display: inline-block; padding-block: 9px; } }
 .credits-stop { min-height: 52px; margin-top: 28px; }
 
 .closing { padding-block: 88px calc(48px + env(safe-area-inset-bottom)); text-align: center; }

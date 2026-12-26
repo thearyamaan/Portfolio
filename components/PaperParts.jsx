@@ -6,7 +6,7 @@ import { sources } from "@/data/sources";
 export function PaperHead({ summary }) {
   return (
     <header className="paper-head wrap">
-      <p className="paper-title">Forecasts, Failures and Expert Votes</p>
+      <h1 className="paper-title">Forecasts, Failures and Expert Votes</h1>
       <p>{identity.name}</p>
       <p className="small">{identity.institute}</p>
       <p className="small">{contact.email}</p>
