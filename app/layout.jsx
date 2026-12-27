@@ -15,7 +15,7 @@ const body = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], v
 const SITE = "https://aryamaanupadhyay.vercel.app";
 
 const description =
-  "Researcher, forecaster, writer. I study how AI models fail, score my election forecasts in public, and research how deepfakes should be governed. Computer science at MIT Bengaluru.";
+  "Second-year computer science student at MIT Bengaluru. I build forecasting and machine learning models, test them on real data, and publish where they fail.";
 
 export const metadata = {
   metadataBase: new URL(SITE),

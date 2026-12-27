@@ -8,6 +8,7 @@ export default function KeepingScore({ children }) {
     <Reel id="forecasts" number="Reel two" title="Keeping Score" lead={score.lead}>
       {children}
       <dl className="results">{score.results.map(([value, label]) => <div key={label}><dt>{label}</dt><dd><Rich>{value}</Rich></dd></div>)}</dl>
+      <p className="results-credit"><Rich>{score.scale}</Rich></p>
       <p className="results-credit">{score.credit} <a className="inline-link" href={score.backtest} target="_blank" rel="noreferrer">Read the backtest</a></p>
 
       <div className="steer-block figure">

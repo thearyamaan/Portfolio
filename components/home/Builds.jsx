@@ -1,10 +1,10 @@
-import { also, built } from "@/data/home";
+import { also, built, tools } from "@/data/home";
 import Rich from "../Rich";
 import Reel from "./Reel";
 
 export default function Builds() {
   return (
-    <Reel id="builds" number="Reel three" title="The Builds" also={["built"]}>
+    <Reel id="builds" number="Reel three" title="The Builds" lead={tools} also={["built"]}>
       <ul className="built">
         {built.map((b) => (
           <li key={b.name}>

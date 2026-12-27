@@ -29,6 +29,12 @@ export const sources = {
     href: "/data/forecast.json",
     link: "forecast.json, summary_2022",
   },
+  equalchance: {
+    title: "Backtest on the 2022 elections, equal chances",
+    text: "The score for a forecast that gives every party in a seat the same chance, worked out on the same 690 seats. It is in the chart on my blog, The Residual.",
+    href: "https://thearyamaan.substack.com/p/what-a-brier-score-actually-tells",
+    link: "What a Brier score actually tells you",
+  },
   held: {
     title: "Backtest on the 2022 elections, the surest calls",
     text: "Of the 46 seats the model called at 90% or more, 44 went the way it said. I wrote it up on my blog, The Residual.",
