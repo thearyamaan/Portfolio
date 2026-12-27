@@ -18,7 +18,7 @@ export const titles = {
   /* ------------------------------------------------------------- research */
   "690-seats": {
     name: "690 Seats", cv: "quant-finance",
-    tags: ["Forecasting", "Monte Carlo", "2026"], meta: ["2026", "Python", "HPC-IBM Research Center", "{27-page report|report}"],
+    tags: ["Forecasting", "Monte Carlo", "2026"], meta: ["Since Oct 2026", "Python", "HPC-IBM Research Center", "{27-page report|report}"],
     stat: ["495 of 690", "seats called right in the 2022 backtest", "backtest2022"],
     synopsis: "Called {495|backtest2022} of {690|backtest2022} seats in a 2022 backtest, {64|backtest2022} more than repeating the last result, and cut per-seat Brier score by {26%|backtest2022} ({0.523|backtest2022} to {0.387|backtest2022}).",
     play: "steer", playLabel: "Steer the forecast",

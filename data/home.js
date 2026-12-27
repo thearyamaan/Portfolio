@@ -17,7 +17,7 @@ export const opening = {
   now: "Now showing \u00b7 Season 2026\u201327",
   line: "Researcher. Forecaster. Writer.",
   text: "Second-year computer science student at MIT Bengaluru. I build forecasting and machine learning models, then publish where they fail. My election model called {495|backtest2022} of {690|backtest2022} seats in a 2022 backtest, against {431|backtest2022} for repeating 2017.",
-  looking: "Looking for a summer 2027 research internship. Also open to ML, data and quant roles.",
+  looking: "Open to summer 2027 internships in research, ML, data and quant.",
 };
 
 export const numbers = [
@@ -105,7 +105,7 @@ export const also = [
 export const roles = [
   { when: "Dec 2026 \u2013 Feb 2027", org: "Bluestock Fintech", to: "bluestock", role: "Data Analyst Intern, remote. Building data pipelines and SQL reports on mutual-fund data", progress: true },
   { when: "Jul 2026", org: "Department of Management Studies, IIT Delhi", to: "who-governs-deepfakes", role: "Research Intern, deepfake governance (project scoping from Nov 2025)" },
-  { when: "2026 \u2013 now", org: "HPC-IBM Research Center, MIT Bengaluru", to: "690-seats", role: "Undergraduate researcher, election forecasting, with Revathy Nair" },
+  { when: "Oct 2026 \u2013 now", org: "HPC-IBM Research Center, MIT Bengaluru", to: "690-seats", role: "Undergraduate researcher, election forecasting, with Revathy Nair" },
   { when: "Jul \u2013 Oct 2026", org: "Handshake AI", to: "handshake", role: "AI Model Evaluation Fellow. Wrote adversarial, multi-step tasks across {15+|cv} domains and checked every answer against primary sources" },
   { when: "Feb \u2013 Apr 2026", org: "Personifwy", to: "personifwy", role: "AI Intern, remote. Built {four|cv} TensorFlow models" },
 ];

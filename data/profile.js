@@ -108,7 +108,7 @@ export const experience = [
   {
     org: "HPC-IBM Research Center, MIT Bengaluru",
     role: "Election forecasting research, with Revathy Nair",
-    period: "2026 to now",
+    period: "Oct 2026 to now",
     note: "The 690-seat forecast in §1, written up as a 27-page technical report.",
     see: "forecasting",
   },
