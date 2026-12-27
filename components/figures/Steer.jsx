@@ -34,7 +34,7 @@ function State({ state, year, swing, setSwing, picked, onPick, heading: Name }) 
   const id = useId();
   const { name, seats, majority, government, opposition } = state;
 
-  useEffect(() => { runElection(`steer-${state.code}`, state, swing, setResult); }, [state, swing]);
+  useEffect(() => { runElection(id, state, swing, setResult); }, [state, swing]);
 
   const past = year === "2022", score = state.score_2022;
   const rows = past ? Object.entries(state.backtest_2022) : result ? state.parties.map((p) => [p, result[p]]) : [];

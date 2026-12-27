@@ -55,7 +55,7 @@ export default function Galton() {
   }, []);
 
   useEffect(() => {
-    if (state) runElection("hero", state, swing, (parties) => setResult({ code, swing, parties }));
+    if (state) runElection(slider, state, swing, (parties) => setResult({ code, swing, parties }));
   }, [state, swing, code]);
 
   // New state or party: drop the balls. New swing: the pile slides over.
