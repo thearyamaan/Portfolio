@@ -52,7 +52,7 @@ export const titles = {
     behind: [
       ["Method", "I labelled {50|labels} steps by type of mistake before looking at any groups. Then I recorded how the model represents each of the {600|processbench} steps inside, cut that down to 50 dimensions and grouped it with k-means."],
       ["Data", "First wrong steps from ProcessBench, by the Qwen team (Apache 2.0)."],
-      ["Limits", "There are only {50|labels} hand labels, all mine. Clustering the plain text does almost as well ({0.20|clusters}), so this pilot does not show that hidden states group mistakes by type."],
+      ["Limits", "There are only {50|labels} hand labels, all mine, and I revised four of them after seeing an LLM\u2019s separate labels. Clustering the plain text does almost as well ({0.20|clusters}), so this pilot does not show that hidden states group mistakes by type."],
     ],
     cast: [["Written and built by", "Aryamaan Upadhyay"], ["Dataset", "ProcessBench, by the Qwen team"], ["Model studied", "Qwen2.5-1.5B-Instruct"]],
     links: [["Code, labels and results", "https://github.com/thearyamaan/failure-type-clusters"]],
