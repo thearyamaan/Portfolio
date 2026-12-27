@@ -80,7 +80,7 @@ export default function Failure({ mix }) {
       >
         <h3>In progress: a taxonomy of failure</h3>
         <p>
-          I&rsquo;m writing a taxonomy of the ways models fail when they answer questions about a document. I built the test set
+          I&rsquo;m writing a taxonomy of the ways models fail when they answer questions about a document. I&rsquo;m building the test set
           independently, from scratch, and the method is grounded in published literature. It is a working paper, not yet published.
         </p>
       </Row>

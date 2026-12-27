@@ -82,7 +82,7 @@ export const titles = {
     name: "The Taxonomy", cv: "research",
     tags: ["LLMs", "Evaluation", "Working paper"], meta: ["Since Oct 2026", "Independent research", "Working paper"],
     stat: ["In production", "working paper, not yet published"],
-    synopsis: "I\u2019m sorting the ways language models fail when they answer questions about a document. I built the test set myself, from scratch, and the method is grounded in published literature.",
+    synopsis: "I\u2019m sorting the ways language models fail when they answer questions about a document. I\u2019m building the test set myself, from scratch, and the method is grounded in published literature.",
     behind: [["Status", "Working paper, not yet published."]],
     cast: [["Written by", "Aryamaan Upadhyay"]],
     progress: { label: "In production since October 2026" },

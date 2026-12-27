@@ -17,7 +17,7 @@ export const opening = {
   now: "Now showing \u00b7 Season 2026\u201327",
   line: "Researcher. Forecaster. Writer.",
   text: "Second-year computer science student at MIT Bengaluru. I build forecasting and machine learning models, then publish where they fail. My election model called {495|backtest2022} of {690|backtest2022} seats in a 2022 backtest, against {431|backtest2022} for repeating 2017.",
-  looking: "Looking for a summer 2027 internship in research, ML, data or quant.",
+  looking: "Looking for a summer 2027 research internship. Also open to ML, data and quant roles.",
 };
 
 export const numbers = [
