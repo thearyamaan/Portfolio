@@ -81,6 +81,12 @@ export const sources = {
     href: `${REPO}#results`,
     link: "Results table in the README",
   },
+  irt: {
+    title: "Test-score calibration study",
+    text: "All of it is simulated data with known answers: 3,000 learners, 80 questions and two versions of a test that share 10. I held out 13,542 responses for scoring.",
+    href: "https://github.com/thearyamaan/readiness-score-irt#key-findings",
+    link: "Results table in the README",
+  },
   points: {
     title: "The 600 points",
     text: "Counted from the exported clusters and UMAP positions.",

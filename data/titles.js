@@ -89,6 +89,21 @@ export const titles = {
     more: ["the-failure-files", "who-governs-deepfakes", "ai-security-workshop"],
   },
 
+  "readiness-score": {
+    name: "The Fair Score", cv: "research",
+    tags: ["Probability", "Item response theory", "Dec 2026"], meta: ["Dec 2026", "Python, NumPy and SciPy", "Independent project"],
+    stat: ["0.88 to 0.03", "standard deviations: the gap between two versions of a test, before and after", "irt"],
+    synopsis: "Equally able students scored {19 points|irt} higher on the easier version of a test. I wrote a model that puts both versions on one scale, and the gap almost disappeared.",
+    behind: [
+      ["Method", "Item response theory estimates how hard each question is and how able each student is, together. I wrote a two-parameter model from scratch in NumPy and SciPy and fitted it with the EM algorithm."],
+      ["Results", "On held-out answers its Brier score was {0.181|irt}, against {0.220|irt} for a per-question average. It flagged all {8|irt} deliberately flawed questions, with no false alarms."],
+      ["Limits", "The students are simulated, so the model fits them by design. With only {100|irt} learners, the same check wrongly flags about {7|irt} good questions."],
+    ],
+    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Data", "Simulated, with known answers"]],
+    links: [["Code and results", "https://github.com/thearyamaan/readiness-score-irt"]],
+    more: ["690-seats", "the-failure-files", "semester-4"],
+  },
+
   /* -------------------------------------------------------------- ongoing */
   "bluestock": {
     name: "Bluestock Fintech", cv: "quant-finance",

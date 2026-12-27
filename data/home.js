@@ -44,6 +44,11 @@ export const research = [
     play: ["Move the consensus", "who-governs-deepfakes/consensus"],
   },
   {
+    kind: "Probability", stat: "{0.88|irt} to {0.03|irt}", name: "Making different tests comparable", to: "readiness-score",
+    text: "If two students take different versions of a test, the easier version flatters one of them. I wrote an item response theory model from scratch and tried it on {3,000|irt} simulated learners. It cut the unfair gap from {0.88|irt} to {0.03|irt} standard deviations and caught all {8|irt} questions I had broken on purpose.",
+    tag: "Independent \u00b7 code on GitHub",
+  },
+  {
     kind: "Evaluation", stat: "In progress", name: "A taxonomy of LLM failure modes", to: "the-taxonomy",
     text: "Building an independent test set, from scratch, to classify how language models fail when they answer questions about a document, and which failures benchmarks miss.",
     tag: "Independent research",

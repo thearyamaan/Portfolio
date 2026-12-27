@@ -158,6 +158,13 @@ export const projects = [
     ],
   },
   {
+    name: "Test-score calibration with item response theory",
+    context: "Independent project, Dec 2026, Python",
+    description:
+      "A model that makes scores from different versions of a test comparable, and catches flawed questions. Written from scratch and tested on simulated learners.",
+    links: [{ label: "Code", href: "https://github.com/thearyamaan/readiness-score-irt" }],
+  },
+  {
     name: "Semaglutide research note",
     context: "PredictRAM QuantCode Hackathon 2026, sole author",
     description:
