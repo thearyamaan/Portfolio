@@ -12,7 +12,7 @@ const body = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], v
 
 // Change this to your own domain once you have one: it turns the share image and icons
 // into absolute URLs.
-const SITE = "https://portfolio-rouge-delta-27.vercel.app";
+const SITE = "https://aryamaanupadhyay.vercel.app";
 
 const description =
   "Researcher, forecaster, writer. I study how AI models fail, score my election forecasts in public, and research how deepfakes should be governed. Computer science at MIT Bengaluru.";
