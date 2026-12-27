@@ -7,7 +7,8 @@ import { reducedMotion } from "@/lib/css";
 import status from "@/public/data/status.json";
 import Claim from "../Claim";
 
-const SPEED = 55; // pixels a second
+const START = 0.3; // how far down they begin, as a share of the screen's height
+const ROLL = 3500; // milliseconds from there into place
 
 const Group = ({ name, lines, children }) => (
   <div>
@@ -25,8 +26,8 @@ export default function Credits({ commit }) {
 
   const start = () => {
     roll.current?.cancel();
-    const far = Math.round(Math.min(frame.current.offsetHeight, innerHeight * 0.8));
-    roll.current = reel.current.animate([{ transform: `translateY(${far}px)` }, { transform: "none" }], { duration: (1000 * far) / SPEED, fill: "backwards" });
+    const far = Math.round(Math.min(frame.current.offsetHeight, innerHeight * START));
+    roll.current = reel.current.animate([{ transform: `translateY(${far}px)` }, { transform: "none" }], { duration: ROLL, fill: "backwards" });
     roll.current.onfinish = () => setState("done");
     setState("rolling");
   };

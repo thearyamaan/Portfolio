@@ -60,7 +60,7 @@ export const titles = {
   },
   "who-governs-deepfakes": {
     name: "Who Governs Deepfakes", cv: "consulting",
-    tags: ["Policy", "ISM-MICMAC", "IIT Delhi"], meta: ["Jul to Aug 2026", "Project scoping from Nov 2025", "IIT Delhi", "Working paper"],
+    tags: ["Policy", "ISM-MICMAC", "IIT Delhi"], meta: ["Jul 2026", "Project scoping from Nov 2025", "IIT Delhi", "Working paper"],
     stat: ["11", "experts, voting on every pair of six factors", "votes"],
     synopsis: "I asked {11|votes} experts which of six factors drive the others in governing deepfakes in India. Their votes put the strength of the legal framework alone at the root.",
     play: "consensus", playLabel: "Move the consensus",

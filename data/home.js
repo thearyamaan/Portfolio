@@ -95,7 +95,7 @@ export const also = [
 
 export const roles = [
   { when: "Dec 2026 \u2013 Feb 2027", org: "Bluestock Fintech", to: "bluestock", role: "Data Analyst Intern, remote", progress: true },
-  { when: "Jul \u2013 Aug 2026", org: "Department of Management Studies, IIT Delhi", to: "who-governs-deepfakes", role: "Research Intern, deepfake governance (project scoping from Nov 2025)" },
+  { when: "Jul 2026", org: "Department of Management Studies, IIT Delhi", to: "who-governs-deepfakes", role: "Research Intern, deepfake governance (project scoping from Nov 2025)" },
   { when: "2026 \u2013 now", org: "HPC-IBM Research Center, MIT Bengaluru", to: "690-seats", role: "Undergraduate researcher, election forecasting, with Revathy Nair" },
   { when: "Jul \u2013 Oct 2026", org: "Handshake AI", to: "handshake", role: "AI fellowship, model evaluation" },
   { when: "Feb \u2013 Apr 2026", org: "Personifwy", to: "personifwy", role: "AI Intern, remote. Built {four|cv} TensorFlow models" },

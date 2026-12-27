@@ -115,7 +115,7 @@ export const experience = [
   {
     org: "Department of Management Studies, IIT Delhi",
     role: "Deepfake governance research, with Prof. Ravi Shankar",
-    period: "Jul to Aug 2026",
+    period: "Jul 2026",
     note: "Project scoping from Nov 2025. The expert survey in §3 is a working paper, not yet published.",
     see: "governance",
   },
