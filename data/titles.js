@@ -12,8 +12,11 @@
 //   cv       the résumé that fits, from data/profile.js
 //   play     the scene its main button opens (components/player/scenes.jsx), or `open` for a live app
 //   scenes   more to open in the player
+//   linksNote  a line under the links
 //   progress real dates only. Without both ends there is no bar.
 // ---------------------------------------------------------------------------
+
+import { steer } from "./home";
 
 export const titles = {
   /* ------------------------------------------------------------- research */
@@ -36,13 +39,14 @@ export const titles = {
       ["Limits", "The 2017 test in Uttar Pradesh missed. It had two polls to go on, both from that January. For Goa and Manipur it had no 2027 polls, so those two forecasts rest on past results alone."],
     ],
     cast: [["Written and built by", "Aryamaan Upadhyay"], ["With", "Revathy Nair"], ["Institution", "HPC-IBM Research Center, MIT Bengaluru"]],
+    links: [steer.pdf], linksNote: `${steer.issued}. ${steer.correction}`,
     more: ["the-failure-files", "semaglutide", "fincalc"],
   },
   "the-failure-files": {
-    name: "The Failure Files", cv: "research",
+    name: "The Failure Files", photo: "spot-the-mistake.png", wide: true, alt: "The page Spot the mistake, asking what is wrong with $20 \u2212 $13.00 = $6.00", cv: "research",
     tags: ["LLMs", "Interpretability", "Dec 2026"], meta: ["Dec 2026 to Jan 2027", "PyTorch", "Qwen2.5-1.5B-Instruct", "Independent project"],
     stat: ["0.10 vs 0.03", "round two: how well my labels match groups from inside the model, against groups from the text. 1 is perfect, 0 is chance", "round2"],
-    synopsis: "Do the numbers inside a language model show what kind of maths mistake it made? Only faintly. In round one, {600|processbench} wrong steps grouped by their source dataset more than by mistake. In round two, {300|round2} of a model\u2019s own mistakes matched my labels a little better than the plain text did.",
+    synopsis: "Do the numbers inside a language model show what kind of maths mistake it made? Only faintly. In round one, {600|processbench} wrong steps grouped by their source dataset more than by mistake. In round two, I sorted {300|round2} of a model\u2019s own mistakes. Groups made from inside the model matched my labels a little better than groups made from the plain text.",
     play: "quiz", playLabel: "Spot the mistake",
     scenes: [
       { scene: "quiz", name: "Spot the mistake", text: "Read a real wrong step, name the mistake, then compare with my label and an LLM\u2019s." },

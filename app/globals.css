@@ -73,7 +73,7 @@ select { min-height: 44px; }
 .claim-note {
   position: fixed; inset: auto; margin: 0; width: min(340px, calc(100vw - 24px)); z-index: 90;
   background: var(--ticker); color: var(--text); border: 1px solid var(--rule-2); padding: 18px 20px 19px;
-  font: 300 0.875rem/1.6 var(--body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal;
+  font: 300 0.875rem/1.6 var(--body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal; overflow-wrap: anywhere;
 }
 .claim .claim-note b { display: block; font: 500 1.3em/1.25 var(--display); letter-spacing: 0; color: var(--ink); margin: 0 0 6px; }
 .claim-note a { display: inline-block; margin-top: 6px; color: var(--cream); border-bottom: 1px solid var(--cream); line-height: 1.4; }

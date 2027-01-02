@@ -89,6 +89,7 @@ export default function Detail({ id }) {
               <h3 id="crew" className="label">{t.cast ? "Cast and crew" : "Links"}</h3>
               {t.cast && <dl className="crew">{t.cast.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
               {t.links && <p className="links">{t.links.map(([label, href]) => <a key={href} className="link" href={href} target="_blank" rel="noreferrer">{label}</a>)}</p>}
+              {t.linksNote && <p className="small correction"><Rich>{t.linksNote}</Rich></p>}
             </section>
           )}
 

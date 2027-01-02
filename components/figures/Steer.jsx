@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { steer } from "@/data/home";
 import { cite } from "@/data/sources";
 import { percent } from "@/lib/css";
 import { load } from "@/lib/data";
@@ -133,6 +134,7 @@ export default function Steer({ start = "2027", heading = "h3" }) {
           <li><i className="track-majority" /> majority</li>
         </ul>
       </div>
+      {year === "2027" && <p className="steer-issued">{steer.issued}</p>}
       {states.map((s) => <State key={s.code} heading={heading} state={s} year={year} swing={swingOf(s.code)} setSwing={move(s.code)} picked={inPlayer && s.code === code} onPick={inPlayer ? () => setCode(s.code) : undefined} />)}
     </div>
   );

@@ -175,6 +175,7 @@
 @media (max-width: 699px) { .steer-space { min-height: 1900px; } }
 @media (max-width: 370px) { .steer-space { min-height: 2028px; } }
 .steer-block .links { margin-top: 28px; gap: 12px; }
+.correction { margin-top: 14px; color: var(--text); }
 
 /* Reel three */
 .built { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; }

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
+import { steer } from "@/data/home";
 import { clusterAgreement, governance, modelComparison } from "@/data/profile";
 import { cite } from "@/data/sources";
 import { solve } from "@/lib/ism";
@@ -117,6 +118,7 @@ export const scenes = {
   model: {
     lead: "The model takes a vote share for each alliance, shifts every seat by the same swing, and simulates the election {4,000|sims} times with the sizes of error it made in the past. Each ball is one election.",
     View: Galton,
+    note: steer.issued,
   },
   backtest: {
     lead: "Here is the same model on the 2022 elections. It called {495|backtest2022} of {690|backtest2022} seats right. Repeating the last result gets {431|backtest2022}.",

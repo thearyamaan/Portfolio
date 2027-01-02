@@ -7,7 +7,7 @@ const REPO = "https://github.com/thearyamaan/failure-type-clusters";
 export const sources = {
   sims: {
     title: "Election forecasting model, 2027 run",
-    text: "4,000 simulations for each state, using the model's own default settings. The seat totals are exported straight from the code.",
+    text: "Issued 2 January 2027, 15:52 IST. 4,000 simulations for each state, using the model's own default settings. The seat totals are exported straight from the code. SHA-256 of the full forecast (PDF): bd88acf747faad21bcb6c8b8b874178c2c1326e6da4a21b33edc10aa6dc047da",
     href: "/data/forecast.json",
     link: "forecast.json",
   },
@@ -190,6 +190,11 @@ export const sources = {
     screen: true,
     title: "Counted from the start and end dates",
     text: "Your browser works this out from the dates of the internship and today's date.",
+  },
+  ranges: {
+    title: "Range test, 2017 and 2022 together",
+    text: "How many party seat totals fell inside the 80% range. With the error sizes behind the 0.387 score: 22 of 24 in 2022 and 3 of 4 in 2017. With the smaller poll error used for 2027, measured on 29 elections: 21 of 24 and 2 of 4.",
+    screen: true,
   },
 };
 

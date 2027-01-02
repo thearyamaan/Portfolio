@@ -19,7 +19,7 @@ export default function Closing() {
         <a className="cta" href={contact.blog} target="_blank" rel="noreferrer">Substack</a>
       </div>
       <p className="closing-end">To be continued.</p>
-      <p className="label">&copy; 2026 Aryamaan Upadhyay</p>
+      <p className="label" suppressHydrationWarning>{`\u00a9 ${new Date().getFullYear()} Aryamaan Upadhyay`}</p>
       <p className="closing-paper"><button type="button" className="text-btn" onClick={() => setPaper(true)}>Read or print the whole site as a paper</button></p>
       <a className="after" href="#monte/doors" aria-label="One more scene: three doors"><i /><i /><i /><span>One more scene</span></a>
     </footer>

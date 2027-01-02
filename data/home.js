@@ -115,6 +115,9 @@ export const score = {
 
 export const steer = {
   lead: "Each slider moves points from one main side to the other, and your browser runs the elections again. The line is the range a party\u2019s seats should fall in 80% of the time, and the dot is the expected total.",
+  issued: "Issued 2 January 2027, 15:52 IST",
+  pdf: ["Full forecast (PDF)", "/forecast/Forecast_2027_issued_2027-01-02.pdf"],
+  correction: "Correction to the PDF: its {23 of 28|ranges} is for the smaller poll error used in this forecast. The test that scored {0.387|backtest2022} caught {25 of 28|ranges}.",
   scenes: [["How the model works", "690-seats/model"], ["The 2022 backtest", "690-seats/backtest"], ["The 2017 miss", "690-seats/miss"]],
 };
 
@@ -201,14 +204,24 @@ export const closing = "Open to research internships and summer 2027 roles.";
 
 // The Residual. Series by post address: a post that is not here shows its date instead.
 export const series = {
+  "drop-balls-into-boxes-at-random-and": "Probability",
+  "it-caught-19-of-20-bad-claims-and": "AI failures",
   "what-600-wrong-maths-steps-taught": "AI failures",
   "what-a-brier-score-actually-tells": "Forecasting",
   "what-ism-micmac-is-and-why-i-used": "Tech and policy",
   "a-latitude-of-labour": "Words",
 };
 
+// For a post whose address is not in the list above yet: how its title starts, in any mix of capitals
+export const seriesByTitle = [
+  ["India bans election predictions", "Tech and policy"],
+  ["What debating taught me", "Words"],
+];
+
 // Shown if Substack does not answer
 export const savedPosts = [
+  ["Drop balls into boxes at random, and something odd happens at half-full", "drop-balls-into-boxes-at-random-and"],
+  ["It caught 19 of 20 bad claims, and I still wouldn't trust it", "it-caught-19-of-20-bad-claims-and"],
   ["What 600 wrong maths steps taught me about how LLMs fail", "what-600-wrong-maths-steps-taught"],
   ["What a Brier score actually tells you", "what-a-brier-score-actually-tells"],
   ["What ISM-MICMAC is and why I used it", "what-ism-micmac-is-and-why-i-used"],

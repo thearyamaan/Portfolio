@@ -62,7 +62,7 @@ for code, state in STATES.items():
         "forecast_2027": {p: {
             "median": int(np.median(sims[p])), "expected": int(ranges.loc[p, "expected"]),
             "low80": int(ranges.loc[p, "low"]), "high80": int(ranges.loc[p, "high"]),
-            "p_win": round(float((sims[p] >= majority).mean()), 3),
+            "p_win": round(float((sims[p] >= majority).mean()), 5),  # exact, so the site rounds it once, like the PDF
             "p_largest": round(float((largest == i).mean()), 3),
         } for i, p in enumerate(sims.columns)},
         "backtest_2022": {r.bloc: {"forecast": int(r.expected), "low80": int(r.low), "high80": int(r.high), "actual": int(r.actual)}
