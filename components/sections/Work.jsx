@@ -1,6 +1,7 @@
 import { experience, identity, projects, record, skills } from "@/data/profile";
 import { curly } from "@/lib/text";
 import Claim from "../Claim";
+import Rich from "../Rich";
 import { Section } from "../parts";
 
 // Numbers inside the plain-text notes that need a source
@@ -55,7 +56,7 @@ export default function Work() {
               <span className="ledger-when">{p.context}</span>
               <div>
                 <p><b>{p.name}</b></p>
-                <p className="ledger-note">{curly(p.description)}</p>
+                <p className="ledger-note"><Rich>{curly(p.description)}</Rich></p>
                 {p.links.length > 0 && <p className="ledger-links">{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}<span className="sr-only"> for {p.name}</span></a>)}</p>}
               </div>
             </li>

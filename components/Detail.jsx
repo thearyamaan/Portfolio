@@ -46,7 +46,7 @@ export default function Detail({ id }) {
             </div>
             {side && (
               <div className="detail-side">
-                {photo && !pair && <span className="detail-photo"><Image src={`/photos/${photo}`} alt={t.alt ?? ""} fill sizes="(max-width: 760px) 92vw, 380px" style={{ objectPosition: t.focus ?? "left top" }} /></span>}
+                {photo && !pair && <span className="detail-photo" data-wide={t.wide || undefined}><Image src={`/photos/${photo}`} alt={t.alt ?? ""} fill sizes="(max-width: 760px) 92vw, 380px" style={{ objectPosition: t.focus ?? "left top" }} /></span>}
                 {t.progress?.end ? <Progress id={id} /> : t.stat && <div className="detail-stat"><b>{t.stat[2] ? <Claim source={t.stat[2]}>{t.stat[0]}</Claim> : t.stat[0]}</b><p>{t.stat[1]}</p></div>}
               </div>
             )}

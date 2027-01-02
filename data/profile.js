@@ -137,11 +137,39 @@ export const experience = [
 
 export const projects = [
   {
+    name: "Where does a language model lose track of the balls?",
+    context: "Independent project, Jan 2027, PyTorch",
+    description:
+      "A model walks along a row of boxes, picking up balls and putting them down. It goes wrong at {59%|dropball} of the boxes where a ball must go down, and at {2%|dropball} of the others.",
+    links: [{ label: "Watch it happen", href: "https://thearyamaan.github.io/box-ball-llm/" }, { label: "Code", href: "https://github.com/thearyamaan/box-ball-llm" }],
+  },
+  {
+    name: "Box-ball solitons",
+    context: "Independent project, Dec 2026, Python",
+    description:
+      "How long is the longest soliton in a random row of boxes? At 49% full it is about {three quarters|boxball} of its 50% length in 1,000 boxes, and less than {a sixth|boxball} in a million. Known results, checked by simulation, with a write-up of the proof for one part.",
+    links: [{ label: "Try it", href: "https://thearyamaan.github.io/box-ball-solitons/" }, { label: "Proof", href: "https://github.com/thearyamaan/box-ball-solitons/blob/main/experiments.ipynb" }, { label: "Code", href: "https://github.com/thearyamaan/box-ball-solitons" }],
+  },
+  {
+    name: "Claim checker",
+    context: "Independent project, second labels by Ishana Sahoo",
+    description:
+      "Two automatic checks for unsupported claims about battery ageing. They caught all {20|claims} planted mistakes in new claims. On chatbots' own sentences they caught {15 of 20|claims}, and flagged {63 of 171|claims} good ones by mistake.",
+    links: [{ label: "Open the app", href: "https://battery-claim-checker.streamlit.app" }, { label: "Code", href: "https://github.com/thearyamaan/claim-checker" }],
+  },
+  {
+    name: "Battery co-pilot",
+    context: "Independent project, Jan 2027, Python",
+    description:
+      "Plans battery ageing experiments from {200|papers200} open papers and marks the lines not to trust. Its checks caught all {20|copilot} planted mistakes, but raised a false alarm on all {20|copilot} good plans.",
+    links: [{ label: "Open the app", href: "https://battery-copilot.streamlit.app" }, { label: "Code", href: "https://github.com/thearyamaan/battery-copilot" }],
+  },
+  {
     name: "CivicLens",
-    context: "Built at the Vibe2Ship hackathon",
+    context: "Started at the Vibe2Ship hackathon",
     // TODO: name Gemini Vision here again once Aryamaan confirms the AI call works
     description:
-      "Photo reports are sorted by category and severity, then a live map routes each one to the right department.",
+      "Photograph a street problem, and it works out whose job it is and writes the complaint, in English and Hindi. Only the people who reported it can confirm that it's fixed. A demo, not connected to any government department.",
     links: [
       { label: "Open the app", href: "https://civiclens-66030.web.app" },
       { label: "Code", href: "https://github.com/thearyamaan/civiclens" },
@@ -204,6 +232,7 @@ export const record = [
     title: "Leading now",
     items: [
       { what: "President", where: "The Literature Society, MIT Bengaluru" },
+      { what: "Global Mobility Head", where: "International Relations Office, MIT Bengaluru, 2026–27" },
       { what: "Joint Secretary", where: "IEEE Computational Intelligence Society, MIT Bengaluru", note: "Ran a one-day AI security workshop on 27 October 2026" },
       { what: "Class Representative", where: "CS17", votes: [["47 of 59", "first year"], ["63 of 63", "second year"]] },
       { what: "Associate", where: "Office of Alumni Relations, MIT Bengaluru" },

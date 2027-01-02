@@ -10,7 +10,8 @@ export default function Failure({ mix }) {
       claim={
         <>
           ARI <Claim source="clusters">0.41</Claim> vs <Claim source="clusters">0.23</Claim>: a language model&rsquo;s hidden states group wrong maths steps by
-          source dataset more than by type of mistake. It is a negative result.
+          source dataset more than by type of mistake. In a second round, on a model&rsquo;s own mistakes, they match my labels at{" "}
+          <Claim source="round2">0.10</Claim>, and plain text does at <Claim source="round2">0.03</Claim>. Both are weak.
         </>
       }
     >
@@ -74,10 +75,25 @@ export default function Failure({ mix }) {
               There are only <Claim source="labels">50</Claim> hand labels, all mine. Clustering the plain text of the steps does almost as well (
               <Claim source="clusters">0.20</Claim>), so this pilot does not show that hidden states group mistakes by type.
             </p>
+            <p>
+              In round two, Ojesh Dwivedi labelled <Claim source="secondlabels">100</Claim> steps without seeing my answers, and gave the same label to{" "}
+              <Claim source="secondlabels">80</Claim>. I matched myself on <Claim source="secondlabels">23</Claim> of 30, and I wanted at least 24.
+            </p>
             <p><a href="https://github.com/thearyamaan/failure-type-clusters">Code, labels and results on GitHub</a></p>
           </Note>
         }
       >
+        <h3>Round two: a model&rsquo;s own mistakes</h3>
+        <p>
+          In round one the model was reading other models&rsquo; mistakes, and the topic got in the way. So I let Qwen2.5-1.5B-Instruct make its own, on
+          algebra only, and found the first wrong step by restarting each solution just before and just after it. I sorted{" "}
+          <Claim source="round2">300</Claim> of those steps. Groups from inside the model matched my labels at <Claim source="round2">0.10</Claim>, and groups
+          from the text at <Claim source="round2">0.03</Claim>. Subtracting the step before, which I hoped would help, gave{" "}
+          <Claim source="round2">0.05</Claim>. It is written up in <a href="https://github.com/thearyamaan/failure-type-clusters/blob/main/paper.pdf">a four-page paper</a>.
+        </p>
+      </Row>
+
+      <Row>
         <h3>In progress: a taxonomy of failure</h3>
         <p>
           I&rsquo;m writing a taxonomy of the ways models fail when they answer questions about a document. I&rsquo;m building the test set

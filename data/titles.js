@@ -7,6 +7,7 @@
 //   stat     one real number: [value, what it counts, source]
 //   photo    a file in public/photos/, with `alt` to describe it. If the file is missing nothing
 //            shows, so adding a photo later only means dropping it in that folder.
+//   wide     true if the photo is a wide picture of a page, so it isn't cropped
 //   second   another photo, shown beside the first: [file, description, caption]
 //   cv       the résumé that fits, from data/profile.js
 //   play     the scene its main button opens (components/player/scenes.jsx), or `open` for a live app
@@ -39,24 +40,93 @@ export const titles = {
   },
   "the-failure-files": {
     name: "The Failure Files", cv: "research",
-    tags: ["LLMs", "Interpretability", "Dec 2026"], meta: ["Dec 2026", "PyTorch", "Qwen2.5-1.5B-Instruct", "Independent project"],
-    stat: ["0.41 vs 0.23", "ARI: how well the groups match the source dataset, against how well they match my labels", "clusters"],
-    synopsis: "A negative result. I grouped {600|processbench} wrong maths steps by a language model\u2019s hidden states. The groups match the dataset each step came from (ARI {0.41|clusters}) better than my labels for the kind of mistake ({0.23|clusters}).",
+    tags: ["LLMs", "Interpretability", "Dec 2026"], meta: ["Dec 2026 to Jan 2027", "PyTorch", "Qwen2.5-1.5B-Instruct", "Independent project"],
+    stat: ["0.10 vs 0.03", "round two: how well my labels match groups from inside the model, against groups from the text. 1 is perfect, 0 is chance", "round2"],
+    synopsis: "Do the numbers inside a language model show what kind of maths mistake it made? Only faintly. In round one, {600|processbench} wrong steps grouped by their source dataset more than by mistake. In round two, {300|round2} of a model\u2019s own mistakes matched my labels a little better than the plain text did.",
     play: "quiz", playLabel: "Spot the mistake",
     scenes: [
       { scene: "quiz", name: "Spot the mistake", text: "Read a real wrong step, name the mistake, then compare with my label and an LLM\u2019s." },
-      { scene: "map", name: "The map of 600 steps", text: "Recolour the same points by cluster, by dataset and by my labels, and see which one fits." },
-      { scene: "scores", name: "Topic beats mistake", text: "The clusters match the dataset at {0.41|clusters} and my labels at {0.23|clusters}. Chance is about {0.06|clusters}." },
+      { scene: "map", name: "The map of 600 steps", text: "From round one. Recolour the same points by cluster, by dataset and by my labels, and see which one fits." },
+      { scene: "scores", name: "Topic beats mistake", text: "In round one, the clusters match the dataset at {0.41|clusters} and my labels at {0.23|clusters}. Chance is about {0.06|clusters}." },
       { scene: "agree", name: "I disagree with myself", text: "On a third pass I gave {88%|labels} of the steps the same label (kappa {0.84|labels})." },
     ],
     behind: [
-      ["Method", "I labelled {50|labels} steps by type of mistake before looking at any groups. Then I recorded how the model represents each of the {600|processbench} steps inside, cut that down to 50 dimensions and grouped it with k-means."],
-      ["Data", "First wrong steps from ProcessBench, by the Qwen team (Apache 2.0)."],
-      ["Limits", "There are only {50|labels} hand labels, all mine, and I revised four of them after seeing an LLM\u2019s separate labels. Clustering the plain text does almost as well ({0.20|clusters}), so this pilot does not show that hidden states group mistakes by type."],
+      ["Round one", "I labelled {50|labels} steps by type of mistake before looking at any groups. Then I recorded how the model represents each of the {600|processbench} steps inside, cut that down to 50 dimensions and grouped it with k-means. Clustering the plain text did almost as well ({0.20|clusters}, against {0.23|clusters})."],
+      ["Round two", "This time the model made its own mistakes, on algebra only. A program found the first wrong step by restarting each solution just before and just after it. Groups from inside the model matched my labels at {0.10|round2}, and groups from the text at {0.03|round2}."],
+      ["What didn\u2019t work", "I hoped that subtracting the step before would bring out the mistake. It took away most of the signal instead ({0.05|round2})."],
+      ["Checking the labels", "Ojesh Dwivedi labelled {100|secondlabels} steps without seeing my answers, and gave the same label to {80|secondlabels}. I labelled 30 again the next day and matched {23|secondlabels}. I wanted at least 24."],
+      ["Data", "Round one uses first wrong steps from ProcessBench, by the Qwen team (Apache 2.0). Round two uses algebra problems from the MATH dataset."],
+      ["Limits", "A match of {0.10|round2} is weak: knowing a step\u2019s group tells you little about its mistake. With Ojesh\u2019s labels, {74|secondlabels} steps are too few to confirm the lead over the text. In round one all {50|labels} labels are mine, and I revised four of them after seeing an LLM\u2019s separate labels."],
     ],
-    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Dataset", "ProcessBench, by the Qwen team"], ["Model studied", "Qwen2.5-1.5B-Instruct"]],
-    links: [["Code, labels and results", "https://github.com/thearyamaan/failure-type-clusters"]],
-    more: ["the-taxonomy", "690-seats", "cvit"],
+    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Second labeller", "Ojesh Dwivedi"], ["Datasets", "ProcessBench, by the Qwen team, and MATH"], ["Model studied", "Qwen2.5-1.5B-Instruct"]],
+    links: [["Spot the mistake: ten wrong steps", "https://thearyamaan.github.io/failure-type-clusters/"], ["The paper, four pages", "https://github.com/thearyamaan/failure-type-clusters/blob/main/paper.pdf"], ["Code, labels and results", "https://github.com/thearyamaan/failure-type-clusters"]],
+    more: ["drop-the-ball", "claim-checker", "the-taxonomy"],
+  },
+  "drop-the-ball": {
+    name: "Where Does It Drop the Ball?", photo: "drop-the-ball.png", wide: true, alt: "The page Where does it drop the ball?, with a model walking past an empty box while it still holds a ball", cv: "research",
+    tags: ["LLMs", "Reasoning", "Jan 2027"], meta: ["Jan 2027", "PyTorch", "Qwen2.5-3B and 1.5B", "Independent project"],
+    stat: ["59% vs 2%", "how often it goes wrong at a box where a ball must go down, against any other box", "dropball"],
+    synopsis: "A language model walks along a row of boxes, picking up every ball and dropping one into each empty box. Plain code can find the exact box where it first goes wrong. It is mostly a box where it has to put a ball down.",
+    open: ["Watch it happen", "https://thearyamaan.github.io/box-ball-llm/"],
+    behind: [
+      ["Method", "Two models each did the same {2,400|dropball} random rows, of 10 to 80 boxes. Only one line is right at each box, so no one has to judge the answers."],
+      ["Results", "When the larger model holds just one ball, it gets {91%|dropball} of the drops wrong. It never finished a row of {40 or 80|dropball} boxes without a slip."],
+      ["My guess", "I wrote it on GitHub before the test. I expected the model to misread the boxes, and adding or subtracting 1 to be easy. For the larger model it was the other way round."],
+      ["Checking the names", "I read {30|dropball} slips myself and named each one before seeing the program\u2019s answer. We agreed on all {30|dropball}."],
+      ["Limits", "Two small models from one family, one task and one way of asking. I noticed the dropping pattern in the same data it is measured on, so it needs new rows to confirm it. It shows where the models slip, not why."],
+    ],
+    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Models studied", "Qwen2.5-3B-Instruct and Qwen2.5-1.5B-Instruct"]],
+    links: [["Code and results", "https://github.com/thearyamaan/box-ball-llm"], ["The guess", "https://github.com/thearyamaan/box-ball-llm/blob/main/GUESS.md"]],
+    more: ["box-ball", "the-failure-files", "the-taxonomy"],
+  },
+  "box-ball": {
+    name: "Box-Ball Solitons", photo: "box-ball.png", wide: true, alt: "The page How long is the longest soliton?, with groups of balls moving along a row", cv: "research",
+    tags: ["Probability", "Simulation", "Dec 2026"], meta: ["Dec 2026 to Jan 2027", "Python and NumPy", "Independent project"],
+    stat: ["49% is not 50%", "once the row is long enough", "boxball"],
+    synopsis: "Fill boxes with balls at random and move them by one simple rule. Groups of balls, called solitons, crash and come out unchanged. I asked how long the longest one gets as the row grows.",
+    open: ["Try it", "https://thearyamaan.github.io/box-ball-solitons/"],
+    behind: [
+      ["Results", "Below half full, the longest soliton grows like the logarithm of the number of boxes. At exactly half it grows like the square root, and above half it grows in step with the row."],
+      ["How close to 50% counts?", "It depends on the row. At 49% full, the longest soliton is about {three quarters|boxball} of its 50% length with {1,000|boxball} boxes, but less than {a sixth|boxball} of it with {a million|boxball}."],
+      ["Proof", "The notebook ends with my write-up of a proof of the logarithm part."],
+      ["Limits", "These are known results, checked by simulation. None of them is new."],
+    ],
+    cast: [["Written and built by", "Aryamaan Upadhyay"]],
+    links: [["Notebook and proof", "https://github.com/thearyamaan/box-ball-solitons/blob/main/experiments.ipynb"], ["Code and papers", "https://github.com/thearyamaan/box-ball-solitons"]],
+    more: ["drop-the-ball", "readiness-score", "semester-4"],
+  },
+  "claim-checker": {
+    name: "Claim Checker", photo: "claim-checker.jpg", wide: true, alt: "The claim checker flagging a claim, because 21 isn\u2019t in the source", cv: "research",
+    tags: ["Fact checking", "NLP", "Jan 2027"], meta: ["Dec 2026 to Jan 2027", "Python and Streamlit", "Live app"],
+    stat: ["15 of 20", "real chatbot mistakes caught", "claims"],
+    synopsis: "Which unsupported scientific claims can a computer catch by itself, and which still need a person? I tested automatic checks on claims about battery ageing, first with mistakes I planted and then with mistakes that two chatbots really made.",
+    open: ["Try it", "https://battery-claim-checker.streamlit.app"],
+    behind: [
+      ["Method", "One check compares the numbers. The other, a small language model, looks for a sentence in the source that leads to the claim. I froze both before round two."],
+      ["Planted mistakes", "On {40|claims} new claims, the pair caught all {20|claims} unsupported ones and flagged {5|claims} good ones by mistake."],
+      ["Real mistakes", "On {191|claims} facts from two chatbots, it caught {15 of 20|claims} mistakes and flagged {63 of 171|claims} good facts."],
+      ["Second opinion", "Ishana Sahoo labelled all 80 claims and 50 of the facts without seeing my answers. We agreed on {36|claimlabels} and {33|claimlabels} of the 40 claims in each round, and on {45|claimlabels} of the 50 facts."],
+      ["Limits", "One topic, and abstracts only. There are only {20|claims} real mistakes, and most of the facts have only my label."],
+    ],
+    cast: [["Written and built by", "Aryamaan Upadhyay"], ["Second labeller", "Ishana Sahoo"]],
+    links: [["Code and full results", "https://github.com/thearyamaan/claim-checker"], ["The guess for round two", "https://github.com/thearyamaan/claim-checker/blob/main/GUESS_ROUND_2.md"]],
+    more: ["battery-copilot", "the-failure-files", "the-taxonomy"],
+  },
+  "battery-copilot": {
+    name: "Battery Co-pilot", photo: "battery-copilot.jpg", wide: true, alt: "A plan in the battery co-pilot, with one line marked No source found", cv: "research",
+    tags: ["AI for science", "Batteries", "Jan 2027"], meta: ["Jan 2027", "Python and Streamlit", "Live app"],
+    stat: ["20 and 20", "planted mistakes caught, out of 20, and good plans with a false alarm, out of 20", "copilot"],
+    synopsis: "Ask how to test a battery question, and it searches {200|papers200} open papers, writes a plan and marks the lines you shouldn\u2019t trust. The plans are for discussion only: a trained person must approve anything before it goes near a lab.",
+    open: ["Try it", "https://battery-copilot.streamlit.app"],
+    behind: [
+      ["Method", "Each line of a plan names the passage it came from. The claim checker compares the two, and plain code looks for five problems, such as a temperature outside the cell maker\u2019s limits."],
+      ["Results", "I planted one mistake in each of {20|copilot} plans and left {20|copilot} alone. The checks caught all {20|copilot}, but raised a false alarm on every good plan. Without the language model, they caught {18|copilot} and raised {3|copilot}."],
+      ["Still to come", "A chemistry faculty member is marking some of its plans. The marks will be added when they arrive."],
+      ["Limits", "Planted mistakes are cleaner than real ones. For {160|papers200} of the {200|papers200} papers it reads only the abstract."],
+    ],
+    cast: [["Written and built by", "Aryamaan Upadhyay"]],
+    links: [["Code, papers and tests", "https://github.com/thearyamaan/battery-copilot"]],
+    more: ["claim-checker", "drop-the-ball", "fincalc"],
   },
   "who-governs-deepfakes": {
     name: "Who Governs Deepfakes", cv: "consulting",
@@ -195,11 +265,11 @@ export const titles = {
 
   /* --------------------------------------------------------------- builds */
   "civiclens": {
-    name: "CivicLens", photo: "civiclens.jpg", alt: "Screenshot of CivicLens", cv: "ai-ml",
-    tags: ["React", "Firebase", "Live app"], meta: ["Vibe2Ship hackathon", "React and Firebase", "Live app"],
+    name: "CivicLens", photo: "civiclens.jpg", wide: true, alt: "CivicLens: a map of street problems in Delhi, and a button to report one", cv: "ai-ml",
+    tags: ["React", "Firebase", "Live app"], meta: ["Started at the Vibe2Ship hackathon", "React and Firebase", "Live app"],
     stat: ["Live", "an app you can open now"],
     // TODO: name Gemini Vision here again once Aryamaan confirms the AI call works
-    synopsis: "I built CivicLens at the Vibe2Ship hackathon. Photo reports are sorted by category and severity, then a live map routes each one to the right department.",
+    synopsis: "Photograph a street problem, and CivicLens works out whose job it is and writes the complaint for you, in English and Hindi. Only the people who reported it can confirm that it\u2019s fixed. I started it at the Vibe2Ship hackathon. It is a demo, not connected to any government department.",
     open: ["Open the app", "https://civiclens-66030.web.app"], links: [["Code", "https://github.com/thearyamaan/civiclens"]],
     more: ["vibe2ship", "smriti", "fincalc"],
   },
@@ -237,6 +307,12 @@ export const titles = {
     tags: ["President", "MIT Bengaluru", "Now"], meta: ["Now", "President", "MIT Bengaluru"],
     synopsis: "I\u2019m the president of The Literature Society at MIT Bengaluru.",
     more: ["a-latitude-of-labour", "class-rep", "mimansa"],
+  },
+  "global-mobility": {
+    name: "Global Mobility Head", cv: "consulting",
+    tags: ["International Relations Office", "MIT Bengaluru", "Now"], meta: ["2026\u201327", "International Relations Office", "MIT Bengaluru"],
+    synopsis: "I\u2019m the Global Mobility Head at the International Relations Office, MIT Bengaluru, for 2026\u201327.",
+    more: ["alumni-relations", "class-rep", "literature-society"],
   },
   "ieee-cis": {
     name: "IEEE CIS", photo: "ieee.jpg", cv: "ai-ml",

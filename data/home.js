@@ -2,6 +2,7 @@
 // The copy of the home page, in page order.
 //   {number|source}  becomes a <Claim>: the source must exist in data/sources.js
 //   to               a title in data/titles.js, whose detail page opens from the name
+//   photo            [a file in public/photos/, what it shows]; it opens the first of the links
 // ---------------------------------------------------------------------------
 
 export const reels = [
@@ -29,9 +30,39 @@ export const numbers = [
 
 export const research = [
   {
-    kind: "Interpretability", stat: "ARI {0.41|clusters} vs {0.23|clusters}", name: "Failure-type clusters in LLM maths errors", to: "the-failure-files",
-    text: "Clustered the hidden states of Qwen2.5-1.5B-Instruct on {600|processbench} first-wrong steps from ProcessBench. The groups match the dataset a problem came from (ARI {0.41|clusters}) better than my labels for the kind of mistake ({0.23|clusters}). Plain text does almost as well ({0.20|clusters}). It is a negative result, reported in full.",
-    tag: "Independent \u00b7 code and labels on GitHub",
+    kind: "LLM reasoning", stat: "{59%|dropball} vs {2%|dropball}", name: "Where does a language model lose track of the balls?", to: "drop-the-ball",
+    text: "A language model walks along a row of boxes, picking up balls and putting them down. It mostly slips when it has to put one down: it goes wrong at {59%|dropball} of those boxes, and at {2%|dropball} of the others. It never finished a row of {40 or 80|dropball} boxes without a slip.",
+    tag: "Independent \u00b7 guess on GitHub before the test",
+    photo: ["drop-the-ball.png", "The page Where does it drop the ball?, with a model walking past an empty box while it still holds a ball"],
+    links: [["Watch it happen", "https://thearyamaan.github.io/box-ball-llm/"], ["Code", "https://github.com/thearyamaan/box-ball-llm"]],
+  },
+  {
+    kind: "Interpretability", stat: "{0.10|round2} vs {0.03|round2}", name: "Failure-type clusters in LLM maths errors", to: "the-failure-files",
+    text: "Do the numbers inside a language model show what kind of mistake it made? Only faintly. In round one, {600|processbench} wrong steps grouped by their source dataset (ARI {0.41|clusters}) more than by my labels ({0.23|clusters}). In round two I sorted {300|round2} of a model\u2019s own mistakes. Groups from inside the model matched my labels at {0.10|round2}, and groups from the text alone at {0.03|round2}, where 1 is perfect.",
+    tag: "Independent \u00b7 100 steps labelled again by Ojesh Dwivedi",
+    photo: ["spot-the-mistake.png", "The page Spot the mistake, asking what is wrong with $20 \u2212 $13.00 = $6.00"],
+    links: [["Spot the mistake", "https://thearyamaan.github.io/failure-type-clusters/"], ["Paper", "https://github.com/thearyamaan/failure-type-clusters/blob/main/paper.pdf"], ["Code", "https://github.com/thearyamaan/failure-type-clusters"]],
+  },
+  {
+    kind: "Probability", stat: "{49%|boxball} is not {50%|boxball}", name: "Box-ball solitons", to: "box-ball",
+    text: "Drop balls into boxes at random, and some travel in groups that crash and come out unchanged. In {1,000|boxball} boxes, the longest group at 49% full is about {three quarters|boxball} as long as at 50%. In {a million|boxball}, it is less than {a sixth|boxball}. These are known results, checked by simulation, with my write-up of the proof for one part.",
+    tag: "Independent \u00b7 simulation and proof",
+    photo: ["box-ball.png", "The page How long is the longest soliton?, with groups of balls moving along a row"],
+    links: [["Try it", "https://thearyamaan.github.io/box-ball-solitons/"], ["Proof", "https://github.com/thearyamaan/box-ball-solitons/blob/main/experiments.ipynb"], ["Code", "https://github.com/thearyamaan/box-ball-solitons"]],
+  },
+  {
+    kind: "Fact checking", stat: "{15 of 20|claims} caught", name: "Claim checker", to: "claim-checker",
+    text: "Does a source really support a claim? Two checks together caught all {20|claims} mistakes I planted in new claims about battery ageing. On sentences that two chatbots wrote, they caught {15 of 20|claims}, and flagged {63 of 171|claims} good ones by mistake. A person still has to check what they flag.",
+    tag: "Independent \u00b7 second labels by Ishana Sahoo",
+    photo: ["claim-checker.jpg", "The claim checker flagging a claim, because 21 isn\u2019t in the source"],
+    links: [["Try it", "https://battery-claim-checker.streamlit.app"], ["Code", "https://github.com/thearyamaan/claim-checker"]],
+  },
+  {
+    kind: "AI for science", stat: "{20|copilot} caught, {20|copilot} false alarms", name: "Battery co-pilot", to: "battery-copilot",
+    text: "It plans battery ageing experiments from {200|papers200} open papers and warns you which lines not to trust. Its checks caught all {20|copilot} mistakes I planted, but also raised a false alarm on all {20|copilot} good plans. Without the language model, they caught {18|copilot} and raised {3|copilot}.",
+    tag: "Independent \u00b7 plans being marked by a chemistry faculty member",
+    photo: ["battery-copilot.jpg", "A plan in the battery co-pilot, with one line marked No source found"],
+    links: [["Try it", "https://battery-copilot.streamlit.app"], ["Code", "https://github.com/thearyamaan/battery-copilot"]],
   },
   {
     kind: "Forecasting", stat: "Brier {0.387|backtest2022}", name: "Forecasting Indian elections", to: "690-seats",
@@ -65,7 +96,7 @@ export const spot = {
     { id: "cost", label: "The $13.00 total" },
     { id: "answer", label: "$20 \u2212 $13.00 = $6.00", right: true },
   ],
-  right: ["Exactly.", "The method and the $13.00 are both correct. With the hard part done, the model decided 20 minus 13 is 6. In my study, steps like this grouped by topic, not by type of mistake."],
+  right: ["Exactly.", "The method and the $13.00 are both correct. With the hard part done, the model decided 20 minus 13 is 6. In round one of my study, steps like this grouped by topic, not by type of mistake."],
   wrong: ["Not quite.", "That part is actually right. Look at the final subtraction."],
   study: "https://thearyamaan.substack.com/p/what-600-wrong-maths-steps-taught",
 };
@@ -90,7 +121,7 @@ export const steer = {
 export const tools = "Mostly Python and SQL, with PyTorch, Hugging Face Transformers, TensorFlow, scikit-learn, React and Firebase.";
 
 export const built = [
-  { name: "CivicLens", to: "civiclens", text: "Citizens photograph a civic problem; reports are sorted by category and severity and routed to the right department. Built at the Vibe2Ship hackathon.", made: "React \u00b7 Firebase \u00b7 Cloud Functions", link: ["Open the app", "https://civiclens-66030.web.app/"] },
+  { name: "CivicLens", to: "civiclens", text: "Photograph a street problem, find out whose job it is, and have the last word on whether it\u2019s really fixed. A demo, not connected to any government department. Started at the Vibe2Ship hackathon.", made: "React \u00b7 Firebase \u00b7 English and Hindi", link: ["Open the app", "https://civiclens-66030.web.app/"] },
   { name: "FinCalc", to: "fincalc", text: "Investment calculator for SIP, lump sum and FD-versus-mutual-fund comparisons.", made: "Python \u00b7 Streamlit", link: ["Try it live", "https://fincalc-py.streamlit.app/"] },
   { name: "failure-type-clusters", to: "the-failure-files", text: "The open code, labels and notebooks behind the LLM error study.", made: "Python \u00b7 GitHub", link: ["View the code", "https://github.com/thearyamaan/failure-type-clusters"] },
   { name: "Election model", to: "690-seats", text: "Poll averaging, swing and Monte Carlo seat simulation, backtested on 2022. The 2027 forecast is live above, and gets scored after polling day.", made: "Python", link: ["Read the backtest", "https://thearyamaan.substack.com/p/what-a-brier-score-actually-tells"] },
@@ -112,6 +143,7 @@ export const roles = [
 
 export const cast = [
   { role: "President", to: "literature-society", where: "The Literature Society, MIT Bengaluru" },
+  { role: "Global Mobility Head", to: "global-mobility", where: "International Relations Office, MIT Bengaluru \u00b7 2026\u201327" },
   { role: "Class Representative", to: "class-rep", where: "CS17 \u00b7 {63/63|election} in 2nd year, {47/59|election} in 1st" },
   { role: "Associate", to: "alumni-relations", where: "Office of Alumni Relations" },
   { role: "Joint Secretary", to: "ieee-cis", where: "IEEE CIS \u00b7 ran a prompt-injection workshop and CTF" },

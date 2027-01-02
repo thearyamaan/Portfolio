@@ -53,7 +53,11 @@ export default function Credits({ commit }) {
           </Group>
           <Group name="Hosted and organised" lines={credits.hosted} />
           <Group name="Tools"><li>{skills.join(", ")}</li></Group>
-          <Group name="With thanks to"><li>The ProcessBench team, for <a className="inline-link" href="https://huggingface.co/datasets/Qwen/ProcessBench" target="_blank" rel="noreferrer">the wrong maths steps</a></li></Group>
+          <Group name="With thanks to">
+            <li>Ishana Sahoo, who labelled 130 claims and facts for <a className="inline-link" href="https://github.com/thearyamaan/claim-checker#thanks" target="_blank" rel="noreferrer">the claim checker</a> without seeing my answers</li>
+            <li>Ojesh Dwivedi, who labelled 100 wrong steps for <a className="inline-link" href="https://github.com/thearyamaan/failure-type-clusters#thanks" target="_blank" rel="noreferrer">the failure clusters</a> without seeing my labels</li>
+            <li>The ProcessBench team, for <a className="inline-link" href="https://huggingface.co/datasets/Qwen/ProcessBench" target="_blank" rel="noreferrer">the wrong maths steps</a></li>
+          </Group>
           <Group name="Still rolling">
             <li>Blog: <a className="inline-link" href={contact.blog} target="_blank" rel="noreferrer">The Residual</a></li>
             {commit && <li>Latest commit: <a className="inline-link" href={commit.url} target="_blank" rel="noreferrer">{commit.repo}</a>, <time dateTime={commit.when}>{commit.day}</time></li>}

@@ -117,6 +117,9 @@
 .study-side { flex: 1 1 220px; }
 .study-side .label { letter-spacing: 0.24em; }
 .study-stat { margin-top: 6px; font: italic 400 2rem/1.2 var(--italic); color: var(--cream); }
+.study-shot { display: block; margin-top: 18px; border: 1px solid var(--rule); }
+.study-shot:hover { border-color: var(--cream); }
+.study-shot img { display: block; width: 100%; aspect-ratio: 1200 / 630; height: auto; object-fit: cover; object-position: left top; }
 .study-main { flex: 3 1 520px; min-width: 0; }
 .study-main h3 { font: 500 2.25rem/1.2 var(--display); color: var(--ink); }
 .study-main h3 + p { margin-top: 12px; line-height: 1.75; }

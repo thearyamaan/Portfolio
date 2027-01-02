@@ -16,7 +16,8 @@ export function PaperHead({ summary }) {
           I forecast {summary.seats} seats in five 2027 state elections in India. In a backtest on 2022 the model called{" "}
           {summary.seats_right} of {summary.seats} seats, against {summary.baseline_seats_right} for repeating the last result; in a
           backtest on Uttar Pradesh in 2017 it missed. I then cluster 600 wrong maths steps by a language model&rsquo;s hidden states
-          and find that the clusters follow maths topic more than error type. Last, I analyse the votes of 11 experts on deepfake
+          and find that the clusters follow maths topic more than error type. On 300 of a model&rsquo;s own mistakes, they match the type of
+          error weakly (0.10), though better than plain text does (0.03). Last, I analyse the votes of 11 experts on deepfake
           governance in India and find that legal framework strength is the sole root driver.
         </p>
       </div>
