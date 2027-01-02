@@ -123,7 +123,7 @@ export const titles = {
     synopsis: "Ask how to test a battery question, and it searches {200|papers200} open papers, writes a plan and marks the lines you shouldn\u2019t trust. The plans are for discussion only: a trained person must approve anything before it goes near a lab.",
     open: ["Try it", "https://battery-copilot.streamlit.app"],
     behind: [
-      ["Method", "Each line of a plan names the passage it came from. The claim checker compares the two, and plain code looks for five problems, such as a temperature outside the cell maker\u2019s limits."],
+      ["Method", "Each line of a plan names the passage it came from, or says no source was found. The claim checker compares the two, and plain code looks for five problems, such as a temperature outside the cell maker\u2019s limits."],
       ["Results", "I planted one mistake in each of {20|copilot} plans and left {20|copilot} alone. The checks caught all {20|copilot}, but raised a false alarm on every good plan. Without the language model, they caught {18|copilot} and raised {3|copilot}."],
       ["Still to come", "A chemistry faculty member is marking some of its plans. The marks will be added when they arrive."],
       ["Limits", "Planted mistakes are cleaner than real ones. For {160|papers200} of the {200|papers200} papers it reads only the abstract."],

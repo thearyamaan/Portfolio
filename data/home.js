@@ -32,7 +32,7 @@ export const research = [
   {
     kind: "LLM reasoning", stat: "{59%|dropball} vs {2%|dropball}", name: "Where does a language model lose track of the balls?", to: "drop-the-ball",
     text: "A language model walks along a row of boxes, picking up balls and putting them down. It mostly slips when it has to put one down: it goes wrong at {59%|dropball} of those boxes, and at {2%|dropball} of the others. It never finished a row of {40 or 80|dropball} boxes without a slip.",
-    tag: "Independent \u00b7 guess on GitHub before the test",
+    tag: "Independent \u00b7 pattern found after the test",
     photo: ["drop-the-ball.png", "The page Where does it drop the ball?, with a model walking past an empty box while it still holds a ball"],
     links: [["Watch it happen", "https://thearyamaan.github.io/box-ball-llm/"], ["Code", "https://github.com/thearyamaan/box-ball-llm"]],
   },
